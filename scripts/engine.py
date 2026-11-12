@@ -225,6 +225,9 @@ STRATEGIES = {
     "ridge_lag_gas_ew6": ("lag_gas", "ridge", {"halflife": 6}),
     "enet_lag_gas_ew6": ("lag_gas", "enet", {"halflife": 6}),
     "gbm_lag_gas_ew6": ("lag_gas", "gbm", {"halflife": 6}),
+    "lasso_lag_gas_ew6": ("lag_gas", "lasso", {"halflife": 6}),
+    "rf_lag_gas_ew6": ("lag_gas", "rf", {"halflife": 6}),
+    "enet_lag_comp_ew6": ("lag_comp", "enet", {"halflife": 6}),
 }
 
 
