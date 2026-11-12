@@ -126,6 +126,10 @@ STRATEGIES = {
     "enet_lag_gas": ("lag_gas", "enet"),
     "enet_lag_gasreg": ("lag_gasreg", "enet"),
     "enet_lag_brent": ("lag_brent", "enet"),
+    "enet_lag_gas_roll120": ("lag_gas", "enet", {"train_window": 120}),
+    "enet_lag_gas_roll60": ("lag_gas", "enet", {"train_window": 60}),
+    "enet_lag_gas_ew36": ("lag_gas", "enet", {"halflife": 36}),
+    "enet_lag_gas_ew60": ("lag_gas", "enet", {"halflife": 60}),
     "enet_lag_comp": ("lag_comp", "enet"),
     "enet_all_lag_comp": ("all_lag_comp", "enet"),
     "ridge_lag_gas": ("lag_gas", "ridge"),
@@ -137,10 +141,27 @@ STRATEGIES = {
     "gbm_lag_brent": ("lag_brent", "gbm"),
     "lasso_lag_gasreg": ("lag_gasreg", "lasso"),
     "gbm_lag_comp": ("lag_comp", "gbm"),
+    "lasso_lag_gas": ("lag_gas", "lasso"),
+    "rf_lag_gas": ("lag_gas", "rf"),
+    "ridge_all_lag_comp": ("all_lag_comp", "ridge"),
 }
 
 
-def backtest(features, build, params, origin_start, origin_end, target_col):
+def _fit(model, X, y, train_index, origin, halflife):
+    """学習方式オプション: halflife（月）があれば時間減衰の重み付きで学習する。"""
+    if halflife is None:
+        model.fit(X, y)
+        return
+    ages = (origin - train_index).days / 30.4375
+    w = 0.5 ** (ages / halflife)
+    if isinstance(model, Pipeline):
+        key = f"{model.steps[-1][0]}__sample_weight"
+        model.fit(X, y, **{key: w})
+    else:
+        model.fit(X, y, sample_weight=w)
+
+
+def backtest(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None):
     panel, _ = load_panel()
     origin_start, origin_end = pd.Timestamp(origin_start), pd.Timestamp(origin_end)
     usable = panel[features + [target_col]].dropna()
@@ -151,11 +172,13 @@ def backtest(features, build, params, origin_start, origin_end, target_col):
     since_fit = REFIT_EVERY
     for o in origins:
         train = usable[usable.index < o]
+        if train_window is not None:
+            train = train.tail(train_window)  # 直近N観測（特徴量が揃う月）で学習する
         if len(train) < MIN_TRAIN:
             continue
         if model is None or since_fit >= REFIT_EVERY:
             model = build(params)
-            model.fit(train[features].values, train[target_col].values)
+            _fit(model, train[features].values, train[target_col].values, train.index, o, halflife)
             since_fit = 0
         pred = float(model.predict(usable.loc[[o], features].values)[0])
         # y_prev は暦月の前月（パネルv2はカレンダー維持。前月が欠測なら NaN になり、
@@ -166,8 +189,8 @@ def backtest(features, build, params, origin_start, origin_end, target_col):
     return pd.DataFrame(rows)
 
 
-def window_metrics(features, build, params, origin_start, origin_end, target_col):
-    df = backtest(features, build, params, origin_start, origin_end, target_col)
+def window_metrics(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None):
+    df = backtest(features, build, params, origin_start, origin_end, target_col, train_window=train_window, halflife=halflife)
     if df.empty:
         return None, df
     return evaluator.metrics(df["y"], df["pred"], df["y_prev"]), df
@@ -193,10 +216,10 @@ def next_oos_look(key):
     return c[key]
 
 
-def _eval_target(features, build, grid, target_col, look_key, oos_end):
+def _eval_target(features, build, grid, target_col, look_key, oos_end, train_window=None, halflife=None):
     best = None
     for params in grid:
-        m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col)
+        m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col, train_window=train_window, halflife=halflife)
         if m is None:
             continue
         if best is None or m["rmse"] < best[0]["rmse"]:
@@ -205,8 +228,8 @@ def _eval_target(features, build, grid, target_col, look_key, oos_end):
         raise RuntimeError("DEVバックテストが全セル空でした")
     dev_m, best_params = best
     oos_look = next_oos_look(look_key)
-    oos_m, oos_df = window_metrics(features, build, best_params, OOS_START, oos_end, target_col)
-    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END, target_col)
+    oos_m, oos_df = window_metrics(features, build, best_params, OOS_START, oos_end, target_col, train_window=train_window, halflife=halflife)
+    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END, target_col, train_window=train_window, halflife=halflife)
     nd = _naive_on(dev_df, target_col)
     no = _naive_on(oos_df, target_col)
     verdict = "candidate" if evaluator.is_candidate(dev_m["rmse"], oos_m["rmse"], nd["rmse"], no["rmse"]) else "rejected"
@@ -221,16 +244,19 @@ def _eval_target(features, build, grid, target_col, look_key, oos_end):
 
 def run_experiment(exp_id, strategy_name):
     panel, _ = load_panel()
-    set_name, model_name = STRATEGIES[strategy_name]
+    spec = STRATEGIES[strategy_name]
+    set_name, model_name = spec[0], spec[1]
+    opts = spec[2] if len(spec) > 2 else {}
     features = features_for(set_name)
     build, grid = MODELS[model_name]
     oos_end = panel.index.max()
     targets = {}
     for tname, tcol in TARGETS.items():
-        targets[tname] = _eval_target(features, build, grid, tcol, f"{tname}_oos", oos_end)
+        targets[tname] = _eval_target(features, build, grid, tcol, f"{tname}_oos", oos_end,
+                                      train_window=opts.get("train_window"), halflife=opts.get("halflife"))
     return {
         "exp_id": exp_id, "strategy": strategy_name, "feature_set": set_name,
-        "model": model_name, "n_features": len(features),
+        "model": model_name, "n_features": len(features), "train_opts": opts,
         "targets": targets,
         "oos_window": ["2020-01", str(oos_end.date())[:7]],
         "dev_window": ["2008-01", "2019-12"],
