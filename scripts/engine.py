@@ -124,6 +124,9 @@ STRATEGIES = {
     "enet_lag_gas": ("lag_gas", "enet"),
     "enet_lag_comp": ("lag_comp", "enet"),
     "enet_all_lag_comp": ("all_lag_comp", "enet"),
+    "ridge_lag_gas": ("lag_gas", "ridge"),
+    "gbm_lag_gas": ("lag_gas", "gbm"),
+    "ridge_lag_comp": ("lag_comp", "ridge"),
 }
 
 
