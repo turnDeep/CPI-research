@@ -347,10 +347,11 @@ class BottomUpEN:
     mode="persist" はセル予測を前月値そのままにする対照版（集約だけの効果を分離するため）。"""
 
     def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120,
-                 goods_manheim=False):
+                 goods_manheim=False, halflife=60):
         self.alpha, self.l1_ratio, self.use_path = alpha, l1_ratio, use_path
         self.mode, self.share_window = mode, share_window
         self.goods_manheim = goods_manheim
+        self.halflife = halflife
 
     def set_target(self, target_col):
         self.target_col_ = target_col
@@ -397,7 +398,7 @@ class BottomUpEN:
             d["tgt"] = v3[f"cm_{cell}"].loc[d.index]
             d = d[np.isfinite(d).all(axis=1)]
             age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in d.index], dtype=float)
-            w = 0.5 ** (age / 60.0)
+            w = 0.5 ** (age / float(self.halflife))
             pipe = _enet_pipe(self.alpha, self.l1_ratio)
             pipe.fit(d.drop(columns=["tgt"]).values, d["tgt"].values, m__sample_weight=w)
             self.models_[cell] = pipe
@@ -454,6 +455,8 @@ MODELS = {
     "bottomup_mh": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=True, goods_manheim=True),
                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True),
+                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_np_hl36": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36),
                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
 }
 
@@ -514,6 +517,8 @@ STRATEGIES = {
     "enet_lag_gas_biascorr_m": ("lag_gas", "enet_bias", {"refit_every": 1}),
     "ens_avg_lag_gas_m": ("lag_gas", "ens_avg", {"refit_every": 1}),
     "enet_lag_gas_delta_m": ("lag_gas", "enet_delta", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
+    "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
     "enet_lag_gas_shrinklong_m": ("lag_gas", "enet_shrinklong", {"refit_every": 1}),
     "enet_lag_gas_seasgas_m": ("lag_gas", "enet_seasgas", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta": ("lag_gas", "enet_delta", {"halflife": 60}),
@@ -660,6 +665,7 @@ STRATEGIES = {
     "bottomup_persist_lag_gas": ("lag_gas", "bottomup_persist", {"refit_every": 1}),
     "bottomup_mh_lag_gas": ("lag_gas", "bottomup_mh", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas": ("lag_gas", "bottomup_mh_np", {"refit_every": 1}),
+    "bottomup_mh_np_lag_gas_hl36": ("lag_gas", "bottomup_mh_np_hl36", {"refit_every": 1}),
 }
 
 
