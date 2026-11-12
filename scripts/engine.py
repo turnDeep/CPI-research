@@ -153,6 +153,9 @@ STRATEGIES = {
     "lasso_lag_gas": ("lag_gas", "lasso"),
     "rf_lag_gas": ("lag_gas", "rf"),
     "ridge_all_lag_comp": ("all_lag_comp", "ridge"),
+    "ridge_lag_comp_ew36": ("lag_comp", "ridge", {"halflife": 36}),
+    "lasso_lag_gas_ew60": ("lag_gas", "lasso", {"halflife": 60}),
+    "rf_lag_gas_ew60": ("lag_gas", "rf", {"halflife": 60}),
 }
 
 
