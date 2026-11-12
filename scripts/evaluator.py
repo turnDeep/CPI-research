@@ -6,6 +6,10 @@ def metrics(y_true, y_pred, y_prev):
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)
     y_prev = np.asarray(y_prev, dtype=float)
+    # 欠測処理（2026-11-12 監査対応）: y・pred・y_prev のいずれかが非有限の月は、
+    # モデル指標とナイーブ指標を同一月集合で比べるため、行ごと除外する（pairwise complete）。
+    ok = np.isfinite(y_true) & np.isfinite(y_pred) & np.isfinite(y_prev)
+    y_true, y_pred, y_prev = y_true[ok], y_pred[ok], y_prev[ok]
     err = y_pred - y_true
     rmse = float(np.sqrt(np.mean(err ** 2)))
     mae = float(np.mean(np.abs(err)))

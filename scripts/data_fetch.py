@@ -4,8 +4,10 @@
   月次指標は参照月 <= M-lag の値から作る（発表済みのものだけ）。
   日次・週次指標は対象月Mの月平均まで使う（CPI発表前に判明している）。
 - CPI自体の構成項目は特徴量に入れない。直前値（ラグ）は2026-11-12のユーザー許可で使用可:
-  総合・コア両方の前月比の lag1・lag2・直近3か月平均を group=cpi_lag として追加する
+  総合・コア両方の前月比の lag1・lag2・直近3/6/12か月平均を group=cpi_lag として追加する
   （対象月の月末時点で前月分まで発表済みのため、予測時点ルールに反しない）。
+- 欠測処理（パネルv2、2026-11-12監査対応）: 月次カレンダーを維持し、欠測月の行は削除しない。
+  pct_change は fill_method=None を明示（前方補完で架空の変化率を作らない）。ラグは暦月ベース。
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -81,8 +83,8 @@ def transforms(monthly_series, kind):
     s = monthly_series
     out = {}
     if kind == "pct":
-        out["mom"] = s.pct_change(1) * 100
-        out["mom3"] = s.pct_change(3) * 100
+        out["mom"] = s.pct_change(1, fill_method=None) * 100
+        out["mom3"] = s.pct_change(3, fill_method=None) * 100
     elif kind == "diff":
         out["diff"] = s.diff(1)
         out["lvl"] = s
@@ -102,9 +104,9 @@ def main():
         raw[sid] = fetch(sid)
         print(f"fetched {sid}: {raw[sid].first_valid_index().date()} .. {raw[sid].last_valid_index().date()} n={raw[sid].notna().sum()}")
     cpi = monthly(raw[TARGET])
-    y = cpi.pct_change(1) * 100
+    y = cpi.pct_change(1, fill_method=None) * 100
     y.name = "y"
-    y_core = monthly(raw[TARGET_CORE]).pct_change(1) * 100
+    y_core = monthly(raw[TARGET_CORE]).pct_change(1, fill_method=None) * 100
     y_core.name = "y_core"
     months = pd.date_range("1995-01-01", y.last_valid_index(), freq="MS")
     panel = pd.DataFrame(index=months)
@@ -122,17 +124,28 @@ def main():
                 panel[col] = series.reindex(months)
             feature_groups[col] = group
     # CPI自体の直前値（ラグ）: 2026-11-12 ユーザー許可。前月分まで発表済みの範囲のみ。
+    # 欠測処理（2026-11-12 監査対応、パネルv2）: 月次カレンダーを維持したまま作る。
+    # lag1/lag2 は暦月の厳密な前月・前々月（欠測月には NaN を置き、直前の有効月で代用しない）。
+    # avgN は窓内の利用可能な月での平均とし、窓の半数未満しか無ければ NaN（定義として明示）。
     for prefix, src in (("cpiaucsl", y), ("cpilfesl", y_core)):
         panel[f"{prefix}__lag1"] = src.shift(1).reindex(months)
         panel[f"{prefix}__lag2"] = src.shift(2).reindex(months)
-        panel[f"{prefix}__avg3"] = src.shift(1).rolling(3).mean().reindex(months)
-        panel[f"{prefix}__avg6"] = src.shift(1).rolling(6).mean().reindex(months)
-        panel[f"{prefix}__avg12"] = src.shift(1).rolling(12).mean().reindex(months)
+        panel[f"{prefix}__avg3"] = src.shift(1).rolling(3, min_periods=2).mean().reindex(months)
+        panel[f"{prefix}__avg6"] = src.shift(1).rolling(6, min_periods=3).mean().reindex(months)
+        panel[f"{prefix}__avg12"] = src.shift(1).rolling(12, min_periods=6).mean().reindex(months)
         for tname in ("lag1", "lag2", "avg3", "avg6", "avg12"):
             feature_groups[f"{prefix}__{tname}"] = "cpi_lag"
-    panel = panel.dropna(subset=["y", "y_core"])
+    # パネルv2: 欠測月（y が無い月）も行を削除せずカレンダーに残す。予測・評価の可否は engine 側が
+    # 特徴量と正解の有限性で判定し、理由（前月欠測など）は月単位で追えるようにする。
     panel.to_parquet(os.path.join(BASE, "data", "panel.parquet"))
+    import sklearn
     summary = {
+        "panel_version": 2,
+        "env": {"pandas": pd.__version__, "numpy": np.__version__, "sklearn": sklearn.__version__},
+        "missing_target_months": {
+            "y": [str(d.date())[:7] for d in panel.index[panel["y"].isna()]],
+            "y_core": [str(d.date())[:7] for d in panel.index[panel["y_core"].isna()]],
+        },
         "target_months": [str(panel.index.min().date()), str(panel.index.max().date())],
         "n_months": int(len(panel)),
         "n_features": int(panel.shape[1] - 2),

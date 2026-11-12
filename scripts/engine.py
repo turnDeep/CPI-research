@@ -25,6 +25,8 @@ FEATURE_SETS = {
     "all_lag": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
     "lag": ["cpi_lag"],
     "lag_gas": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_gasreg": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3"],
+    "lag_brent": ["cpi_lag", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_comp": ["cpi_lag", "components"],
     "all_lag_comp": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag", "components"],
     "goods": ["energy", "food", "ppi"],
@@ -122,6 +124,8 @@ STRATEGIES = {
     "rf_all_lag": ("all_lag", "rf"),
     "enet_lag": ("lag", "enet"),
     "enet_lag_gas": ("lag_gas", "enet"),
+    "enet_lag_gasreg": ("lag_gasreg", "enet"),
+    "enet_lag_brent": ("lag_brent", "enet"),
     "enet_lag_comp": ("lag_comp", "enet"),
     "enet_all_lag_comp": ("all_lag_comp", "enet"),
     "ridge_lag_gas": ("lag_gas", "ridge"),
@@ -148,6 +152,8 @@ def backtest(features, build, params, origin_start, origin_end, target_col):
             model.fit(train[features].values, train[target_col].values)
             since_fit = 0
         pred = float(model.predict(usable.loc[[o], features].values)[0])
+        # y_prev は暦月の前月（パネルv2はカレンダー維持。前月が欠測なら NaN になり、
+        # evaluator がモデル・ナイーブ同一月集合のため行ごと除外する）
         rows.append({"origin": o, "y": float(usable.loc[o, target_col]), "pred": pred,
                      "y_prev": float(y_all.shift(1).loc[o])})
         since_fit += 1
