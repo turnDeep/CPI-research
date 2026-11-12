@@ -3,7 +3,9 @@
 - パネル: 行=対象月M、列= y(CPI前月比%) + 特徴量。
   月次指標は参照月 <= M-lag の値から作る（発表済みのものだけ）。
   日次・週次指標は対象月Mの月平均まで使う（CPI発表前に判明している）。
-- CPI自体（ラグ・構成項目）は特徴量に入れない。
+- CPI自体の構成項目は特徴量に入れない。直前値（ラグ）は2026-11-12のユーザー許可で使用可:
+  総合・コア両方の前月比の lag1・lag2・直近3か月平均を group=cpi_lag として追加する
+  （対象月の月末時点で前月分まで発表済みのため、予測時点ルールに反しない）。
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -109,6 +111,13 @@ def main():
             else:  # fast: 対象月の月平均まで使用可
                 panel[col] = series.reindex(months)
             feature_groups[col] = group
+    # CPI自体の直前値（ラグ）: 2026-11-12 ユーザー許可。前月分まで発表済みの範囲のみ。
+    for prefix, src in (("cpiaucsl", y), ("cpilfesl", y_core)):
+        panel[f"{prefix}__lag1"] = src.shift(1).reindex(months)
+        panel[f"{prefix}__lag2"] = src.shift(2).reindex(months)
+        panel[f"{prefix}__avg3"] = src.shift(1).rolling(3).mean().reindex(months)
+        for tname in ("lag1", "lag2", "avg3"):
+            feature_groups[f"{prefix}__{tname}"] = "cpi_lag"
     panel = panel.dropna(subset=["y", "y_core"])
     panel.to_parquet(os.path.join(BASE, "data", "panel.parquet"))
     summary = {

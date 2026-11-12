@@ -21,7 +21,9 @@ FEATURE_GROUPS = None
 TARGETS = {"headline": "y", "core": "y_core"}
 
 FEATURE_SETS = {
-    "all": None,
+    "all": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices"],
+    "all_lag": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
+    "lag": ["cpi_lag"],
     "goods": ["energy", "food", "ppi"],
     "market": ["energy", "expectations", "money"],
     "real": ["labor", "demand", "housing"],
@@ -101,6 +103,13 @@ STRATEGIES = {
     "lasso_slow": ("slow", "lasso"),
     "gbm_market": ("market", "gbm"),
     "pca_ridge_noenergy": ("noenergy", "pca_ridge"),
+    "lasso_noenergy": ("noenergy", "lasso"),
+    "rf_market": ("market", "rf"),
+    "enet_goods": ("goods", "enet"),
+    "enet_all_lag": ("all_lag", "enet"),
+    "ridge_all_lag": ("all_lag", "ridge"),
+    "ridge_lag": ("lag", "ridge"),
+    "gbm_all_lag": ("all_lag", "gbm"),
 }
 
 

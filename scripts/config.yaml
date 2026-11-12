@@ -8,7 +8,8 @@ targets:
     transform: mom_pct
   origin: end_of_target_month # 予測時点 = 対象月の月末（BLS発表前）
 features:
-  exclude_cpi_itself: true    # CPI自体の直前値・ラグ・構成項目は特徴量に使わない（ユーザー指定）
+  exclude_cpi_itself: false   # 2026-11-12 ユーザー許可で変更: CPI自体の直前値（ラグ）は使用可。当月値と構成項目は引き続き使わない
+  cpi_lag: "総合・コア両方の前月比の lag1・lag2・直近3か月平均（対象月の月末時点で前月分まで発表済みのため使用可）"
   monthly_lag_months: 1       # 月次指標は参照月 <= 対象月-1 のものだけ使う（発表済みのものだけ）
   fast_series_through: target_month_end  # 日次・週次（価格・金利・期待）は対象月末まで使用可
 windows:
