@@ -131,6 +131,9 @@ STRATEGIES = {
     "ridge_lag_gas": ("lag_gas", "ridge"),
     "gbm_lag_gas": ("lag_gas", "gbm"),
     "ridge_lag_comp": ("lag_comp", "ridge"),
+    "ridge_lag_gasreg": ("lag_gasreg", "ridge"),
+    "gbm_lag_gasreg": ("lag_gasreg", "gbm"),
+    "ridge_lag_brent": ("lag_brent", "ridge"),
 }
 
 
