@@ -137,9 +137,15 @@
 - EXP-0085 rf_all_lag_ew36: OOSでナイーブ以下（DEV 0.0609 / OOS 0.2296）
 - EXP-0086 enet_all_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0591 / OOS 0.1935）
 - EXP-0087 ridge_all_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0599 / OOS 0.2087）
+- EXP-0088 gbm_all_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0635 / OOS 0.2127）
+- EXP-0089 lasso_all_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0588 / OOS 0.1934）
+- EXP-0090 rf_all_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0603 / OOS 0.2101）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0090** rf_all_lag_comp_ew60（2026-11-13 01:09 JST）: 総合 DEV 0.1362 / OOS 0.2272（ナイーブ 0.3209）→✅候補 ｜ コア DEV 0.0603 / OOS 0.2101（ナイーブ 0.1820）→棄却 [詳細](experiments/EXP-0090.md)
+- **EXP-0089** lasso_all_lag_comp_ew60（2026-11-13 01:06 JST）: 総合 DEV 0.1196 / OOS 0.2073（ナイーブ 0.3209）→✅候補 ｜ コア DEV 0.0588 / OOS 0.1934（ナイーブ 0.1820）→棄却 [詳細](experiments/EXP-0089.md)
+- **EXP-0088** gbm_all_lag_comp_ew60（2026-11-13 01:06 JST）: 総合 DEV 0.1783 / OOS 0.2379（ナイーブ 0.3209）→✅候補 ｜ コア DEV 0.0635 / OOS 0.2127（ナイーブ 0.1820）→棄却 [詳細](experiments/EXP-0088.md)
 - **EXP-0087** ridge_all_lag_comp_ew60（2026-11-13 00:59 JST）: 総合 DEV 0.1326 / OOS 0.2553（ナイーブ 0.3209）→✅候補 ｜ コア DEV 0.0599 / OOS 0.2087（ナイーブ 0.1820）→棄却 [詳細](experiments/EXP-0087.md)
 - **EXP-0086** enet_all_lag_comp_ew60（2026-11-13 00:59 JST）: 総合 DEV 0.1217 / OOS 0.1973（ナイーブ 0.3209）→✅候補 ｜ コア DEV 0.0591 / OOS 0.1935（ナイーブ 0.1820）→棄却 [詳細](experiments/EXP-0086.md)
 - **EXP-0085** rf_all_lag_ew36（2026-11-13 00:58 JST）: 総合 DEV 0.1347 / OOS 0.2436（ナイーブ 0.3189）→✅候補 ｜ コア DEV 0.0609 / OOS 0.2296（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0085.md)
