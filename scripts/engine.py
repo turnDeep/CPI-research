@@ -177,6 +177,9 @@ STRATEGIES = {
     "gbm_all_lag_comp_ew60": ("all_lag_comp", "gbm", {"halflife": 60}),
     "lasso_all_lag_comp_ew60": ("all_lag_comp", "lasso", {"halflife": 60}),
     "rf_all_lag_comp_ew60": ("all_lag_comp", "rf", {"halflife": 60}),
+    "gbm_all_lag_comp_ew36": ("all_lag_comp", "gbm", {"halflife": 36}),
+    "lasso_all_lag_comp_ew36": ("all_lag_comp", "lasso", {"halflife": 36}),
+    "rf_all_lag_comp_ew36": ("all_lag_comp", "rf", {"halflife": 36}),
 }
 
 
