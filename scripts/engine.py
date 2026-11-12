@@ -300,6 +300,122 @@ class SeasonalGasEN:
         return self.en_.predict(self._augment(X, s, c))
 
 
+# ---------- 第59弾: ボトムアップ型エンジン（2026-11-13、ユーザーの根本入れ替え指示） ----------
+# CPIを4セル（食料・エネルギー・コア財・エネルギー除くサービス）に分け、セルごとに
+# ElasticNet（時間減衰60か月・毎月再フィット）で前月比を予測し、実効ウエイトで集約する。
+# ウエイトは origin 直前120か月の実績（セル前月比→総合）への sum-to-1・非負フィットで推定し、
+# origin より前の月しか使わない（因果）。事前検証: 集約の再構成RMSEは、ウエイト漸化式で
+# DEV期 0.069・2020年代 0.105 だったものが、直近120か月フィットでは 0.048・0.037。
+# セル特徴量は data/panel_v3.parquet（cm_*・drv_*・path_*）と panel v2 のドライバー列を使う。
+# path_* はエネルギーセルのみ: 週次ガソリン・日次Brentの対象月内の経路（CPI発表前に判明）。
+_BU_CACHE = {}
+
+
+def _bu_frames():
+    if "panel" not in _BU_CACHE:
+        panel, _ = load_panel()
+        _BU_CACHE["panel"] = panel
+        _BU_CACHE["v3"] = pd.read_parquet(os.path.join(BASE, "data", "panel_v3.parquet"))
+    return _BU_CACHE["panel"], _BU_CACHE["v3"]
+
+
+BU_CELLS = ("food", "energy", "goods", "serv")
+BU_FEATURES_V3 = {
+    "food": ["cm_food__lag1", "cm_food__lag2", "cm_food__avg3", "cm_food__avg6", "cm_food__avg12"],
+    "energy": ["cm_energy__lag1", "cm_energy__lag2", "cm_energy__avg3", "cm_energy__avg6", "cm_energy__avg12"],
+    "goods": ["cm_goods__lag1", "cm_goods__lag2", "cm_goods__avg3", "cm_goods__avg6", "cm_goods__avg12",
+              "drv_usedcar__lag1", "drv_usedcar__avg3", "drv_usedcar__avg12",
+              "drv_newcar__lag1", "drv_newcar__avg3", "drv_newcar__avg12"],
+    "serv": ["cm_serv__lag1", "cm_serv__lag2", "cm_serv__avg3", "cm_serv__avg6", "cm_serv__avg12",
+             "drv_shelter__lag1", "drv_shelter__avg3", "drv_shelter__avg12",
+             "drv_rent__lag1", "drv_rent__avg3", "drv_rent__avg12",
+             "drv_oer__lag1", "drv_oer__avg3", "drv_oer__avg12"],
+}
+BU_FEATURES_V2 = {
+    "food": ["pwheamtusdm__mom", "pwheamtusdm__mom3", "pmaizmtusdm__mom", "pmaizmtusdm__mom3",
+             "psoybusdm__mom", "psoybusdm__mom3"],
+    "energy": ["gasregw__mom", "gasregw__mom3", "dcoilbrenteu__mom", "dcoilbrenteu__mom3",
+               "dcoilwtico__mom", "dcoilwtico__mom3", "dhhngsp__mom", "dhhngsp__mom3"],
+    "goods": ["ppiaco__mom", "ppiaco__mom3", "wpsfd49207__mom", "wpsfd49207__mom3"],
+    "serv": ["csushpisa__mom", "csushpisa__mom3", "ces0500000003__mom", "ces0500000003__mom3"],
+}
+BU_PATH_FEATURES = ["path_gas_lw_mom", "path_gas_intra", "path_brent_eom_mom", "path_brent_intra"]
+
+
+class BottomUpEN:
+    """セル別ElasticNet(ew60)＋直近 share_window か月の実効ウエイトで集約するボトムアップ型。
+    mode="persist" はセル予測を前月値そのままにする対照版（集約だけの効果を分離するため）。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120):
+        self.alpha, self.l1_ratio, self.use_path = alpha, l1_ratio, use_path
+        self.mode, self.share_window = mode, share_window
+
+    def set_target(self, target_col):
+        self.target_col_ = target_col
+
+    def _cell_frame(self, cell):
+        panel, v3 = _bu_frames()
+        cols3 = list(BU_FEATURES_V3[cell]) + (BU_PATH_FEATURES if (cell == "energy" and self.use_path) else [])
+        f = pd.DataFrame(index=v3.index)
+        for c in cols3:
+            f[c] = v3[c]
+        for c in BU_FEATURES_V2[cell]:
+            f[c] = panel[c]
+        return f
+
+    def _fit_shares(self, origin):
+        from scipy.optimize import lsq_linear
+        panel, v3 = _bu_frames()
+        M = v3[[f"cm_{c}" for c in BU_CELLS]]
+        hist = M.index[M.index < origin][-self.share_window:]
+        A = M.loc[hist].values
+        b = panel["y"].loc[hist].values
+        ok = np.isfinite(A).all(axis=1) & np.isfinite(b)
+        A, b = A[ok], b[ok]
+        W = 50.0  # sum-to-1 を強く課すペナルティ行（パネルv3構築時と同じ）
+        res = lsq_linear(np.vstack([A, W * np.ones((1, len(BU_CELLS)))]),
+                         np.concatenate([b, [W]]), bounds=(0.0, 1.0))
+        s = res.x / res.x.sum()
+        return dict(zip(BU_CELLS, s))
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        panel, v3 = _bu_frames()
+        origin = index.max() + pd.DateOffset(months=1)
+        self.shares_ = self._fit_shares(origin)
+        self.models_, self.means_ = {}, {}
+        if self.mode == "persist":
+            return self
+        last = index.max()
+        for cell in BU_CELLS:
+            f = self._cell_frame(cell)
+            d = f.loc[[t for t in index if t in f.index]].copy()
+            d["tgt"] = v3[f"cm_{cell}"].loc[d.index]
+            d = d[np.isfinite(d).all(axis=1)]
+            age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in d.index], dtype=float)
+            w = 0.5 ** (age / 60.0)
+            pipe = _enet_pipe(self.alpha, self.l1_ratio)
+            pipe.fit(d.drop(columns=["tgt"]).values, d["tgt"].values, m__sample_weight=w)
+            self.models_[cell] = pipe
+            self.means_[cell] = d.drop(columns=["tgt"]).mean()
+        return self
+
+    def predict_ctx(self, X, ctx):
+        panel, v3 = _bu_frames()
+        o = ctx["origin"]
+        mhat = {}
+        for cell in BU_CELLS:
+            if self.mode == "persist":
+                mhat[cell] = float(v3[f"cm_{cell}"].shift(1).loc[o])
+            else:
+                row = self._cell_frame(cell).loc[[o]].fillna(self.means_[cell])
+                mhat[cell] = float(self.models_[cell].predict(row.values)[0])
+        s = self.shares_
+        if getattr(self, "target_col_", "y") == "y_core":
+            den = s["goods"] + s["serv"]
+            return np.array([(s["goods"] * mhat["goods"] + s["serv"] * mhat["serv"]) / den])
+        return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
+
+
 MODELS = {
     "ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=p["alpha"]))]),
               _grid({"alpha": [0.1, 1.0, 10.0, 100.0, 1000.0]})),
@@ -325,6 +441,11 @@ MODELS = {
                         _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "lam": [0.25, 0.5, 0.75]})),
     "enet_seasgas": (lambda p: SeasonalGasEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
                      _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=True),
+                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False),
+                    _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_persist": (lambda p: BottomUpEN(mode="persist"), _grid({"alpha": [0.01]})),
 }
 
 STRATEGIES = {
@@ -525,6 +646,9 @@ STRATEGIES = {
     "rf_all_lag_ew3": ("all_lag", "rf", {"halflife": 3}),
     "enet_all_lag_comp_ew3": ("all_lag_comp", "enet", {"halflife": 3}),
     "rf_all_lag_comp_ew3": ("all_lag_comp", "rf", {"halflife": 3}),
+    "bottomup_lag_gas": ("lag_gas", "bottomup", {"refit_every": 1}),
+    "bottomup_np_lag_gas": ("lag_gas", "bottomup_np", {"refit_every": 1}),
+    "bottomup_persist_lag_gas": ("lag_gas", "bottomup_persist", {"refit_every": 1}),
 }
 
 
@@ -565,6 +689,8 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
             continue
         if model is None or since_fit >= eff_refit:
             model = build(params)
+            if hasattr(model, "set_target"):
+                model.set_target(target_col)  # 対象で集約方法が変わるモデル（ボトムアップ）用
             _fit(model, train[features].values, train[target_col].values, train.index, o, halflife,
                  feature_names=features)
             since_fit = 0
@@ -574,7 +700,7 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
         y_prev_o = float(y_all.shift(1).loc[o])
         if hasattr(model, "predict_ctx"):
             # 予測時点の文脈（実際の前月値・予測月）を使うモデル（アンサンブル修正・変化分・季節）
-            pred = float(np.asarray(model.predict_ctx(x_row, {"y_prev": y_prev_o, "month": int(o.month)})).ravel()[0])
+            pred = float(np.asarray(model.predict_ctx(x_row, {"y_prev": y_prev_o, "month": int(o.month), "origin": o})).ravel()[0])
         else:
             pred = float(model.predict(x_row)[0])
         rows.append({"origin": o, "y": float(usable.loc[o, target_col]), "pred": pred,
