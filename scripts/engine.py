@@ -180,6 +180,125 @@ class EnsembleAvg:
     def predict(self, X):
         return (self.en_.predict(X) + self.ll_.level_ + self.last_) / 3.0
 
+    def predict_ctx(self, X, ctx):
+        # 監査第3弾・指摘2の修正: ナイーブ成分は学習時の最終値（self.last_）ではなく、
+        # 予測時点の実際の前月値 ctx["y_prev"] を使う。engine.backtest が毎月渡す。
+        return (self.en_.predict(X) + self.ll_.level_ + ctx["y_prev"]) / 3.0
+
+
+class DeltaEN:
+    """前月値からの変化分だけを学習する回帰（監査第3弾 No.01★）。
+    目的変数を Δ_t = y_t − y_{t−1}（暦月ベース、前暦月の実績が学習行に含まれる場合のみ）に
+    変えて ElasticNet で推定し、予測は y_prev + Δ̂ とする。前月値からの補正だけを学習するため、
+    補正は ElasticNet の縮小で小さく保たれる。fit_indexed で学習行の暦月を受け取る。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.2):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        index = pd.DatetimeIndex(index)
+        months = (index.year * 12 + index.month)
+        keep = np.zeros(len(y), dtype=bool)
+        keep[1:] = np.diff(months) == 1  # 前暦月が学習行にある行だけ Δ を作れる
+        Xd, yd = X[keep], y[keep] - y[np.where(keep)[0] - 1]
+        w = None if sample_weight is None else np.asarray(sample_weight, dtype=float)[keep]
+        self.en_ = _enet_pipe(self.alpha, self.l1_ratio)
+        if w is None:
+            self.en_.fit(Xd, yd)
+        else:
+            self.en_.fit(Xd, yd, m__sample_weight=w)
+        self.last_ = float(y[-1])
+        return self
+
+    def fit(self, X, y, sample_weight=None):
+        # 暦月情報がない場合のフォールバック: 行順の差分（学習行が月次で連続する前提）
+        idx = pd.date_range("2000-01-01", periods=len(y), freq="MS")
+        return self.fit_indexed(X, y, idx, sample_weight=sample_weight)
+
+    def predict(self, X):
+        return self.last_ + self.en_.predict(X)
+
+    def predict_ctx(self, X, ctx):
+        return ctx["y_prev"] + self.en_.predict(X)
+
+
+class ShrinkLongEN:
+    """長期係数への縮小付き短期回帰（監査第3弾 No.02★）。
+    同一スケーラ上で、長期 ElasticNet（全学習期間・重みなし）と短期 ElasticNet
+    （時間減衰・半減期 short_halflife か月）を推定し、係数と切片を
+    β = lam・β_long + (1−lam)・β_short とブレンドする。lam は DEV で選定する。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.2, lam=0.5, short_halflife=60):
+        self.alpha, self.l1_ratio, self.lam = alpha, l1_ratio, lam
+        self.short_halflife = short_halflife
+
+    def fit(self, X, y, sample_weight=None):
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        n = len(y)
+        self.sc_ = StandardScaler().fit(X)
+        Xs = self.sc_.transform(X)
+        en_long = ElasticNet(alpha=self.alpha, l1_ratio=self.l1_ratio, max_iter=8000).fit(Xs, y)
+        ages = np.arange(n - 1, -1, -1, dtype=float)  # 学習行は月次: 行位置から月齢を近似
+        w_short = 0.5 ** (ages / self.short_halflife)
+        en_short = ElasticNet(alpha=self.alpha, l1_ratio=self.l1_ratio, max_iter=8000).fit(Xs, y, sample_weight=w_short)
+        self.coef_ = self.lam * en_long.coef_ + (1.0 - self.lam) * en_short.coef_
+        self.intercept_ = self.lam * en_long.intercept_ + (1.0 - self.lam) * en_short.intercept_
+        return self
+
+    def predict(self, X):
+        return self.sc_.transform(np.asarray(X, dtype=float)) @ self.coef_ + self.intercept_
+
+
+class SeasonalGasEN:
+    """ガソリン感応度の季節変調つき ElasticNet（監査第3弾 No.46★）。
+    lag_gas のエネルギー4列（ガソリン前月比・3か月平均、Brent前月比・3か月平均）に
+    年周期の sin/cos との交互作用列を追加して推定する。感応度が季節で滑らかに変わる形。
+    fit_indexed で学習行の暦月と列名を受け取り、predict_ctx で予測月の交互作用を作る。"""
+
+    ENERGY_COLS = ("gasregw__mom", "gasregw__mom3", "dcoilbrenteu__mom", "dcoilbrenteu__mom3")
+
+    def __init__(self, alpha=0.01, l1_ratio=0.2):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+
+    def _augment(self, X, s, c):
+        X = np.asarray(X, dtype=float)
+        if not self.eidx_:
+            return X
+        E = X[:, self.eidx_]
+        return np.column_stack([X, E * s[:, None], E * c[:, None]])
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        names = list(feature_names or [])
+        self.eidx_ = [names.index(col) for col in self.ENERGY_COLS if col in names]
+        months = np.array([t.month for t in pd.DatetimeIndex(index)], dtype=float)
+        s = np.sin(2 * np.pi * months / 12.0)
+        c = np.cos(2 * np.pi * months / 12.0)
+        Xa = self._augment(X, s, c)
+        self.en_ = _enet_pipe(self.alpha, self.l1_ratio)
+        if sample_weight is None:
+            self.en_.fit(Xa, np.asarray(y, dtype=float))
+        else:
+            self.en_.fit(Xa, np.asarray(y, dtype=float), m__sample_weight=np.asarray(sample_weight, dtype=float))
+        return self
+
+    def fit(self, X, y, sample_weight=None):
+        idx = pd.date_range("2000-01-01", periods=len(y), freq="MS")
+        return self.fit_indexed(X, y, idx, sample_weight=sample_weight, feature_names=None)
+
+    def predict(self, X):
+        # 月が不明な経路では交互作用を切る（engine は predict_ctx を使う）
+        n = len(X)
+        return self.en_.predict(self._augment(X, np.zeros(n), np.zeros(n)))
+
+    def predict_ctx(self, X, ctx):
+        m = float(ctx["month"])
+        s = np.full(len(X), np.sin(2 * np.pi * m / 12.0))
+        c = np.full(len(X), np.cos(2 * np.pi * m / 12.0))
+        return self.en_.predict(self._augment(X, s, c))
+
 
 MODELS = {
     "ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=p["alpha"]))]),
@@ -200,6 +319,12 @@ MODELS = {
                   _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "ens_avg": (lambda p: EnsembleAvg(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "enet_delta": (lambda p: DeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                   _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "enet_shrinklong": (lambda p: ShrinkLongEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], lam=p["lam"]),
+                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "lam": [0.25, 0.5, 0.75]})),
+    "enet_seasgas": (lambda p: SeasonalGasEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
 }
 
 STRATEGIES = {
@@ -251,6 +376,19 @@ STRATEGIES = {
     "gbm_lag_gas_ew60_m": ("lag_gas", "gbm", {"halflife": 60, "refit_every": 1}),
     "lasso_lag_gas_ew60_m": ("lag_gas", "lasso", {"halflife": 60, "refit_every": 1}),
     "gbm_lag_gas_roll120_m": ("lag_gas", "gbm", {"train_window": 120, "refit_every": 1}),
+    "lasso_lag_gas_roll120_m": ("lag_gas", "lasso", {"train_window": 120, "refit_every": 1}),
+    "rf_lag_gas_ew60_m": ("lag_gas", "rf", {"halflife": 60, "refit_every": 1}),
+    "rf_lag_gas_roll120_m": ("lag_gas", "rf", {"train_window": 120, "refit_every": 1}),
+    "kalman_tvp_lag_gas_m": ("lag_gas", "kalman_tvp", {"refit_every": 1}),
+    "locallevel_lag_gas_m": ("lag_gas", "locallevel", {"refit_every": 1}),
+    "enet_lag_gas_biascorr_m": ("lag_gas", "enet_bias", {"refit_every": 1}),
+    "ens_avg_lag_gas_m": ("lag_gas", "ens_avg", {"refit_every": 1}),
+    "enet_lag_gas_delta_m": ("lag_gas", "enet_delta", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_shrinklong_m": ("lag_gas", "enet_shrinklong", {"refit_every": 1}),
+    "enet_lag_gas_seasgas_m": ("lag_gas", "enet_seasgas", {"halflife": 60, "refit_every": 1}),
+    "ridge_all_lag_comp_ew3": ("all_lag_comp", "ridge", {"halflife": 3}),
+    "gbm_all_lag_comp_ew3": ("all_lag_comp", "gbm", {"halflife": 3}),
+    "lasso_all_lag_comp_ew3": ("all_lag_comp", "lasso", {"halflife": 3}),
     "enet_lag_gas_roll120": ("lag_gas", "enet", {"train_window": 120}),
     "enet_lag_gas_roll60": ("lag_gas", "enet", {"train_window": 60}),
     "enet_lag_gas_ew36": ("lag_gas", "enet", {"halflife": 36}),
@@ -387,14 +525,19 @@ STRATEGIES = {
 }
 
 
-def _fit(model, X, y, train_index, origin, halflife):
-    """学習方式オプション: halflife（月）があれば時間減衰の重み付きで学習する。"""
-    if halflife is None:
-        model.fit(X, y)
+def _fit(model, X, y, train_index, origin, halflife, feature_names=None):
+    """学習方式オプション: halflife（月）があれば時間減衰の重み付きで学習する。
+    fit_indexed を持つモデル（変化分回帰・季節交互作用など）には暦月指数と列名も渡す。"""
+    w = None
+    if halflife is not None:
+        ages = (origin - train_index).days / 30.4375
+        w = 0.5 ** (ages / halflife)
+    if hasattr(model, "fit_indexed"):
+        model.fit_indexed(X, y, train_index, sample_weight=w, feature_names=feature_names)
         return
-    ages = (origin - train_index).days / 30.4375
-    w = 0.5 ** (ages / halflife)
-    if isinstance(model, Pipeline):
+    if w is None:
+        model.fit(X, y)
+    elif isinstance(model, Pipeline):
         key = f"{model.steps[-1][0]}__sample_weight"
         model.fit(X, y, **{key: w})
     else:
@@ -419,13 +562,20 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
             continue
         if model is None or since_fit >= eff_refit:
             model = build(params)
-            _fit(model, train[features].values, train[target_col].values, train.index, o, halflife)
+            _fit(model, train[features].values, train[target_col].values, train.index, o, halflife,
+                 feature_names=features)
             since_fit = 0
-        pred = float(model.predict(usable.loc[[o], features].values)[0])
+        x_row = usable.loc[[o], features].values
         # y_prev は暦月の前月（パネルv2はカレンダー維持。前月が欠測なら NaN になり、
         # evaluator がモデル・ナイーブ同一月集合のため行ごと除外する）
+        y_prev_o = float(y_all.shift(1).loc[o])
+        if hasattr(model, "predict_ctx"):
+            # 予測時点の文脈（実際の前月値・予測月）を使うモデル（アンサンブル修正・変化分・季節）
+            pred = float(np.asarray(model.predict_ctx(x_row, {"y_prev": y_prev_o, "month": int(o.month)})).ravel()[0])
+        else:
+            pred = float(model.predict(x_row)[0])
         rows.append({"origin": o, "y": float(usable.loc[o, target_col]), "pred": pred,
-                     "y_prev": float(y_all.shift(1).loc[o])})
+                     "y_prev": y_prev_o})
         since_fit += 1
     return pd.DataFrame(rows)
 
@@ -438,10 +588,15 @@ def window_metrics(features, build, params, origin_start, origin_end, target_col
 
 
 def _naive_on(df, target_col):
-    panel, _ = load_panel()
-    y = panel[target_col]
-    prev2 = [y.shift(2).loc[o] for o in df["origin"]]
-    return evaluator.metrics(df["y"].values, df["y_prev"].values, prev2)
+    # 監査第3弾・指摘4の修正: ナイーブRMSEはモデルと同一月集合（y・pred・y_prev が揃う月）で計算する。
+    # 旧実装は evaluator.metrics の第3引数に前々月値を渡していたため、metrics の欠測除外が
+    # ナイーブだけ前々月まで要求し、欠測位置によっては月集合がずれる余地があった。
+    # 現行ウィンドウでは差ゼロを再計算で確認済み（EXP-0180: 総合 0.3179・コア 0.1789、n=78 で不変）。
+    # evaluator.py は変更禁止のため、修正は engine 側のこの集計に閉じる。
+    ok = np.isfinite(df["y"]) & np.isfinite(df["pred"]) & np.isfinite(df["y_prev"])
+    d = df[ok]
+    rmse = float(np.sqrt(np.mean((d["y_prev"] - d["y"]) ** 2))) if len(d) else float("nan")
+    return {"rmse": rmse, "n": int(len(d))}
 
 
 def next_oos_look(key):
