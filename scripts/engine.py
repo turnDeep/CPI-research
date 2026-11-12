@@ -162,6 +162,9 @@ STRATEGIES = {
     "gbm_lag_comp_ew36": ("lag_comp", "gbm", {"halflife": 36}),
     "lasso_lag_comp_ew60": ("lag_comp", "lasso", {"halflife": 60}),
     "rf_lag_comp_ew60": ("lag_comp", "rf", {"halflife": 60}),
+    "lasso_lag_comp_ew36": ("lag_comp", "lasso", {"halflife": 36}),
+    "rf_lag_comp_ew36": ("lag_comp", "rf", {"halflife": 36}),
+    "ridge_all_lag_ew60": ("all_lag", "ridge", {"halflife": 60}),
 }
 
 
