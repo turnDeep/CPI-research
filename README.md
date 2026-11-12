@@ -12,16 +12,16 @@
 
 | 順位 | 実験 | 手法 | DEV RMSE | OOS RMSE | OOS MAE | OOS n | OOS参照 |
 |---|---|---|---|---|---|---|---|
-| 1 | EXP-0201 | bottomup_np_lag_gas | 0.1576 | 0.1622 | 0.1212 | 78 | 196回目 |
-| 2 | EXP-0200 | bottomup_lag_gas | 0.1596 | 0.1656 | 0.1237 | 78 | 195回目 |
-| 3 | EXP-0185 | lasso_lag_gas_ew60_m | 0.1596 | 0.1659 | 0.1219 | 78 | 191回目 |
-| 4 | EXP-0195 | enet_lag_gas_shrinklong_m | 0.1593 | 0.1661 | 0.1259 | 78 | 189回目 |
-| 5 | EXP-0182 | ridge_lag_gas_ew60_m | 0.1617 | 0.1663 | 0.1210 | 78 | 180回目 |
-| 6 | EXP-0180 | enet_lag_gas_ew60_m | 0.1593 | 0.1666 | 0.1248 | 78 | 178回目 |
-| 7 | EXP-0187 | lasso_lag_gas_roll120_m | 0.1645 | 0.1704 | 0.1223 | 78 | 193回目 |
-| 8 | EXP-0179 | enet_lag_gas_roll120_m | 0.1644 | 0.1715 | 0.1256 | 78 | 177回目 |
-| 9 | EXP-0183 | ridge_lag_gas_roll120_m | 0.1673 | 0.1724 | 0.1232 | 78 | 181回目 |
-| 10 | EXP-0035 | enet_lag_gas | 0.1643 | 0.1727 | 0.1343 | 80 | 35回目 |
+| 1 | EXP-0203 | bottomup_mh_np_lag_gas | 0.1574 | 0.1573 | 0.1210 | 78 | 201回目 |
+| 2 | EXP-0204 | bottomup_mh_lag_gas | 0.1593 | 0.1605 | 0.1240 | 78 | 202回目 |
+| 3 | EXP-0201 | bottomup_np_lag_gas | 0.1576 | 0.1622 | 0.1212 | 78 | 196回目 |
+| 4 | EXP-0200 | bottomup_lag_gas | 0.1596 | 0.1656 | 0.1237 | 78 | 195回目 |
+| 5 | EXP-0185 | lasso_lag_gas_ew60_m | 0.1596 | 0.1659 | 0.1219 | 78 | 191回目 |
+| 6 | EXP-0195 | enet_lag_gas_shrinklong_m | 0.1593 | 0.1661 | 0.1259 | 78 | 189回目 |
+| 7 | EXP-0182 | ridge_lag_gas_ew60_m | 0.1617 | 0.1663 | 0.1210 | 78 | 180回目 |
+| 8 | EXP-0180 | enet_lag_gas_ew60_m | 0.1593 | 0.1666 | 0.1248 | 78 | 178回目 |
+| 9 | EXP-0187 | lasso_lag_gas_roll120_m | 0.1645 | 0.1704 | 0.1223 | 78 | 193回目 |
+| 10 | EXP-0179 | enet_lag_gas_roll120_m | 0.1644 | 0.1715 | 0.1256 | 78 | 177回目 |
 
 ### 総合CPI ランキング対象外
 
@@ -83,10 +83,10 @@
 | 4 | EXP-0182 | ridge_lag_gas_ew60_m | 0.0663 | 0.1610 | 0.1146 | 78 | 179回目 |
 | 5 | EXP-0185 | lasso_lag_gas_ew60_m | 0.0664 | 0.1617 | 0.1152 | 78 | 189回目 |
 | 6 | EXP-0183 | ridge_lag_gas_roll120_m | 0.0671 | 0.1635 | 0.1153 | 78 | 180回目 |
-| 7 | EXP-0179 | enet_lag_gas_roll120_m | 0.0671 | 0.1656 | 0.1168 | 78 | 176回目 |
-| 8 | EXP-0196 | enet_lag_gas_seasgas_m | 0.0681 | 0.1657 | 0.1143 | 78 | 188回目 |
-| 9 | EXP-0187 | lasso_lag_gas_roll120_m | 0.0673 | 0.1663 | 0.1171 | 78 | 191回目 |
-| 10 | EXP-0193 | ens_avg_lag_gas_m | 0.0665 | 0.1680 | 0.1213 | 78 | 185回目 |
+| 7 | EXP-0203 | bottomup_mh_np_lag_gas | 0.0658 | 0.1651 | 0.1161 | 78 | 197回目 |
+| 8 | EXP-0204 | bottomup_mh_lag_gas | 0.0658 | 0.1651 | 0.1161 | 78 | 198回目 |
+| 9 | EXP-0179 | enet_lag_gas_roll120_m | 0.0671 | 0.1656 | 0.1168 | 78 | 176回目 |
+| 10 | EXP-0196 | enet_lag_gas_seasgas_m | 0.0681 | 0.1657 | 0.1143 | 78 | 188回目 |
 
 ### コアCPI（食料・エネルギーを除く） ランキング対象外
 
@@ -259,6 +259,7 @@
 - EXP-0184 gbm_lag_gas_ew60_m: OOSでナイーブ以下（DEV 0.0712 / OOS 0.1829）
 - EXP-0186 gbm_lag_gas_roll120_m: OOSでナイーブ以下（DEV 0.0715 / OOS 0.1918）
 - EXP-0188 rf_lag_gas_ew60_m: OOSでナイーブ以下（DEV 0.0692 / OOS 0.1922）
+- EXP-0189 rf_lag_gas_roll120_m: OOSでナイーブ以下（DEV 0.0689 / OOS 0.2040）
 - EXP-0190 kalman_tvp_lag_gas_m: DEV・OOSともナイーブ以下（DEV 0.0951 / OOS 0.1998）
 - EXP-0191 locallevel_lag_gas_m: OOSでナイーブ以下（DEV 0.0685 / OOS 0.1840）
 - EXP-0192 enet_lag_gas_biascorr_m: OOSでナイーブ以下（DEV 0.0692 / OOS 0.1869）
@@ -266,9 +267,13 @@
 
 ## 検証ログ（新しい順）
 
+- **EXP-0204** bottomup_mh_lag_gas（2026-11-13 08:40 JST）: 総合 DEV 0.1593 / OOS 0.1605（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0658 / OOS 0.1651（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0204.md)
+- **EXP-0203** bottomup_mh_np_lag_gas（2026-11-13 08:37 JST）: 総合 DEV 0.1574 / OOS 0.1573（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0658 / OOS 0.1651（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0203.md)
 - **EXP-0202** bottomup_persist_lag_gas（2026-11-13 07:43 JST）: 総合 DEV 0.3013 / OOS 0.3160（ナイーブ 0.3179）→棄却 ｜ コア DEV 0.0806 / OOS 0.1801（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0202.md)
 - **EXP-0201** bottomup_np_lag_gas（2026-11-13 07:43 JST）: 総合 DEV 0.1576 / OOS 0.1622（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0663 / OOS 0.1714（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0201.md)
 - **EXP-0200** bottomup_lag_gas（2026-11-13 07:40 JST）: 総合 DEV 0.1596 / OOS 0.1656（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0663 / OOS 0.1714（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0200.md)
+- **EXP-0198** enet_lag_gas_shrinklong（2026-11-13 08:41 JST）: 総合 DEV 0.1629 / OOS 0.1760（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0702 / OOS 0.1746（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0198.md)
+- **EXP-0197** enet_lag_gas_delta（2026-11-13 08:41 JST）: 総合 DEV 0.1603 / OOS 0.1879（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0690 / OOS 0.1671（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0197.md)
 - **EXP-0196** enet_lag_gas_seasgas_m（2026-11-13 06:57 JST）: 総合 DEV 0.1430 / OOS 0.1798（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0681 / OOS 0.1657（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0196.md)
 - **EXP-0195** enet_lag_gas_shrinklong_m（2026-11-13 06:56 JST）: 総合 DEV 0.1593 / OOS 0.1661（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0667 / OOS 0.1609（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0195.md)
 - **EXP-0194** enet_lag_gas_delta_m（2026-11-13 06:55 JST）: 総合 DEV 0.1587 / OOS 0.1750（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0663 / OOS 0.1602（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0194.md)
@@ -276,6 +281,7 @@
 - **EXP-0192** enet_lag_gas_biascorr_m（2026-11-13 06:55 JST）: 総合 DEV 0.1674 / OOS 0.1729（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0692 / OOS 0.1869（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0192.md)
 - **EXP-0191** locallevel_lag_gas_m（2026-11-13 06:53 JST）: 総合 DEV 0.2881 / OOS 0.3051（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0685 / OOS 0.1840（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0191.md)
 - **EXP-0190** kalman_tvp_lag_gas_m（2026-11-13 06:53 JST）: 総合 DEV 0.1613 / OOS 0.1947（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0951 / OOS 0.1998（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0190.md)
+- **EXP-0189** rf_lag_gas_roll120_m（2026-11-13 08:33 JST）: 総合 DEV 0.2020 / OOS 0.2209（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0689 / OOS 0.2040（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0189.md)
 - **EXP-0188** rf_lag_gas_ew60_m（2026-11-13 08:05 JST）: 総合 DEV 0.1915 / OOS 0.1921（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0692 / OOS 0.1922（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0188.md)
 - **EXP-0187** lasso_lag_gas_roll120_m（2026-11-13 07:11 JST）: 総合 DEV 0.1645 / OOS 0.1704（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0673 / OOS 0.1663（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0187.md)
 - **EXP-0186** gbm_lag_gas_roll120_m（2026-11-13 07:10 JST）: 総合 DEV 0.2275 / OOS 0.2337（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0715 / OOS 0.1918（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0186.md)
