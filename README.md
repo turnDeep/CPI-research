@@ -257,9 +257,11 @@
 - EXP-0181 rf_all_lag_comp_ew3: OOSでナイーブ以下（DEV 0.0659 / OOS 0.2108）
 - EXP-0184 gbm_lag_gas_ew60_m: OOSでナイーブ以下（DEV 0.0712 / OOS 0.1829）
 - EXP-0190 kalman_tvp_lag_gas_m: DEV・OOSともナイーブ以下（DEV 0.0951 / OOS 0.1998）
+- EXP-0191 locallevel_lag_gas_m: OOSでナイーブ以下（DEV 0.0685 / OOS 0.1840）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0191** locallevel_lag_gas_m（2026-11-13 06:53 JST）: 総合 DEV 0.2881 / OOS 0.3051（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0685 / OOS 0.1840（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0191.md)
 - **EXP-0190** kalman_tvp_lag_gas_m（2026-11-13 06:53 JST）: 総合 DEV 0.1613 / OOS 0.1947（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0951 / OOS 0.1998（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0190.md)
 - **EXP-0184** gbm_lag_gas_ew60_m（2026-11-13 06:52 JST）: 総合 DEV 0.2069 / OOS 0.1835（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0712 / OOS 0.1829（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0184.md)
 - **EXP-0183** ridge_lag_gas_roll120_m（2026-11-13 06:09 JST）: 総合 DEV 0.1673 / OOS 0.1724（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0671 / OOS 0.1635（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0183.md)
