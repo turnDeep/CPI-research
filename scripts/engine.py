@@ -73,6 +73,114 @@ def _grid(param_grid):
     return [dict(zip(keys, v)) for v in itertools.product(*[param_grid[k] for k in keys])]
 
 
+def _enet_pipe(alpha, l1_ratio):
+    return Pipeline([("sc", StandardScaler()), ("m", ElasticNet(alpha=alpha, l1_ratio=l1_ratio, max_iter=8000))])
+
+
+class LocalLevel:
+    """局所水準モデル（水準=ランダムウォーク、観測ノイズ付き）をカルマンフィルタで推定し、
+    フィルタ後の最終水準を次月の予測とする単変量モデル。Xは使わない（監査候補 No.8）。"""
+
+    def __init__(self, q=0.1):
+        self.q = q
+
+    def fit(self, X, y):
+        y = np.asarray(y, dtype=float)
+        r = max(float(np.var(y)), 1e-6)  # 観測ノイズ分散は標本分散に固定し、q が水準ノイズの相対的大きさを決める
+        mu, P = float(y[0]), r
+        for t in range(1, len(y)):
+            P = P + self.q * r
+            K = P / (P + r)
+            mu = mu + K * (y[t] - mu)
+            P = (1.0 - K) * P
+        self.level_ = mu
+        return self
+
+    def predict(self, X):
+        return np.full(len(X), self.level_)
+
+
+class KalmanTVP:
+    """時変係数ARX（係数がランダムウォークするカルマン回帰、切片あり。監査候補 No.4）。
+    q は係数ノイズの大きさ。観測ノイズ分散 R は学習 y の分散の半分に固定する。"""
+
+    def __init__(self, q=1e-4):
+        self.q = q
+
+    def fit(self, X, y):
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        Xd = np.column_stack([np.ones(len(X)), X])
+        d = Xd.shape[1]
+        beta = np.zeros(d)
+        P = np.eye(d) * 10.0
+        R = max(float(np.var(y)) * 0.5, 1e-4)
+        Q = np.eye(d) * self.q
+        for t in range(len(y)):
+            P = P + Q
+            x = Xd[t]
+            S = float(x @ P @ x) + R
+            K = (P @ x) / S
+            beta = beta + K * (y[t] - float(x @ beta))
+            P = P - np.outer(K, x @ P)
+        self.beta_ = beta
+        return self
+
+    def predict(self, X):
+        X = np.asarray(X, dtype=float)
+        Xd = np.column_stack([np.ones(len(X)), X])
+        return Xd @ self.beta_
+
+
+class BiasCorrectedEN:
+    """ElasticNet の予測に、学習期間内ウォークフォワード残差の指数減衰平均（半減期6か月）を
+    バイアスとして加える逐次バイアス補正（監査候補 No.49）。残差は直近36か月・3か月ごとに再学習して作る。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.2, bias_halflife=6, wf_months=36, wf_refit=3):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+        self.bias_halflife, self.wf_months, self.wf_refit = bias_halflife, wf_months, wf_refit
+
+    def fit(self, X, y):
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        n = len(y)
+        start = max(24, n - self.wf_months)
+        res = []
+        inner = None
+        for t in range(start, n):
+            if inner is None or (t - start) % self.wf_refit == 0:
+                inner = _enet_pipe(self.alpha, self.l1_ratio).fit(X[:t], y[:t])
+            res.append(float(y[t] - inner.predict(X[t:t + 1])[0]))
+        if res:
+            ages = np.arange(len(res) - 1, -1, -1, dtype=float)
+            w = 0.5 ** (ages / self.bias_halflife)
+            self.bias_ = float(np.average(res, weights=w))
+        else:
+            self.bias_ = 0.0
+        self.base_ = _enet_pipe(self.alpha, self.l1_ratio).fit(X, y)
+        return self
+
+    def predict(self, X):
+        return self.base_.predict(X) + self.bias_
+
+
+class EnsembleAvg:
+    """事前固定の単純平均アンサンブル（監査候補 No.46）: ナイーブ（前月値）・ElasticNet・局所水準（q=0.1）の等重み平均。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.2):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+
+    def fit(self, X, y):
+        y = np.asarray(y, dtype=float)
+        self.en_ = _enet_pipe(self.alpha, self.l1_ratio).fit(X, y)
+        self.ll_ = LocalLevel(0.1).fit(X, y)
+        self.last_ = float(y[-1])
+        return self
+
+    def predict(self, X):
+        return (self.en_.predict(X) + self.ll_.level_ + self.last_) / 3.0
+
+
 MODELS = {
     "ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=p["alpha"]))]),
               _grid({"alpha": [0.1, 1.0, 10.0, 100.0, 1000.0]})),
@@ -86,6 +194,12 @@ MODELS = {
             _grid({"learning_rate": [0.03, 0.1], "max_depth": [2, 3]})),
     "pca_ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("pca", PCA(n_components=p["n_components"], random_state=SEED)), ("m", Ridge(alpha=p["alpha"]))]),
                   _grid({"n_components": [3, 5, 8], "alpha": [1.0, 10.0, 100.0]})),
+    "locallevel": (lambda p: LocalLevel(q=p["q"]), _grid({"q": [0.01, 0.1, 1.0]})),
+    "kalman_tvp": (lambda p: KalmanTVP(q=p["q"]), _grid({"q": [1e-5, 1e-4, 1e-3]})),
+    "enet_bias": (lambda p: BiasCorrectedEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                  _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_avg": (lambda p: EnsembleAvg(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
 }
 
 STRATEGIES = {
@@ -126,6 +240,12 @@ STRATEGIES = {
     "enet_lag_gas": ("lag_gas", "enet"),
     "enet_lag_gasreg": ("lag_gasreg", "enet"),
     "enet_lag_brent": ("lag_brent", "enet"),
+    "kalman_tvp_lag_gas": ("lag_gas", "kalman_tvp"),
+    "locallevel_lag_gas": ("lag_gas", "locallevel"),
+    "enet_lag_gas_biascorr": ("lag_gas", "enet_bias"),
+    "ens_avg_lag_gas": ("lag_gas", "ens_avg"),
+    "enet_lag_gas_roll120_m": ("lag_gas", "enet", {"train_window": 120, "refit_every": 1}),
+    "enet_lag_gas_ew60_m": ("lag_gas", "enet", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_roll120": ("lag_gas", "enet", {"train_window": 120}),
     "enet_lag_gas_roll60": ("lag_gas", "enet", {"train_window": 60}),
     "enet_lag_gas_ew36": ("lag_gas", "enet", {"halflife": 36}),
@@ -275,7 +395,7 @@ def _fit(model, X, y, train_index, origin, halflife):
         model.fit(X, y, sample_weight=w)
 
 
-def backtest(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None):
+def backtest(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None):
     panel, _ = load_panel()
     origin_start, origin_end = pd.Timestamp(origin_start), pd.Timestamp(origin_end)
     usable = panel[features + [target_col]].dropna()
@@ -283,14 +403,15 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
     y_all = panel[target_col]
     rows = []
     model = None
-    since_fit = REFIT_EVERY
+    eff_refit = REFIT_EVERY if refit_every is None else refit_every
+    since_fit = eff_refit
     for o in origins:
         train = usable[usable.index < o]
         if train_window is not None:
             train = train.tail(train_window)  # 直近N観測（特徴量が揃う月）で学習する
         if len(train) < MIN_TRAIN:
             continue
-        if model is None or since_fit >= REFIT_EVERY:
+        if model is None or since_fit >= eff_refit:
             model = build(params)
             _fit(model, train[features].values, train[target_col].values, train.index, o, halflife)
             since_fit = 0
@@ -303,8 +424,8 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
     return pd.DataFrame(rows)
 
 
-def window_metrics(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None):
-    df = backtest(features, build, params, origin_start, origin_end, target_col, train_window=train_window, halflife=halflife)
+def window_metrics(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None):
+    df = backtest(features, build, params, origin_start, origin_end, target_col, train_window=train_window, halflife=halflife, refit_every=refit_every)
     if df.empty:
         return None, df
     return evaluator.metrics(df["y"], df["pred"], df["y_prev"]), df
@@ -330,10 +451,11 @@ def next_oos_look(key):
     return c[key]
 
 
-def _eval_target(features, build, grid, target_col, look_key, oos_end, train_window=None, halflife=None):
+def _eval_target(features, build, grid, target_col, look_key, oos_end, train_window=None, halflife=None, refit_every=None):
+    kw = dict(train_window=train_window, halflife=halflife, refit_every=refit_every)
     best = None
     for params in grid:
-        m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col, train_window=train_window, halflife=halflife)
+        m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col, **kw)
         if m is None:
             continue
         if best is None or m["rmse"] < best[0]["rmse"]:
@@ -342,8 +464,8 @@ def _eval_target(features, build, grid, target_col, look_key, oos_end, train_win
         raise RuntimeError("DEVバックテストが全セル空でした")
     dev_m, best_params = best
     oos_look = next_oos_look(look_key)
-    oos_m, oos_df = window_metrics(features, build, best_params, OOS_START, oos_end, target_col, train_window=train_window, halflife=halflife)
-    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END, target_col, train_window=train_window, halflife=halflife)
+    oos_m, oos_df = window_metrics(features, build, best_params, OOS_START, oos_end, target_col, **kw)
+    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END, target_col, **kw)
     nd = _naive_on(dev_df, target_col)
     no = _naive_on(oos_df, target_col)
     verdict = "candidate" if evaluator.is_candidate(dev_m["rmse"], oos_m["rmse"], nd["rmse"], no["rmse"]) else "rejected"
@@ -367,7 +489,8 @@ def run_experiment(exp_id, strategy_name):
     targets = {}
     for tname, tcol in TARGETS.items():
         targets[tname] = _eval_target(features, build, grid, tcol, f"{tname}_oos", oos_end,
-                                      train_window=opts.get("train_window"), halflife=opts.get("halflife"))
+                                      train_window=opts.get("train_window"), halflife=opts.get("halflife"),
+                                      refit_every=opts.get("refit_every"))
     return {
         "exp_id": exp_id, "strategy": strategy_name, "feature_set": set_name,
         "model": model_name, "n_features": len(features), "train_opts": opts,
