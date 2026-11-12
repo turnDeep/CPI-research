@@ -219,6 +219,9 @@ STRATEGIES = {
     "rf_all_lag_ew12": ("all_lag", "rf", {"halflife": 12}),
     "enet_all_lag_comp_ew12": ("all_lag_comp", "enet", {"halflife": 12}),
     "ridge_all_lag_comp_ew12": ("all_lag_comp", "ridge", {"halflife": 12}),
+    "gbm_all_lag_comp_ew12": ("all_lag_comp", "gbm", {"halflife": 12}),
+    "lasso_all_lag_comp_ew12": ("all_lag_comp", "lasso", {"halflife": 12}),
+    "rf_all_lag_comp_ew12": ("all_lag_comp", "rf", {"halflife": 12}),
 }
 
 
