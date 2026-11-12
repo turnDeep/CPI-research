@@ -246,6 +246,8 @@ STRATEGIES = {
     "ens_avg_lag_gas": ("lag_gas", "ens_avg"),
     "enet_lag_gas_roll120_m": ("lag_gas", "enet", {"train_window": 120, "refit_every": 1}),
     "enet_lag_gas_ew60_m": ("lag_gas", "enet", {"halflife": 60, "refit_every": 1}),
+    "ridge_lag_gas_ew60_m": ("lag_gas", "ridge", {"halflife": 60, "refit_every": 1}),
+    "ridge_lag_gas_roll120_m": ("lag_gas", "ridge", {"train_window": 120, "refit_every": 1}),
     "enet_lag_gas_roll120": ("lag_gas", "enet", {"train_window": 120}),
     "enet_lag_gas_roll60": ("lag_gas", "enet", {"train_window": 60}),
     "enet_lag_gas_ew36": ("lag_gas", "enet", {"halflife": 36}),
@@ -378,6 +380,7 @@ STRATEGIES = {
     "lasso_all_lag_ew3": ("all_lag", "lasso", {"halflife": 3}),
     "rf_all_lag_ew3": ("all_lag", "rf", {"halflife": 3}),
     "enet_all_lag_comp_ew3": ("all_lag_comp", "enet", {"halflife": 3}),
+    "rf_all_lag_comp_ew3": ("all_lag_comp", "rf", {"halflife": 3}),
 }
 
 
