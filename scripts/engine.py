@@ -95,6 +95,9 @@ STRATEGIES = {
     "gbm_goods": ("goods", "gbm"),
     "gbm_slow": ("slow", "gbm"),
     "rf_noenergy": ("noenergy", "rf"),
+    "enet_slow": ("slow", "enet"),
+    "rf_goods": ("goods", "rf"),
+    "gbm_noenergy": ("noenergy", "gbm"),
 }
 
 
