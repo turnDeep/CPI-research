@@ -98,6 +98,9 @@ STRATEGIES = {
     "enet_slow": ("slow", "enet"),
     "rf_goods": ("goods", "rf"),
     "gbm_noenergy": ("noenergy", "gbm"),
+    "lasso_slow": ("slow", "lasso"),
+    "gbm_market": ("market", "gbm"),
+    "pca_ridge_noenergy": ("noenergy", "pca_ridge"),
 }
 
 
