@@ -1,0 +1,27 @@
+# 米国CPI予測bot 設定（物差し）— 探索側は変更禁止。変更はユーザーの明示指示のみ。
+target:
+  series: CPIAUCSL            # CPI-U 全都市消費者物価指数（季節調整済）
+  transform: mom_pct          # 前月比 % を予測する
+  origin: end_of_target_month # 予測時点 = 対象月の月末（BLS発表前）
+features:
+  exclude_cpi_itself: true    # CPI自体の直前値・ラグ・構成項目は特徴量に使わない（ユーザー指定）
+  monthly_lag_months: 1       # 月次指標は参照月 <= 対象月-1 のものだけ使う（発表済みのものだけ）
+  fast_series_through: target_month_end  # 日次・週次（価格・金利・期待）は対象月末まで使用可
+windows:
+  dev_origins: ["2008-01", "2019-12"]   # モデル・ハイパラ選定はこの期間のバックテストのみ
+  oos_origins: ["2020-01", "latest"]   # 選定後に一度だけ評価する
+training:
+  scheme: expanding           # 予測時点より前のデータだけで学習
+  min_train_months: 60
+  refit_every_origins: 12
+metrics:
+  primary: rmse               # 単位は %ポイント
+  also: [mae, bias, dir_acc]  # dir_acc = 前月比の符号ではなく「前月値からの変化方向」の一致率
+benchmarks:                   # 物差し（候補にはならない。比較専用）
+  naive_prev: "前月の前月比をそのまま予測"
+  mean_expanding: "過去の平均（拡張窓）"
+candidate_rule:               # ランキング掲載・候補の条件（両方必須）
+  dev_rmse_lt_naive: true
+  oos_rmse_lt_naive: true
+seed: 42
+live_use: disabled            # 研究専用。実運用の判断には使わない
