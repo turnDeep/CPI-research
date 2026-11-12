@@ -1,5 +1,6 @@
 """CPI予測エンジン: 特徴量セット × モデルの実験を実行する。
-選定はDEVバックテストのみ。OOSは選定後に一度だけ評価し、参照回数を記録する。
+対象は2つ: 総合CPI (y) と コアCPI (y_core, 食料・エネルギーを除く)。
+選定は対象ごとにDEVバックテストのみ。OOSは選定後に一度だけ評価し、対象ごとに参照回数を記録する。
 CPI自体（ラグ・構成項目）は特徴量に含めない（config.yaml / data_fetch.py で担保）。
 """
 import itertools, json, os
@@ -17,8 +18,10 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 PANEL = None
 FEATURE_GROUPS = None
 
+TARGETS = {"headline": "y", "core": "y_core"}
+
 FEATURE_SETS = {
-    "all": None,  # 全グループ
+    "all": None,
     "goods": ["energy", "food", "ppi"],
     "market": ["energy", "expectations", "money"],
     "real": ["labor", "demand", "housing"],
@@ -30,6 +33,7 @@ FEATURE_SETS = {
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
+OOS_START = "2020-01-01"
 MIN_TRAIN = 60
 REFIT_EVERY = 12
 SEED = 42
@@ -88,12 +92,12 @@ STRATEGIES = {
 }
 
 
-def backtest(features, build, params, origin_start, origin_end):
+def backtest(features, build, params, origin_start, origin_end, target_col):
     panel, _ = load_panel()
     origin_start, origin_end = pd.Timestamp(origin_start), pd.Timestamp(origin_end)
-    usable = panel[features + ["y"]].dropna()
+    usable = panel[features + [target_col]].dropna()
     origins = [t for t in usable.index if origin_start <= t <= origin_end]
-    y_all = panel["y"]
+    y_all = panel[target_col]
     rows = []
     model = None
     since_fit = REFIT_EVERY
@@ -103,52 +107,66 @@ def backtest(features, build, params, origin_start, origin_end):
             continue
         if model is None or since_fit >= REFIT_EVERY:
             model = build(params)
-            model.fit(train[features].values, train["y"].values)
+            model.fit(train[features].values, train[target_col].values)
             since_fit = 0
         pred = float(model.predict(usable.loc[[o], features].values)[0])
-        rows.append({"origin": o, "y": float(usable.loc[o, "y"]), "pred": pred,
+        rows.append({"origin": o, "y": float(usable.loc[o, target_col]), "pred": pred,
                      "y_prev": float(y_all.shift(1).loc[o])})
         since_fit += 1
     return pd.DataFrame(rows)
 
 
-def window_metrics(features, build, params, origin_start, origin_end):
-    panel, _ = load_panel()
-    df = backtest(features, build, params, origin_start, origin_end)
+def window_metrics(features, build, params, origin_start, origin_end, target_col):
+    df = backtest(features, build, params, origin_start, origin_end, target_col)
     if df.empty:
         return None, df
     return evaluator.metrics(df["y"], df["pred"], df["y_prev"]), df
 
 
-def naive_metrics(origin_start, origin_end):
+def _naive_on(df, target_col):
     panel, _ = load_panel()
-    origin_start, origin_end = pd.Timestamp(origin_start), pd.Timestamp(origin_end)
-    y = panel["y"]
-    origins = [t for t in y.index if origin_start <= t <= origin_end and not np.isnan(y.shift(1).loc[t])]
-    preds = evaluator.naive_prev(y, origins)
-    prevs = [y.shift(2).loc[o] for o in origins]
-    return evaluator.metrics([y.loc[o] for o in origins], preds, prevs)
-
-
-def _naive_on(df):
-    """モデルの予測対象月と同一の月集合でナイーブ（前月値そのまま）を評価する。"""
-    panel, _ = load_panel()
-    y = panel["y"]
+    y = panel[target_col]
     prev2 = [y.shift(2).loc[o] for o in df["origin"]]
     return evaluator.metrics(df["y"].values, df["y_prev"].values, prev2)
 
 
-def next_oos_look():
+def next_oos_look(key):
     path = os.path.join(BASE, "loop", "oos_counter.json")
     try:
         with open(path) as f:
             c = json.load(f)
     except Exception:
         c = {}
-    c["monthly_oos"] = int(c.get("monthly_oos", 0)) + 1
+    c[key] = int(c.get(key, 0)) + 1
     with open(path, "w") as f:
         json.dump(c, f)
-    return c["monthly_oos"]
+    return c[key]
+
+
+def _eval_target(features, build, grid, target_col, look_key, oos_end):
+    best = None
+    for params in grid:
+        m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col)
+        if m is None:
+            continue
+        if best is None or m["rmse"] < best[0]["rmse"]:
+            best = (m, params)
+    if best is None:
+        raise RuntimeError("DEVバックテストが全セル空でした")
+    dev_m, best_params = best
+    oos_look = next_oos_look(look_key)
+    oos_m, oos_df = window_metrics(features, build, best_params, OOS_START, oos_end, target_col)
+    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END, target_col)
+    nd = _naive_on(dev_df, target_col)
+    no = _naive_on(oos_df, target_col)
+    verdict = "candidate" if evaluator.is_candidate(dev_m["rmse"], oos_m["rmse"], nd["rmse"], no["rmse"]) else "rejected"
+    return {
+        "best_params": best_params, "dev": dev_m, "oos": oos_m,
+        "naive_dev_rmse": nd["rmse"], "naive_oos_rmse": no["rmse"],
+        "oos_look": oos_look, "verdict": verdict,
+        "dev_pred_range": [str(dev_df["origin"].min().date())[:7], str(dev_df["origin"].max().date())[:7]] if len(dev_df) else None,
+        "oos_pred_range": [str(oos_df["origin"].min().date())[:7], str(oos_df["origin"].max().date())[:7]] if len(oos_df) else None,
+    }
 
 
 def run_experiment(exp_id, strategy_name):
@@ -157,31 +175,13 @@ def run_experiment(exp_id, strategy_name):
     features = features_for(set_name)
     build, grid = MODELS[model_name]
     oos_end = panel.index.max()
-    best = None
-    for params in grid:
-        m, _ = window_metrics(features, build, params, DEV_START, DEV_END)
-        if m is None:
-            continue
-        if best is None or m["rmse"] < best[0]["rmse"]:
-            best = (m, params)
-    if best is None:
-        raise RuntimeError("DEVバックテストが全セル空でした")
-    dev_m, best_params = best
-    oos_look = next_oos_look()
-    oos_m, oos_df = window_metrics(features, build, best_params, "2020-01-01", oos_end)
-    _, dev_df = window_metrics(features, build, best_params, DEV_START, DEV_END)
-    nd = _naive_on(dev_df)
-    no = _naive_on(oos_df)
-    verdict = "candidate" if evaluator.is_candidate(dev_m["rmse"], oos_m["rmse"], nd["rmse"], no["rmse"]) else "rejected"
+    targets = {}
+    for tname, tcol in TARGETS.items():
+        targets[tname] = _eval_target(features, build, grid, tcol, f"{tname}_oos", oos_end)
     return {
         "exp_id": exp_id, "strategy": strategy_name, "feature_set": set_name,
-        "model": model_name, "n_features": len(features), "best_params": best_params,
-        "dev": dev_m, "oos": oos_m,
-        "naive_dev_rmse": nd["rmse"], "naive_oos_rmse": no["rmse"],
-        "naive_dev_n": nd["n"], "naive_oos_n": no["n"],
-        "oos_look": oos_look, "verdict": verdict,
+        "model": model_name, "n_features": len(features),
+        "targets": targets,
         "oos_window": ["2020-01", str(oos_end.date())[:7]],
         "dev_window": ["2008-01", "2019-12"],
-        "dev_pred_range": [str(dev_df["origin"].min().date())[:7], str(dev_df["origin"].max().date())[:7]] if len(dev_df) else None,
-        "oos_pred_range": [str(oos_df["origin"].min().date())[:7], str(oos_df["origin"].max().date())[:7]] if len(oos_df) else None,
     }

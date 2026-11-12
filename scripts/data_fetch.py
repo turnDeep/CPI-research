@@ -45,6 +45,7 @@ REGISTRY = {
     "NFCI":          ("money", "diff", ("fast", None)),
 }
 TARGET = "CPIAUCSL"
+TARGET_CORE = "CPILFESL"  # 食料・エネルギーを除くコアCPI
 
 
 def fetch(sid):
@@ -83,7 +84,7 @@ def transforms(monthly_series, kind):
 
 
 def main():
-    all_ids = [TARGET] + list(REGISTRY.keys())
+    all_ids = [TARGET, TARGET_CORE] + list(REGISTRY.keys())
     raw = {}
     for sid in all_ids:
         raw[sid] = fetch(sid)
@@ -91,9 +92,12 @@ def main():
     cpi = monthly(raw[TARGET])
     y = cpi.pct_change(1) * 100
     y.name = "y"
+    y_core = monthly(raw[TARGET_CORE]).pct_change(1) * 100
+    y_core.name = "y_core"
     months = pd.date_range("1995-01-01", y.last_valid_index(), freq="MS")
     panel = pd.DataFrame(index=months)
     panel["y"] = y.reindex(months)
+    panel["y_core"] = y_core.reindex(months)
     feature_groups = {}
     for sid, (group, kind, (timing, lag)) in REGISTRY.items():
         m = monthly(raw[sid])
@@ -105,14 +109,14 @@ def main():
             else:  # fast: 対象月の月平均まで使用可
                 panel[col] = series.reindex(months)
             feature_groups[col] = group
-    panel = panel.dropna(subset=["y"])
+    panel = panel.dropna(subset=["y", "y_core"])
     panel.to_parquet(os.path.join(BASE, "data", "panel.parquet"))
     summary = {
         "target_months": [str(panel.index.min().date()), str(panel.index.max().date())],
         "n_months": int(len(panel)),
-        "n_features": int(panel.shape[1] - 1),
+        "n_features": int(panel.shape[1] - 2),
         "feature_groups": feature_groups,
-        "feature_first_valid": {c: (str(panel[c].first_valid_index().date()) if panel[c].notna().any() else None) for c in panel.columns if c != "y"},
+        "feature_first_valid": {c: (str(panel[c].first_valid_index().date()) if panel[c].notna().any() else None) for c in panel.columns if c not in ("y", "y_core")},
     }
     with open(os.path.join(BASE, "data", "panel_summary.json"), "w") as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)

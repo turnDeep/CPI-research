@@ -1,7 +1,11 @@
 # 米国CPI予測bot 設定（物差し）— 探索側は変更禁止。変更はユーザーの明示指示のみ。
-target:
-  series: CPIAUCSL            # CPI-U 全都市消費者物価指数（季節調整済）
-  transform: mom_pct          # 前月比 % を予測する
+targets:
+  headline:
+    series: CPIAUCSL          # CPI-U 全都市消費者物価指数（季節調整済）
+    transform: mom_pct        # 前月比 % を予測する
+  core:
+    series: CPILFESL          # 食料・エネルギーを除くCPI（季節調整済）
+    transform: mom_pct
   origin: end_of_target_month # 予測時点 = 対象月の月末（BLS発表前）
 features:
   exclude_cpi_itself: true    # CPI自体の直前値・ラグ・構成項目は特徴量に使わない（ユーザー指定）
