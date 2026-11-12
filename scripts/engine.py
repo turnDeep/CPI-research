@@ -346,9 +346,11 @@ class BottomUpEN:
     """セル別ElasticNet(ew60)＋直近 share_window か月の実効ウエイトで集約するボトムアップ型。
     mode="persist" はセル予測を前月値そのままにする対照版（集約だけの効果を分離するため）。"""
 
-    def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120):
+    def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120,
+                 goods_manheim=False):
         self.alpha, self.l1_ratio, self.use_path = alpha, l1_ratio, use_path
         self.mode, self.share_window = mode, share_window
+        self.goods_manheim = goods_manheim
 
     def set_target(self, target_col):
         self.target_col_ = target_col
@@ -356,6 +358,9 @@ class BottomUpEN:
     def _cell_frame(self, cell):
         panel, v3 = _bu_frames()
         cols3 = list(BU_FEATURES_V3[cell]) + (BU_PATH_FEATURES if (cell == "energy" and self.use_path) else [])
+        if cell == "goods" and self.goods_manheim:
+            # 第60弾: Manheim中古車卸売指数（セル診断で paired t +3.22 の有意な改善を確認済み）
+            cols3 = cols3 + ["gd_manheim__mom1", "gd_manheim__mom2", "gd_manheim__avg3"]
         f = pd.DataFrame(index=v3.index)
         for c in cols3:
             f[c] = v3[c]
@@ -446,6 +451,10 @@ MODELS = {
     "bottomup_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False),
                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_persist": (lambda p: BottomUpEN(mode="persist"), _grid({"alpha": [0.01]})),
+    "bottomup_mh": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=True, goods_manheim=True),
+                    _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True),
+                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
 }
 
 STRATEGIES = {
@@ -649,6 +658,8 @@ STRATEGIES = {
     "bottomup_lag_gas": ("lag_gas", "bottomup", {"refit_every": 1}),
     "bottomup_np_lag_gas": ("lag_gas", "bottomup_np", {"refit_every": 1}),
     "bottomup_persist_lag_gas": ("lag_gas", "bottomup_persist", {"refit_every": 1}),
+    "bottomup_mh_lag_gas": ("lag_gas", "bottomup_mh", {"refit_every": 1}),
+    "bottomup_mh_np_lag_gas": ("lag_gas", "bottomup_mh_np", {"refit_every": 1}),
 }
 
 
