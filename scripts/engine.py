@@ -246,6 +246,9 @@ STRATEGIES = {
     "enet_lag_gas_ew3": ("lag_gas", "enet", {"halflife": 3}),
     "gbm_lag_gas_ew3": ("lag_gas", "gbm", {"halflife": 3}),
     "lasso_lag_gas_ew3": ("lag_gas", "lasso", {"halflife": 3}),
+    "rf_lag_gas_ew3": ("lag_gas", "rf", {"halflife": 3}),
+    "enet_lag_comp_ew3": ("lag_comp", "enet", {"halflife": 3}),
+    "ridge_lag_comp_ew3": ("lag_comp", "ridge", {"halflife": 3}),
 }
 
 
