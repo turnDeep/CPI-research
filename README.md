@@ -102,9 +102,11 @@
 - EXP-0055 enet_lag_gas_roll60: OOSでナイーブ以下（DEV 0.0732 / OOS 0.1979）
 - EXP-0058 enet_all_lag_ew60: OOSでナイーブ以下（DEV 0.0588 / OOS 0.1926）
 - EXP-0059 enet_lag_comp_ew60: OOSでナイーブ以下（DEV 0.0708 / OOS 0.1851）
+- EXP-0061 enet_all_lag_ew36: OOSでナイーブ以下（DEV 0.0595 / OOS 0.2042）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0061** enet_all_lag_ew36（2026-11-12 23:35 JST）: 総合 DEV 0.1191 / OOS 0.2187（ナイーブ 0.3189）→✅候補 ｜ コア DEV 0.0595 / OOS 0.2042（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0061.md)
 - **EXP-0060** ridge_lag_gas_ew60（2026-11-12 23:26 JST）: 総合 DEV 0.1627 / OOS 0.1819（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0696 / OOS 0.1722（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0060.md)
 - **EXP-0059** enet_lag_comp_ew60（2026-11-12 23:26 JST）: 総合 DEV 0.2889 / OOS 0.2942（ナイーブ 0.3198）→✅候補 ｜ コア DEV 0.0708 / OOS 0.1851（ナイーブ 0.1798）→棄却 [詳細](experiments/EXP-0059.md)
 - **EXP-0058** enet_all_lag_ew60（2026-11-12 23:26 JST）: 総合 DEV 0.1195 / OOS 0.2024（ナイーブ 0.3189）→✅候補 ｜ コア DEV 0.0588 / OOS 0.1926（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0058.md)
