@@ -45,6 +45,16 @@ REGISTRY = {
     "DEXUSEU":       ("money", "pct", ("fast", None)),
     "ICSA":          ("labor", "flow2", ("fast", None)),
     "NFCI":          ("money", "diff", ("fast", None)),
+    # 項目別CPI（2026-11-12 第8弾で追加）: 指数の前月比を slow lag1 で使う = 対象月時点で公表済みの前月分まで
+    "CPIUFDSL":      ("components", "pct", ("slow", 1)),
+    "CPIENGSL":      ("components", "pct", ("slow", 1)),
+    "CUSR0000SAH1":  ("components", "pct", ("slow", 1)),
+    "CUSR0000SEHA":  ("components", "pct", ("slow", 1)),
+    "CUSR0000SEHC":  ("components", "pct", ("slow", 1)),
+    "CUSR0000SETA02": ("components", "pct", ("slow", 1)),
+    "CUSR0000SETA01": ("components", "pct", ("slow", 1)),
+    "CUSR0000SACL1E": ("components", "pct", ("slow", 1)),
+    "CUSR0000SAS":   ("components", "pct", ("slow", 1)),
 }
 TARGET = "CPIAUCSL"
 TARGET_CORE = "CPILFESL"  # 食料・エネルギーを除くコアCPI
@@ -116,7 +126,9 @@ def main():
         panel[f"{prefix}__lag1"] = src.shift(1).reindex(months)
         panel[f"{prefix}__lag2"] = src.shift(2).reindex(months)
         panel[f"{prefix}__avg3"] = src.shift(1).rolling(3).mean().reindex(months)
-        for tname in ("lag1", "lag2", "avg3"):
+        panel[f"{prefix}__avg6"] = src.shift(1).rolling(6).mean().reindex(months)
+        panel[f"{prefix}__avg12"] = src.shift(1).rolling(12).mean().reindex(months)
+        for tname in ("lag1", "lag2", "avg3", "avg6", "avg12"):
             feature_groups[f"{prefix}__{tname}"] = "cpi_lag"
     panel = panel.dropna(subset=["y", "y_core"])
     panel.to_parquet(os.path.join(BASE, "data", "panel.parquet"))

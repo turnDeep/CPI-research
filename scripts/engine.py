@@ -24,6 +24,9 @@ FEATURE_SETS = {
     "all": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices"],
     "all_lag": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
     "lag": ["cpi_lag"],
+    "lag_gas": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_comp": ["cpi_lag", "components"],
+    "all_lag_comp": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag", "components"],
     "goods": ["energy", "food", "ppi"],
     "market": ["energy", "expectations", "money"],
     "real": ["labor", "demand", "housing"],
@@ -54,8 +57,13 @@ def features_for(set_name):
     _, groups = load_panel()
     if FEATURE_SETS[set_name] is None:
         return sorted(groups.keys())
-    wanted = set(FEATURE_SETS[set_name])
-    return sorted([c for c, g in groups.items() if g in wanted])
+    wanted, explicit = set(), []
+    for e in FEATURE_SETS[set_name]:
+        if e.startswith("col:"):
+            explicit.append(e[4:])
+        else:
+            wanted.add(e)
+    return sorted(set([c for c, g in groups.items() if g in wanted] + explicit))
 
 
 def _grid(param_grid):
@@ -110,6 +118,12 @@ STRATEGIES = {
     "ridge_all_lag": ("all_lag", "ridge"),
     "ridge_lag": ("lag", "ridge"),
     "gbm_all_lag": ("all_lag", "gbm"),
+    "lasso_all_lag": ("all_lag", "lasso"),
+    "rf_all_lag": ("all_lag", "rf"),
+    "enet_lag": ("lag", "enet"),
+    "enet_lag_gas": ("lag_gas", "enet"),
+    "enet_lag_comp": ("lag_comp", "enet"),
+    "enet_all_lag_comp": ("all_lag_comp", "enet"),
 }
 
 
