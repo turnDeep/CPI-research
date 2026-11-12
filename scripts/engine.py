@@ -89,6 +89,9 @@ STRATEGIES = {
     "ridge_ppi": ("ppi", "ridge"),
     "ridge_energy": ("energy", "ridge"),
     "ridge_expectations": ("expectations", "ridge"),
+    "ridge_slow": ("slow", "ridge"),
+    "ridge_noenergy": ("noenergy", "ridge"),
+    "enet_noenergy": ("noenergy", "enet"),
 }
 
 

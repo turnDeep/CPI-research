@@ -20,12 +20,14 @@
 | 6 | EXP-0011 | ridge_energy | 0.1715 | 0.2429 | 0.1859 | 80 | 11回目 |
 | 7 | EXP-0005 | lasso_all | 0.1194 | 0.2535 | 0.1800 | 77 | 5回目 |
 | 8 | EXP-0012 | ridge_expectations | 0.2217 | 0.2684 | 0.1994 | 79 | 12回目 |
-| 9 | EXP-0001 | ridge_all | 0.1319 | 0.2825 | 0.1875 | 77 | 1回目 |
-| 10 | EXP-0009 | pca_ridge_all | 0.1387 | 0.2874 | 0.2043 | 77 | 9回目 |
+| 9 | EXP-0015 | enet_noenergy | 0.1616 | 0.2691 | 0.1965 | 77 | 15回目 |
+| 10 | EXP-0001 | ridge_all | 0.1319 | 0.2825 | 0.1875 | 77 | 1回目 |
 
 ### 総合CPI ランキング対象外
 
 - EXP-0004 ridge_real: OOSでナイーブ以下（DEV 0.1970 / OOS 0.3435）
+- EXP-0013 ridge_slow: OOSでナイーブ以下（DEV 0.1857 / OOS 0.6134）
+- EXP-0014 ridge_noenergy: OOSでナイーブ以下（DEV 0.1607 / OOS 0.4195）
 
 ## 🏆 コアCPI（食料・エネルギーを除く） ランキング Top 10（OOS RMSEが小さい順・候補条件を満たしたものだけ）
 
@@ -45,9 +47,15 @@
 - EXP-0010 ridge_ppi: OOSでナイーブ以下（DEV 0.0758 / OOS 0.2331）
 - EXP-0011 ridge_energy: OOSでナイーブ以下（DEV 0.0734 / OOS 0.2362）
 - EXP-0012 ridge_expectations: OOSでナイーブ以下（DEV 0.0703 / OOS 0.2287）
+- EXP-0013 ridge_slow: OOSでナイーブ以下（DEV 0.0596 / OOS 0.2251）
+- EXP-0014 ridge_noenergy: OOSでナイーブ以下（DEV 0.0597 / OOS 0.2202）
+- EXP-0015 enet_noenergy: OOSでナイーブ以下（DEV 0.0594 / OOS 0.2147）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0015** enet_noenergy（2026-11-12 21:44 JST）: 総合 DEV 0.1616 / OOS 0.2691（ナイーブ 0.3172）→✅候補 ｜ コア DEV 0.0594 / OOS 0.2147（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0015.md)
+- **EXP-0014** ridge_noenergy（2026-11-12 21:43 JST）: 総合 DEV 0.1607 / OOS 0.4195（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0597 / OOS 0.2202（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0014.md)
+- **EXP-0013** ridge_slow（2026-11-12 21:43 JST）: 総合 DEV 0.1857 / OOS 0.6134（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0596 / OOS 0.2251（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0013.md)
 - **EXP-0012** ridge_expectations（2026-11-12 21:38 JST）: 総合 DEV 0.2217 / OOS 0.2684（ナイーブ 0.3144）→✅候補 ｜ コア DEV 0.0703 / OOS 0.2287（ナイーブ 0.1778）→棄却 [詳細](experiments/EXP-0012.md)
 - **EXP-0011** ridge_energy（2026-11-12 21:38 JST）: 総合 DEV 0.1715 / OOS 0.2429（ナイーブ 0.3142）→✅候補 ｜ コア DEV 0.0734 / OOS 0.2362（ナイーブ 0.1768）→棄却 [詳細](experiments/EXP-0011.md)
 - **EXP-0010** ridge_ppi（2026-11-12 21:37 JST）: 総合 DEV 0.2838 / OOS 0.2980（ナイーブ 0.3144）→✅候補 ｜ コア DEV 0.0758 / OOS 0.2331（ナイーブ 0.1778）→棄却 [詳細](experiments/EXP-0010.md)
