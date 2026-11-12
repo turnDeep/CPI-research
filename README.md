@@ -16,18 +16,20 @@
 | 2 | EXP-0003 | ridge_market | 0.1298 | 0.2194 | 0.1706 | 79 | 3回目 |
 | 3 | EXP-0007 | rf_all | 0.1376 | 0.2199 | 0.1652 | 77 | 7回目 |
 | 4 | EXP-0002 | ridge_goods | 0.1797 | 0.2247 | 0.1749 | 79 | 2回目 |
-| 5 | EXP-0008 | gbm_all | 0.1761 | 0.2366 | 0.1777 | 77 | 8回目 |
-| 6 | EXP-0011 | ridge_energy | 0.1715 | 0.2429 | 0.1859 | 80 | 11回目 |
-| 7 | EXP-0005 | lasso_all | 0.1194 | 0.2535 | 0.1800 | 77 | 5回目 |
-| 8 | EXP-0012 | ridge_expectations | 0.2217 | 0.2684 | 0.1994 | 79 | 12回目 |
-| 9 | EXP-0015 | enet_noenergy | 0.1616 | 0.2691 | 0.1965 | 77 | 15回目 |
-| 10 | EXP-0001 | ridge_all | 0.1319 | 0.2825 | 0.1875 | 77 | 1回目 |
+| 5 | EXP-0016 | gbm_goods | 0.2371 | 0.2317 | 0.1732 | 79 | 16回目 |
+| 6 | EXP-0008 | gbm_all | 0.1761 | 0.2366 | 0.1777 | 77 | 8回目 |
+| 7 | EXP-0011 | ridge_energy | 0.1715 | 0.2429 | 0.1859 | 80 | 11回目 |
+| 8 | EXP-0005 | lasso_all | 0.1194 | 0.2535 | 0.1800 | 77 | 5回目 |
+| 9 | EXP-0012 | ridge_expectations | 0.2217 | 0.2684 | 0.1994 | 79 | 12回目 |
+| 10 | EXP-0015 | enet_noenergy | 0.1616 | 0.2691 | 0.1965 | 77 | 15回目 |
 
 ### 総合CPI ランキング対象外
 
 - EXP-0004 ridge_real: OOSでナイーブ以下（DEV 0.1970 / OOS 0.3435）
 - EXP-0013 ridge_slow: OOSでナイーブ以下（DEV 0.1857 / OOS 0.6134）
 - EXP-0014 ridge_noenergy: OOSでナイーブ以下（DEV 0.1607 / OOS 0.4195）
+- EXP-0017 gbm_slow: OOSでナイーブ以下（DEV 0.2167 / OOS 0.3318）
+- EXP-0018 rf_noenergy: OOSでナイーブ以下（DEV 0.1526 / OOS 0.3393）
 
 ## 🏆 コアCPI（食料・エネルギーを除く） ランキング Top 10（OOS RMSEが小さい順・候補条件を満たしたものだけ）
 
@@ -50,9 +52,15 @@
 - EXP-0013 ridge_slow: OOSでナイーブ以下（DEV 0.0596 / OOS 0.2251）
 - EXP-0014 ridge_noenergy: OOSでナイーブ以下（DEV 0.0597 / OOS 0.2202）
 - EXP-0015 enet_noenergy: OOSでナイーブ以下（DEV 0.0594 / OOS 0.2147）
+- EXP-0016 gbm_goods: DEV・OOSともナイーブ以下（DEV 0.0832 / OOS 0.2294）
+- EXP-0017 gbm_slow: OOSでナイーブ以下（DEV 0.0632 / OOS 0.2162）
+- EXP-0018 rf_noenergy: OOSでナイーブ以下（DEV 0.0605 / OOS 0.2306）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0018** rf_noenergy（2026-11-12 21:59 JST）: 総合 DEV 0.1526 / OOS 0.3393（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0605 / OOS 0.2306（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0018.md)
+- **EXP-0017** gbm_slow（2026-11-12 21:56 JST）: 総合 DEV 0.2167 / OOS 0.3318（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0632 / OOS 0.2162（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0017.md)
+- **EXP-0016** gbm_goods（2026-11-12 21:55 JST）: 総合 DEV 0.2371 / OOS 0.2317（ナイーブ 0.3144）→✅候補 ｜ コア DEV 0.0832 / OOS 0.2294（ナイーブ 0.1778）→棄却 [詳細](experiments/EXP-0016.md)
 - **EXP-0015** enet_noenergy（2026-11-12 21:44 JST）: 総合 DEV 0.1616 / OOS 0.2691（ナイーブ 0.3172）→✅候補 ｜ コア DEV 0.0594 / OOS 0.2147（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0015.md)
 - **EXP-0014** ridge_noenergy（2026-11-12 21:43 JST）: 総合 DEV 0.1607 / OOS 0.4195（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0597 / OOS 0.2202（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0014.md)
 - **EXP-0013** ridge_slow（2026-11-12 21:43 JST）: 総合 DEV 0.1857 / OOS 0.6134（ナイーブ 0.3172）→棄却 ｜ コア DEV 0.0596 / OOS 0.2251（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0013.md)

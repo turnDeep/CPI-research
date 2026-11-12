@@ -92,6 +92,9 @@ STRATEGIES = {
     "ridge_slow": ("slow", "ridge"),
     "ridge_noenergy": ("noenergy", "ridge"),
     "enet_noenergy": ("noenergy", "enet"),
+    "gbm_goods": ("goods", "gbm"),
+    "gbm_slow": ("slow", "gbm"),
+    "rf_noenergy": ("noenergy", "rf"),
 }
 
 
