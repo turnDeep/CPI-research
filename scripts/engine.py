@@ -55,6 +55,8 @@ FEATURE_SETS = {
     # 第97弾（2026-11-13）: claims 派生列つき slow_lag / 0239+0340 アンサンブル用の和集合
     "slow_lag_claims": ["ppi", "food", "labor", "demand", "housing", "alt_prices", "cpi_lag", "claims"],
     "lag_gas_real_claims": ["cpi_lag", "labor", "demand", "housing", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第98弾（2026-11-13）: 0239+0342 アンサンブル用の和集合（lag_gas ∪ slow_lag_claims）
+    "lag_gas_slow_claims": ["ppi", "food", "labor", "demand", "housing", "alt_prices", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -887,6 +889,21 @@ class EnsOwnMHClaims(EnsOwnMH):
     b_set = "real_lag_claims"
 
 
+# ---------- 第98弾（2026-11-13、0239系＋0342系の条件維持 50:50 アンサンブル） ----------
+class EnsOwnMHClaimsSlow(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0342 系（水準型+Manheim、slow_lag_claims）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、b は EXP-0342 の
+    DEV 選定値（総合 (0.03, 0.8)、コア (0.01, 0.5)）を事前固定として使う。混合比率は探索しない。
+    0342 の DEV 選定値は 0340 の値と同一（総合 (0.03, 0.8)、コア (0.01, 0.5)）のため
+    SPEC は EnsOwnMHClaims と同一で、b_set だけが slow_lag_claims に変わる。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "w": 0.5}
+    b_set = "slow_lag_claims"
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -962,6 +979,11 @@ MODELS = {
     "ens_own_mh_w25": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC, w=0.25)]),
     # 第97弾: 0239系+0340系（claims付き実物）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims": (lambda p: EnsOwnMHClaims(p), [dict(EnsOwnMHClaims.SPEC)]),
+    # 第98弾: 0239系+0340系アンサンブルの混合重みを事前固定した版（w=0.75 / w=0.25）。グリッドは w 固定の1点のみ。
+    "ens_own_mh_claims_w75": (lambda p: EnsOwnMHClaims(p), [dict(EnsOwnMHClaims.SPEC, w=0.75)]),
+    "ens_own_mh_claims_w25": (lambda p: EnsOwnMHClaims(p), [dict(EnsOwnMHClaims.SPEC, w=0.25)]),
+    # 第98弾: 0239系+0342系（claims付き slow）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_claims_slow": (lambda p: EnsOwnMHClaimsSlow(p), [dict(EnsOwnMHClaimsSlow.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1254,6 +1276,11 @@ STRATEGIES = {
     "enet_mh_real_lag_claims_ew60_m": ("real_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第97弾: 0239系+0340系（claims付き実物）の条件維持 50:50 アンサンブル
     "ens_239_340_own": ("lag_gas_real_claims", "ens_own_mh_claims", {"halflife": 60, "refit_every": 1}),
+    # 第98弾: 0239系+0340系アンサンブルの混合重みを事前固定（50:50 の EXP-0343 からの両方向）
+    "ens_239_340_own_w75": ("lag_gas_real_claims", "ens_own_mh_claims_w75", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_own_w25": ("lag_gas_real_claims", "ens_own_mh_claims_w25", {"halflife": 60, "refit_every": 1}),
+    # 第98弾: 0239系+0342系（claims付き slow）の条件維持 50:50 アンサンブル
+    "ens_239_342_own": ("lag_gas_slow_claims", "ens_own_mh_claims_slow", {"halflife": 60, "refit_every": 1}),
     # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
     "enet_mh_slow_lag_claims_ew60_m": ("slow_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
