@@ -497,6 +497,12 @@ MODELS = {
                           _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3], "sa_mult": [1.0, 0.3]})),
     "bottomup_mh_np_sa_hl24": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=24, serv_alpha_mult=p["sa_mult"]),
                           _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "sa_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_ga_sa_hl36_sw60": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36, share_window=60, goods_alpha_mult=p["ga_mult"], serv_alpha_mult=p["sa_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3], "sa_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_sa_hl36_sw60": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36, share_window=60, serv_alpha_mult=p["sa_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "sa_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_ga_sa_hl24_sw60": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=24, share_window=60, goods_alpha_mult=p["ga_mult"], serv_alpha_mult=p["sa_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3], "sa_mult": [1.0, 0.3]})),
 }
 
 STRATEGIES = {
@@ -728,6 +734,9 @@ STRATEGIES = {
     "bottomup_mh_np_ga_sa_lag_gas_sw60": ("lag_gas", "bottomup_mh_np_ga_sa_sw60", {"refit_every": 1}),
     "bottomup_mh_np_ga_sa_lag_gas_hl24": ("lag_gas", "bottomup_mh_np_ga_sa_hl24", {"refit_every": 1}),
     "bottomup_mh_np_sa_lag_gas_hl24": ("lag_gas", "bottomup_mh_np_sa_hl24", {"refit_every": 1}),
+    "bottomup_mh_np_ga_sa_lag_gas_hl36_sw60": ("lag_gas", "bottomup_mh_np_ga_sa_hl36_sw60", {"refit_every": 1}),
+    "bottomup_mh_np_sa_lag_gas_hl36_sw60": ("lag_gas", "bottomup_mh_np_sa_hl36_sw60", {"refit_every": 1}),
+    "bottomup_mh_np_ga_sa_lag_gas_hl24_sw60": ("lag_gas", "bottomup_mh_np_ga_sa_hl24_sw60", {"refit_every": 1}),
 }
 
 
