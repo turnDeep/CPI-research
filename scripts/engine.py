@@ -57,6 +57,9 @@ FEATURE_SETS = {
     "lag_gas_real_claims": ["cpi_lag", "labor", "demand", "housing", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     # 第98弾（2026-11-13）: 0239+0342 アンサンブル用の和集合（lag_gas ∪ slow_lag_claims）
     "lag_gas_slow_claims": ["ppi", "food", "labor", "demand", "housing", "alt_prices", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第100弾（2026-11-13）: claims 派生列つき noenergy_lag / expectations_lag（0340・0342 の転移の続き）
+    "noenergy_lag_claims": ["food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag", "claims"],
+    "expectations_lag_claims": ["expectations", "cpi_lag", "claims"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -918,6 +921,11 @@ class EnsOwnMH3Way(EnsOwnMH):
     b_set = "real_lag_claims"
     c_set = "slow_lag_claims"
 
+    def __init__(self, spec=None):
+        super().__init__(spec)
+        # 第100弾: a（0239系）の重み w_a。既定 1/3 で等重み版と同一。w_a=0.5 なら弱い側は各 0.25。
+        self.wa = float(self.spec.get("w_a", 1.0 / 3.0))
+
     def _params3(self):
         suf = "h" if getattr(self, "target_col_", "y") == "y" else "c"
         s = self.spec
@@ -948,11 +956,13 @@ class EnsOwnMH3Way(EnsOwnMH):
         pa = float(np.asarray(self.a_.predict_ctx(X[:, self.ia_], ctx)).ravel()[0])
         pb = float(np.asarray(self.b_.predict_ctx(X[:, self.ib_], ctx)).ravel()[0])
         pc = float(np.asarray(self.c_.predict_ctx(X[:, self.ic_], ctx)).ravel()[0])
-        return np.array([(pa + pb + pc) / 3.0])
+        wb = (1.0 - self.wa) / 2.0
+        return np.array([self.wa * pa + wb * pb + wb * pc])
 
     def predict(self, X):
         X = np.asarray(X, dtype=float)
-        return (self.a_.predict(X[:, self.ia_]) + self.b_.predict(X[:, self.ib_]) + self.c_.predict(X[:, self.ic_])) / 3.0
+        wb = (1.0 - self.wa) / 2.0
+        return self.wa * self.a_.predict(X[:, self.ia_]) + wb * self.b_.predict(X[:, self.ib_]) + wb * self.c_.predict(X[:, self.ic_])
 
 
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
@@ -1040,6 +1050,8 @@ MODELS = {
     "ens_own_mh_claims_slow_w25": (lambda p: EnsOwnMHClaimsSlow(p), [dict(EnsOwnMHClaimsSlow.SPEC, w=0.25)]),
     # 第99弾: 0239系+0340系+0342系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_3way": (lambda p: EnsOwnMH3Way(p), [dict(EnsOwnMH3Way.SPEC)]),
+    # 第100弾: 0239系+0340系+0342系の条件維持 3者アンサンブルで、0239系の重みを事前固定 w_a=0.5（弱い側は各 0.25）。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_w50": (lambda p: EnsOwnMH3Way(p), [dict(EnsOwnMH3Way.SPEC, w_a=0.5)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1342,6 +1354,11 @@ STRATEGIES = {
     "ens_239_342_own_w25": ("lag_gas_slow_claims", "ens_own_mh_claims_slow_w25", {"halflife": 60, "refit_every": 1}),
     # 第99弾: 0239系+0340系+0342系の条件維持 3者等重みアンサンブル（和集合は lag_gas_slow_claims と同一。real_lag_claims ⊂ slow_lag_claims のため）
     "ens_239_340_342_own": ("lag_gas_slow_claims", "ens_own_mh_3way", {"halflife": 60, "refit_every": 1}),
+    # 第100弾: claims 派生列つき noenergy_lag / expectations_lag（0340・0342 の転移の続き）
+    "enet_mh_noenergy_lag_claims_ew60_m": ("noenergy_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_mh_expectations_lag_claims_ew60_m": ("expectations_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    # 第100弾: 0239系+0340系+0342系の条件維持 3者アンサンブルで 0239系の重みを事前固定 0.5（弱い側は各 0.25）
+    "ens_239_340_342_own_w50": ("lag_gas_slow_claims", "ens_own_mh_3way_w50", {"halflife": 60, "refit_every": 1}),
     # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
     "enet_mh_slow_lag_claims_ew60_m": ("slow_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
