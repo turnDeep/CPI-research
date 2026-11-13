@@ -136,11 +136,30 @@ def ranking_block(results, tname, graph_ok=False):
     inelig = [r for r in done if r["targets"][tname]["verdict"] != "candidate"]
     lines = [f"## 🏆 {TN[tname]} ランキング Top 10（OOS RMSEが小さい順・候補条件を満たしたものだけ）", ""]
     if elig:
-        lines.append("| 順位 | 実験 | 手法 | DEV RMSE | OOS RMSE | OOS MAE | OOS n | OOS参照 |")
-        lines.append("|---|---|---|---|---|---|---|---|")
+        sec = {}
+        try:
+            import scorecard
+            for r in elig[:10]:
+                try:
+                    sec[r["exp_id"]] = scorecard.metrics_for(r, tname)
+                except Exception as e:
+                    print(f"scorecard skip {r['exp_id']} ({tname}): {e}")
+                    sec[r["exp_id"]] = None
+        except Exception as e:
+            print("scorecard unavailable:", e)
+        lines.append("| 順位 | 実験 | 手法 | DEV RMSE | OOS RMSE | OOS MAE | onset RMSE | 追従率 | 分散比 | OOS n | OOS参照 |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for i, r in enumerate(elig[:10], 1):
             t = r["targets"][tname]
-            lines.append(f"| {i} | {r['exp_id']} | {r['strategy']} | {t['dev']['rmse']:.4f} | {t['oos']['rmse']:.4f} | {t['oos']['mae']:.4f} | {t['oos']['n']} | {t['oos_look']}回目 |")
+            m = sec.get(r["exp_id"]) or {}
+            onset = f"{m['onset_rmse']:.3f}" if m.get("onset_rmse") is not None else "—"
+            track = f"{m['tracking_big']:.2f}" if m.get("tracking_big") is not None else "—"
+            varr = f"{m['var_ratio']:.2f}" if m.get("var_ratio") is not None else "—"
+            lines.append(f"| {i} | {r['exp_id']} | {r['strategy']} | {t['dev']['rmse']:.4f} | {t['oos']['rmse']:.4f} | {t['oos']['mae']:.4f} | {onset} | {track} | {varr} | {t['oos']['n']} | {t['oos_look']}回目 |")
+        ref = next((sec[r["exp_id"]] for r in elig[:10] if sec.get(r["exp_id"])), None)
+        if ref:
+            lines.append("")
+            lines.append(f"副指標（OOS・併記のみで候補判定には使わない）: onset RMSE は |実績−前月値|≥0.3 の変動開始月（{ref['n_onset']}か月）だけのRMSE（ナイーブ {ref['naive_onset_rmse']:.3f}）。追従率は |実績|≥0.5 の月（{ref['n_big']}か月）での振幅の追随（1.00=完全追随、ナイーブ {ref['naive_tracking_big']:.2f}）。分散比は予測のばらつき÷実績のばらつき（1未満は圧縮）。「—」は公表RMSEを再現できなかった実験（旧パネル等）。")
     else:
         lines.append("現在、候補条件（DEV・OOS両方でナイーブ超え）を満たす手法はありません。ナイーブ予測が現時点の物差しです。")
     lines.append("")
@@ -169,6 +188,7 @@ def build_readme(results, graph_ok=None):
     lines.append("- 選定: DEV（2008-01〜2019-12のバックテスト）だけで、対象ごとにモデルとパラメータを選ぶ")
     lines.append("- 評価: OOS（2020-01〜最新）を選定後に一度だけ評価。RMSEの単位は%ポイント")
     lines.append("- 候補条件: DEV・OOSの**両方**でナイーブ予測（前月の前月比をそのまま予測、同一月集合）を上回ること")
+    lines.append("- 副指標: ランキング表には追従の副指標（onset RMSE・追従率・分散比）も併記する。RMSEは平均へ圧縮した予測を優遇するため、変動開始月と大変動月の成績を分けて見る。副指標は表示専用で、候補判定には使わない")
     lines.append("- 留保: 現在ビンテージのデータ（季節調整の改定を含む）。発表ラグは一律ルールで近似。OOSはコロナ・インフレ高騰期を含む")
     lines.append("- 取得データと出典の一覧: [data/README.md](data/README.md)")
     lines.append("")
@@ -284,7 +304,7 @@ def main():
         if os.path.isfile(src):
             shutil.copyfile(src, dst)
     for name in ("config.yaml", "engine.py", "evaluator.py", "data_fetch.py", "build_panel_v3.py",
-                 "build_goods_drivers.py", "publish_cpi_research.py"):
+                 "build_goods_drivers.py", "publish_cpi_research.py", "scorecard.py", "analyze_scorecard.py"):
         srcp = os.path.join(BASE, name)
         if os.path.isfile(srcp):
             shutil.copyfile(srcp, os.path.join(REPO, "scripts", name))
