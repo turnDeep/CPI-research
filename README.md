@@ -312,9 +312,13 @@
 - EXP-0290 enet_goods_lag: OOSでナイーブ以下（DEV 0.0728 / OOS 0.1887）
 - EXP-0292 lasso_expectations_lag: OOSでナイーブ以下（DEV 0.0687 / OOS 0.1832）
 - EXP-0293 lasso_goods_lag: OOSでナイーブ以下（DEV 0.0723 / OOS 0.1919）
+- EXP-0294 gbm_energy_lag: OOSでナイーブ以下（DEV 0.0778 / OOS 0.2010）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0296** enet_market_lag（2026-11-13 15:56 JST）: 総合 DEV 0.1174 / OOS 0.1903（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0593 / OOS 0.1771（ナイーブ 0.1800）→✅候補 [詳細](experiments/EXP-0296.md)
+- **EXP-0295** enet_expectations_lag（2026-11-13 15:56 JST）: 総合 DEV 0.2422 / OOS 0.2436（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0683 / OOS 0.1781（ナイーブ 0.1800）→✅候補 [詳細](experiments/EXP-0295.md)
+- **EXP-0294** gbm_energy_lag（2026-11-13 15:56 JST）: 総合 DEV 0.2314 / OOS 0.1781（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0778 / OOS 0.2010（ナイーブ 0.1789）→棄却 [詳細](experiments/EXP-0294.md)
 - **EXP-0293** lasso_goods_lag（2026-11-13 15:46 JST）: 総合 DEV 0.1734 / OOS 0.1870（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0723 / OOS 0.1919（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0293.md)
 - **EXP-0292** lasso_expectations_lag（2026-11-13 15:46 JST）: 総合 DEV 0.2431 / OOS 0.2427（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0687 / OOS 0.1832（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0292.md)
 - **EXP-0291** enet_energy_lag（2026-11-13 15:45 JST）: 総合 DEV 0.1642 / OOS 0.1678（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0711 / OOS 0.1785（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0291.md)
