@@ -656,6 +656,48 @@ class BottomUpSplitEN(BottomUpEN):
         return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
 
 
+# ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
+# EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
+# OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
+# 重みは事前固定の等重み（0.5/0.5）で、DEVで重みは選ばない。両モデルとも DEV で
+# 同一 (alpha, l1_ratio) を使う。直接型は lag_gas 特徴量＋Manheim内部追加、
+# ボトムアップ側は X を使わず panel_v3 からセルを推定するため、特徴量セットは lag_gas。
+class EnsDirectBU:
+    """直接型（Manheim追加の水準型 or 変化分回帰）とボトムアップ分割版の等重み平均。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.5, direct="enet_mh", bottomup="split2"):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+        self.direct_kind, self.bottomup_kind = direct, bottomup
+
+    def set_target(self, target_col):
+        self.target_col_ = target_col
+
+    def _make_direct(self):
+        if self.direct_kind == "enet_delta_mh":
+            return DeltaENMH(alpha=self.alpha, l1_ratio=self.l1_ratio)
+        return EnetMH(alpha=self.alpha, l1_ratio=self.l1_ratio)
+
+    def _make_bottomup(self):
+        kw = dict(alpha=self.alpha, l1_ratio=self.l1_ratio, use_path=False, goods_manheim=True,
+                  split_goods=True, split_serv=True)
+        if self.bottomup_kind == "split2_hl36":
+            kw["halflife"] = 36
+        return BottomUpSplitEN(**kw)
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        self.direct_ = self._make_direct()
+        self.bottomup_ = self._make_bottomup()
+        self.bottomup_.set_target(getattr(self, "target_col_", "y"))
+        self.direct_.fit_indexed(X, y, index, sample_weight=sample_weight, feature_names=feature_names)
+        self.bottomup_.fit_indexed(X, y, index, sample_weight=sample_weight, feature_names=feature_names)
+        return self
+
+    def predict_ctx(self, X, ctx):
+        pd_ = float(np.asarray(self.direct_.predict_ctx(X, ctx)).ravel()[0])
+        pb = float(np.asarray(self.bottomup_.predict_ctx(X, ctx)).ravel()[0])
+        return np.array([0.5 * pd_ + 0.5 * pb])
+
+
 MODELS = {
     "ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=p["alpha"]))]),
               _grid({"alpha": [0.1, 1.0, 10.0, 100.0, 1000.0]})),
@@ -701,6 +743,12 @@ MODELS = {
                                      _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_sserv_slow": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_serv=True, shelter_halflife=180, nonshelter_halflife=48),
                                _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_direct_bu": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], direct="enet_mh", bottomup="split2"),
+                      _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_direct_bu_hl36": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], direct="enet_mh", bottomup="split2_hl36"),
+                           _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_delta_bu": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], direct="enet_delta_mh", bottomup="split2"),
+                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "enet_shrinklong": (lambda p: ShrinkLongEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], lam=p["lam"]),
                         _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "lam": [0.25, 0.5, 0.75]})),
     "enet_seasgas": (lambda p: SeasonalGasEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
@@ -841,6 +889,9 @@ STRATEGIES = {
     "bottomup_mh_split2_np_lag_gas_sw60": ("lag_gas", "bottomup_mh_split2_sw60", {"refit_every": 1}),
     "bottomup_mh_split2_np_lag_gas_hl36_sw60": ("lag_gas", "bottomup_mh_split2_hl36_sw60", {"refit_every": 1}),
     "bottomup_mh_sserv_np_slow_lag_gas": ("lag_gas", "bottomup_mh_sserv_slow", {"refit_every": 1}),
+    "ens_direct_bu_split2": ("lag_gas", "ens_direct_bu", {"refit_every": 1}),
+    "ens_direct_bu_split2_hl36": ("lag_gas", "ens_direct_bu_hl36", {"refit_every": 1}),
+    "ens_delta_bu_split2": ("lag_gas", "ens_delta_bu", {"refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
