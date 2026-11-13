@@ -348,6 +348,9 @@
 
 ## 検証ログ（新しい順）
 
+- **EXP-0358** ens_239_355_own（2026-11-13 19:17 JST）: 総合 DEV 0.1140 / OOS 0.1700（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0592 / OOS 0.1390（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0358.md)
+- **EXP-0357** enet_mh_energy_lag_claims_ew60_m（2026-11-13 19:17 JST）: 総合 DEV 0.1630 / OOS 0.1663（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0661 / OOS 0.1577（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0357.md)
+- **EXP-0356** enet_mh_ppi_lag_claims_ew60_m（2026-11-13 19:17 JST）: 総合 DEV 0.2716 / OOS 0.2496（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0662 / OOS 0.1629（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0356.md)
 - **EXP-0355** enet_mh_market_lag_claims_ew60_m（2026-11-13 19:07 JST）: 総合 DEV 0.1156 / OOS 0.1752（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0600 / OOS 0.1408（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0355.md)
 - **EXP-0354** enet_mh_goods_lag_claims_ew60_m（2026-11-13 19:06 JST）: 総合 DEV 0.1657 / OOS 0.1683（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0675 / OOS 0.1514（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0354.md)
 - **EXP-0353** ens_239_351_own（2026-11-13 19:06 JST）: 総合 DEV 0.1541 / OOS 0.1911（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0654 / OOS 0.1374（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0353.md)
