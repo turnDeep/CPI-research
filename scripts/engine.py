@@ -904,6 +904,57 @@ class EnsOwnMHClaimsSlow(EnsOwnMH):
     b_set = "slow_lag_claims"
 
 
+# ---------- 第99弾（2026-11-13、0239系＋0340系＋0342系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3Way(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
+    EXP-0342 系（水準型+Manheim、slow_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0340 の値、c は EXP-0342 の値（総合 (0.03, 0.8)、コア (0.01, 0.5)。b と同一）を
+    事前固定として使う。混合比率の探索はしない。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.01, "c_l1_c": 0.5}
+    b_set = "real_lag_claims"
+    c_set = "slow_lag_claims"
+
+    def _params3(self):
+        suf = "h" if getattr(self, "target_col_", "y") == "y" else "c"
+        s = self.spec
+        return ((s[f"a_alpha_{suf}"], s[f"a_l1_{suf}"]),
+                (s[f"b_alpha_{suf}"], s[f"b_l1_{suf}"]),
+                (s[f"c_alpha_{suf}"], s[f"c_l1_{suf}"]))
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        names = list(feature_names)
+        pos = {n: i for i, n in enumerate(names)}
+        fa = features_for("lag_gas")
+        fb = features_for(getattr(self, "b_set", "real_lag"))
+        fc = features_for(getattr(self, "c_set", "slow_lag_claims"))
+        self.ia_ = [pos[n] for n in fa]
+        self.ib_ = [pos[n] for n in fb]
+        self.ic_ = [pos[n] for n in fc]
+        (aa, al), (ba, bl), (ca, cl) = self._params3()
+        Xa = np.asarray(X, dtype=float)[:, self.ia_]
+        Xb = np.asarray(X, dtype=float)[:, self.ib_]
+        Xc = np.asarray(X, dtype=float)[:, self.ic_]
+        self.a_ = EnetMH(alpha=aa, l1_ratio=al).fit_indexed(Xa, y, index, sample_weight=sample_weight, feature_names=fa)
+        self.b_ = EnetMH(alpha=ba, l1_ratio=bl).fit_indexed(Xb, y, index, sample_weight=sample_weight, feature_names=fb)
+        self.c_ = EnetMH(alpha=ca, l1_ratio=cl).fit_indexed(Xc, y, index, sample_weight=sample_weight, feature_names=fc)
+        return self
+
+    def predict_ctx(self, X, ctx):
+        X = np.asarray(X, dtype=float)
+        pa = float(np.asarray(self.a_.predict_ctx(X[:, self.ia_], ctx)).ravel()[0])
+        pb = float(np.asarray(self.b_.predict_ctx(X[:, self.ib_], ctx)).ravel()[0])
+        pc = float(np.asarray(self.c_.predict_ctx(X[:, self.ic_], ctx)).ravel()[0])
+        return np.array([(pa + pb + pc) / 3.0])
+
+    def predict(self, X):
+        X = np.asarray(X, dtype=float)
+        return (self.a_.predict(X[:, self.ia_]) + self.b_.predict(X[:, self.ib_]) + self.c_.predict(X[:, self.ic_])) / 3.0
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -984,6 +1035,11 @@ MODELS = {
     "ens_own_mh_claims_w25": (lambda p: EnsOwnMHClaims(p), [dict(EnsOwnMHClaims.SPEC, w=0.25)]),
     # 第98弾: 0239系+0342系（claims付き slow）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims_slow": (lambda p: EnsOwnMHClaimsSlow(p), [dict(EnsOwnMHClaimsSlow.SPEC)]),
+    # 第99弾: 0239系+0342系アンサンブルの混合重みを事前固定した版（w=0.75 / w=0.25）。グリッドは w 固定の1点のみ。
+    "ens_own_mh_claims_slow_w75": (lambda p: EnsOwnMHClaimsSlow(p), [dict(EnsOwnMHClaimsSlow.SPEC, w=0.75)]),
+    "ens_own_mh_claims_slow_w25": (lambda p: EnsOwnMHClaimsSlow(p), [dict(EnsOwnMHClaimsSlow.SPEC, w=0.25)]),
+    # 第99弾: 0239系+0340系+0342系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way": (lambda p: EnsOwnMH3Way(p), [dict(EnsOwnMH3Way.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1281,6 +1337,11 @@ STRATEGIES = {
     "ens_239_340_own_w25": ("lag_gas_real_claims", "ens_own_mh_claims_w25", {"halflife": 60, "refit_every": 1}),
     # 第98弾: 0239系+0342系（claims付き slow）の条件維持 50:50 アンサンブル
     "ens_239_342_own": ("lag_gas_slow_claims", "ens_own_mh_claims_slow", {"halflife": 60, "refit_every": 1}),
+    # 第99弾: 0239系+0342系アンサンブルの混合重みを事前固定（50:50 の EXP-0346 からの両方向）
+    "ens_239_342_own_w75": ("lag_gas_slow_claims", "ens_own_mh_claims_slow_w75", {"halflife": 60, "refit_every": 1}),
+    "ens_239_342_own_w25": ("lag_gas_slow_claims", "ens_own_mh_claims_slow_w25", {"halflife": 60, "refit_every": 1}),
+    # 第99弾: 0239系+0340系+0342系の条件維持 3者等重みアンサンブル（和集合は lag_gas_slow_claims と同一。real_lag_claims ⊂ slow_lag_claims のため）
+    "ens_239_340_342_own": ("lag_gas_slow_claims", "ens_own_mh_3way", {"halflife": 60, "refit_every": 1}),
     # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
     "enet_mh_slow_lag_claims_ew60_m": ("slow_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
