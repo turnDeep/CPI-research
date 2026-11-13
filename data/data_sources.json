@@ -1,1 +1,245 @@
-{"external":{"manheim":{"name":"Manheim 中古車卸売価格指数 (Manheim Used Vehicle Value Index、季節調整済、1997年1月=100に再基準化)","notes":"公表は翌月の第5営業日。manheim_oct2026.xlsx が原ファイル、manheim_index.csv はその DATA シートから抽出した月次指数（1997-01〜2026-10）。","source":"Cox Automotive (Manheim)","url":"https://www.coxautoinc.com/market-insights/","via":"Cox Automotive 公式サイトの月次インサイト記事に付随する公開 Excel ファイル (Oct-2026版) の 'Download the Data' リンクから取得"}},"note":"CPI予測botが取得した系列の出典マニフェスト。via は全て FRED (Federal Reserve Bank of St. Louis) の fredgraph CSV（取得日 2026-11-12〜13、現在ビンテージ＝改定後の値）。source は原資料の公表機関。","series":{"CES0500000003":{"name":"平均時給（民間非農業、季節調整済）","source":"米国労働統計局 (BLS)"},"CPIAPPSL":{"name":"CPI アパレル（季節調整済）","source":"米国労働統計局 (BLS)"},"CPIAUCSL":{"name":"消費者物価指数（総合、季節調整済）","source":"米国労働統計局 (BLS)"},"CPIENGSL":{"name":"CPI エネルギー（季節調整済）","source":"米国労働統計局 (BLS)"},"CPILFESL":{"name":"消費者物価指数（食料・エネルギーを除く、季節調整済）","source":"米国労働統計局 (BLS)"},"CPIUFDSL":{"name":"CPI 食料（季節調整済）","source":"米国労働統計局 (BLS)"},"CSUSHPISA":{"name":"Case-Shiller 全米住宅価格指数（季節調整済）","source":"S&P Dow Jones Indices"},"CUSR0000SACL1E":{"name":"CPI コア財（食料・エネルギー財を除く財、季節調整済）","source":"米国労働統計局 (BLS)"},"CUSR0000SAH1":{"name":"CPI 住居 (Shelter、季節調整済)","source":"米国労働統計局 (BLS)"},"CUSR0000SAM1":{"name":"CPI 医療財 (Medical care commodities、季節調整済)","source":"米国労働統計局 (BLS)"},"CUSR0000SAS":{"name":"CPI サービス（季節調整済）","source":"米国労働統計局 (BLS)"},"CUSR0000SASLE":{"name":"CPI エネルギーを除くサービス（季節調整済）","source":"米国労働統計局 (BLS)"},"CUSR0000SEHA":{"name":"CPI 家賃 (Rent of primary residence、季節調整済)","source":"米国労働統計局 (BLS)"},"CUSR0000SEHC":{"name":"CPI 帰属家賃 (Owners' equivalent rent、季節調整済)","source":"米国労働統計局 (BLS)"},"CUSR0000SETA":{"name":"CPI 自動車関連（BLS項目コード SETA、季節調整済）","source":"米国労働統計局 (BLS)"},"CUSR0000SETA01":{"name":"CPI 中古車 (Used cars and trucks、季節調整済)","source":"米国労働統計局 (BLS)"},"CUSR0000SETA02":{"name":"CPI 新車 (New vehicles、季節調整済)","source":"米国労働統計局 (BLS)"},"DCOILBRENTEU":{"name":"原油価格 Brent（日次）","source":"米国エネルギー情報局 (EIA)"},"DCOILWTICO":{"name":"原油価格 WTI（日次）","source":"米国エネルギー情報局 (EIA)"},"DEXCHUS":{"name":"為替レート 中国人民元/米ドル（日次）","source":"連邦準備制度理事会 (FRB)"},"DEXUSEU":{"name":"為替レート 米ドル/ユーロ（日次）","source":"連邦準備制度理事会 (FRB)"},"DFF":{"name":"実効フェデラルファンド金利（日次）","source":"連邦準備制度理事会 (FRB)"},"DHHNGSP":{"name":"天然ガス価格 Henry Hub（日次）","source":"米国エネルギー情報局 (EIA)"},"DTWEXBGS":{"name":"名目広義ドル指数（日次）","source":"連邦準備制度理事会 (FRB)"},"FEDFUNDS":{"name":"実効フェデラルファンド金利（月次）","source":"連邦準備制度理事会 (FRB)"},"GASREGW":{"name":"ガソリン小売価格（レギュラー、全米平均、週次）","source":"米国エネルギー情報局 (EIA)"},"HOUST":{"name":"住宅着工件数（季節調整済・年率）","source":"米国国勢調査局 (Census)"},"ICSA":{"name":"新規失業保険申請件数（週次、季節調整済）","source":"米国労働省 (DOL)"},"INDPRO":{"name":"鉱工業生産指数（季節調整済）","source":"連邦準備制度理事会 (FRB)"},"IR40000":{"name":"輸入物価指数（用途別）: アパレル・家庭用品（綿）","source":"米国労働統計局 (BLS)"},"IR41000":{"name":"輸入物価指数（用途別）: 家具・家庭用品","source":"米国労働統計局 (BLS)"},"ISRATIO":{"name":"在庫販売比率（季節調整済）","source":"米国国勢調査局 (Census)"},"M2SL":{"name":"マネーストック M2（季節調整済）","source":"連邦準備制度理事会 (FRB)"},"MICH":{"name":"ミシガン大学 期待インフレ率（月次）","source":"ミシガン大学"},"NFCI":{"name":"シカゴ連銀 全国金融情勢指数（週次）","source":"シカゴ連邦準備銀行"},"PALUMUSDM":{"name":"アルミニウム価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"PAYEMS":{"name":"非農業部門雇用者数（季節調整済）","source":"米国労働統計局 (BLS)"},"PCEPI":{"name":"PCE価格指数（季節調整済）","source":"米国経済分析局 (BEA)"},"PCOPPUSDM":{"name":"銅価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"PERMIT":{"name":"住宅建築許可件数（季節調整済・年率）","source":"米国国勢調査局 (Census)"},"PMAIZMTUSDM":{"name":"トウモロコシ価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"PPIACO":{"name":"生産者物価指数（全商品）","source":"米国労働統計局 (BLS)"},"PRUBBUSDM":{"name":"ゴム価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"PSOYBUSDM":{"name":"大豆価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"PWHEAMTUSDM":{"name":"小麦価格（国際商品価格、月次）","source":"国際通貨基金 (IMF)"},"RSXFS":{"name":"小売売上高（飲食サービス除く、季節調整済）","source":"米国国勢調査局 (Census)"},"T10YIE":{"name":"10年ブレークイーブン・インフレ率（日次）","source":"セントルイス連邦準備銀行 (FRED算出)"},"T5YIE":{"name":"5年ブレークイーブン・インフレ率（日次）","source":"セントルイス連邦準備銀行 (FRED算出)"},"TOTALSA":{"name":"自動車販売台数（季節調整済・年率）","source":"米国経済分析局 (BEA)"},"TSIFRGHT":{"name":"貨物輸送サービス指数（季節調整済）","source":"米国運輸統計局 (BTS)"},"UNRATE":{"name":"失業率（季節調整済）","source":"米国労働統計局 (BLS)"},"WPSFD49207":{"name":"PPI 最終需要・食料/エネルギーを除く最終財 (FD49207)","source":"米国労働統計局 (BLS)"},"WPU066":{"name":"PPI 商品別 プラスチック系（商品コード 066、コードから同定）","source":"米国労働統計局 (BLS)"},"WPU1176":{"name":"PPI 商品別（商品コード 1176。タイトル未確認のためコード表示）","source":"米国労働統計局 (BLS)"},"WPU141105":{"name":"PPI 商品別 乗用車（商品コード 141105）","source":"米国労働統計局 (BLS)"},"WPU1412":{"name":"PPI 商品別 自動車部品系（商品コード 1412、コードから同定）","source":"米国労働統計局 (BLS)"}}}
+{
+ "external": {
+  "manheim": {
+   "name": "Manheim 中古車卸売価格指数 (Manheim Used Vehicle Value Index、季節調整済、1997年1月=100に再基準化)",
+   "notes": "公表は翌月の第5営業日。manheim_oct2026.xlsx が原ファイル、manheim_index.csv はその DATA シートから抽出した月次指数（1997-01〜2026-10）。",
+   "source": "Cox Automotive (Manheim)",
+   "url": "https://www.coxautoinc.com/market-insights/",
+   "via": "Cox Automotive 公式サイトの月次インサイト記事に付随する公開 Excel ファイル (Oct-2026版) の 'Download the Data' リンクから取得"
+  },
+  "cleveland_nowcast": {
+   "name": "クリーブランド連銀 Inflation Nowcasting の月次 nowcast（総合CPI・コアCPI、前月比%）。対象月ごとの日次推移から、発表直前値（系列の最終値）と月末時点値を抽出。発表値（当時の公表値）も併記",
+   "source": "Federal Reserve Bank of Cleveland",
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+   "via": "同ページのグラフ用JSON（nowcast_month.json、2013-07以降の月次パネル）を fetch_cleveland_nowcast.py で取得し、原データを data/external/nowcast_month.json、抽出CSVを data/external/cleveland_nowcast.csv に保存",
+   "notes": "nowcast は当時公表されたビンテージそのもの（後から改定されない）。発表直前値は対象月の翌月・発表直前までの情報を使うため、当botの予測時点（対象月の月末）より条件が有利。比較はREADMEのTop5グラフの破線。月末時点値もCSVに併記してある"
+  }
+ },
+ "note": "CPI予測botが取得した系列の出典マニフェスト。via は全て FRED (Federal Reserve Bank of St. Louis) の fredgraph CSV（取得日 2026-11-12〜13、現在ビンテージ＝改定後の値）。source は原資料の公表機関。",
+ "series": {
+  "CES0500000003": {
+   "name": "平均時給（民間非農業、季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CPIAPPSL": {
+   "name": "CPI アパレル（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CPIAUCSL": {
+   "name": "消費者物価指数（総合、季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CPIENGSL": {
+   "name": "CPI エネルギー（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CPILFESL": {
+   "name": "消費者物価指数（食料・エネルギーを除く、季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CPIUFDSL": {
+   "name": "CPI 食料（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CSUSHPISA": {
+   "name": "Case-Shiller 全米住宅価格指数（季節調整済）",
+   "source": "S&P Dow Jones Indices"
+  },
+  "CUSR0000SACL1E": {
+   "name": "CPI コア財（食料・エネルギー財を除く財、季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SAH1": {
+   "name": "CPI 住居 (Shelter、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SAM1": {
+   "name": "CPI 医療財 (Medical care commodities、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SAS": {
+   "name": "CPI サービス（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SASLE": {
+   "name": "CPI エネルギーを除くサービス（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SEHA": {
+   "name": "CPI 家賃 (Rent of primary residence、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SEHC": {
+   "name": "CPI 帰属家賃 (Owners' equivalent rent、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SETA": {
+   "name": "CPI 自動車関連（BLS項目コード SETA、季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SETA01": {
+   "name": "CPI 中古車 (Used cars and trucks、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "CUSR0000SETA02": {
+   "name": "CPI 新車 (New vehicles、季節調整済)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "DCOILBRENTEU": {
+   "name": "原油価格 Brent（日次）",
+   "source": "米国エネルギー情報局 (EIA)"
+  },
+  "DCOILWTICO": {
+   "name": "原油価格 WTI（日次）",
+   "source": "米国エネルギー情報局 (EIA)"
+  },
+  "DEXCHUS": {
+   "name": "為替レート 中国人民元/米ドル（日次）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "DEXUSEU": {
+   "name": "為替レート 米ドル/ユーロ（日次）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "DFF": {
+   "name": "実効フェデラルファンド金利（日次）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "DHHNGSP": {
+   "name": "天然ガス価格 Henry Hub（日次）",
+   "source": "米国エネルギー情報局 (EIA)"
+  },
+  "DTWEXBGS": {
+   "name": "名目広義ドル指数（日次）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "FEDFUNDS": {
+   "name": "実効フェデラルファンド金利（月次）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "GASREGW": {
+   "name": "ガソリン小売価格（レギュラー、全米平均、週次）",
+   "source": "米国エネルギー情報局 (EIA)"
+  },
+  "HOUST": {
+   "name": "住宅着工件数（季節調整済・年率）",
+   "source": "米国国勢調査局 (Census)"
+  },
+  "ICSA": {
+   "name": "新規失業保険申請件数（週次、季節調整済）",
+   "source": "米国労働省 (DOL)"
+  },
+  "INDPRO": {
+   "name": "鉱工業生産指数（季節調整済）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "IR40000": {
+   "name": "輸入物価指数（用途別）: アパレル・家庭用品（綿）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "IR41000": {
+   "name": "輸入物価指数（用途別）: 家具・家庭用品",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "ISRATIO": {
+   "name": "在庫販売比率（季節調整済）",
+   "source": "米国国勢調査局 (Census)"
+  },
+  "M2SL": {
+   "name": "マネーストック M2（季節調整済）",
+   "source": "連邦準備制度理事会 (FRB)"
+  },
+  "MICH": {
+   "name": "ミシガン大学 期待インフレ率（月次）",
+   "source": "ミシガン大学"
+  },
+  "NFCI": {
+   "name": "シカゴ連銀 全国金融情勢指数（週次）",
+   "source": "シカゴ連邦準備銀行"
+  },
+  "PALUMUSDM": {
+   "name": "アルミニウム価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "PAYEMS": {
+   "name": "非農業部門雇用者数（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "PCEPI": {
+   "name": "PCE価格指数（季節調整済）",
+   "source": "米国経済分析局 (BEA)"
+  },
+  "PCOPPUSDM": {
+   "name": "銅価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "PERMIT": {
+   "name": "住宅建築許可件数（季節調整済・年率）",
+   "source": "米国国勢調査局 (Census)"
+  },
+  "PMAIZMTUSDM": {
+   "name": "トウモロコシ価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "PPIACO": {
+   "name": "生産者物価指数（全商品）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "PRUBBUSDM": {
+   "name": "ゴム価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "PSOYBUSDM": {
+   "name": "大豆価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "PWHEAMTUSDM": {
+   "name": "小麦価格（国際商品価格、月次）",
+   "source": "国際通貨基金 (IMF)"
+  },
+  "RSXFS": {
+   "name": "小売売上高（飲食サービス除く、季節調整済）",
+   "source": "米国国勢調査局 (Census)"
+  },
+  "T10YIE": {
+   "name": "10年ブレークイーブン・インフレ率（日次）",
+   "source": "セントルイス連邦準備銀行 (FRED算出)"
+  },
+  "T5YIE": {
+   "name": "5年ブレークイーブン・インフレ率（日次）",
+   "source": "セントルイス連邦準備銀行 (FRED算出)"
+  },
+  "TOTALSA": {
+   "name": "自動車販売台数（季節調整済・年率）",
+   "source": "米国経済分析局 (BEA)"
+  },
+  "TSIFRGHT": {
+   "name": "貨物輸送サービス指数（季節調整済）",
+   "source": "米国運輸統計局 (BTS)"
+  },
+  "UNRATE": {
+   "name": "失業率（季節調整済）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "WPSFD49207": {
+   "name": "PPI 最終需要・食料/エネルギーを除く最終財 (FD49207)",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "WPU066": {
+   "name": "PPI 商品別 プラスチック系（商品コード 066、コードから同定）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "WPU1176": {
+   "name": "PPI 商品別（商品コード 1176。タイトル未確認のためコード表示）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "WPU141105": {
+   "name": "PPI 商品別 乗用車（商品コード 141105）",
+   "source": "米国労働統計局 (BLS)"
+  },
+  "WPU1412": {
+   "name": "PPI 商品別 自動車部品系（商品コード 1412、コードから同定）",
+   "source": "米国労働統計局 (BLS)"
+  }
+ }
+}

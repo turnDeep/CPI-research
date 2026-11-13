@@ -42,7 +42,7 @@ def top_candidates(results, tname, k=5):
     return elig[:k]
 
 
-GRAPH_STYLE = 2  # グラフの描画仕様を変えたら上げる（キャッシュ再生成のため）
+GRAPH_STYLE = 3  # グラフの描画仕様を変えたら上げる（キャッシュ再生成のため）
 
 
 def _graph_key(results):
@@ -50,7 +50,28 @@ def _graph_key(results):
     for tname in ("headline", "core"):
         key[tname] = [(r["exp_id"], r.get("ran_at", ""), str(r["targets"][tname]["best_params"]))
                       for r in top_candidates(results, tname)]
+    cle = os.path.join(BASE, "data", "external", "cleveland_nowcast.csv")
+    if os.path.isfile(cle):
+        st = os.stat(cle)
+        key["cleveland"] = [st.st_mtime, st.st_size]
     return json.dumps(key, sort_keys=True, default=str)
+
+
+def cleveland_series():
+    """クリーブランド連銀 nowcast（発表直前値）を対象ごとの Series で返す。無ければ {}。
+    データは fetch_cleveland_nowcast.py が data/external/cleveland_nowcast.csv に抽出済みのものを使う。"""
+    path = os.path.join(BASE, "data", "external", "cleveland_nowcast.csv")
+    if not os.path.isfile(path):
+        return {}
+    try:
+        import pandas as pd
+        df = pd.read_csv(path)
+        df["month"] = pd.to_datetime(df["month"])
+        df = df.set_index("month")
+        return {"headline": df["cpi_nowcast_final"], "core": df["core_nowcast_final"]}
+    except Exception as e:
+        print("cleveland load failed:", e)
+        return {}
 
 
 def make_graphs(results):
@@ -108,6 +129,14 @@ def make_graphs(results):
                 rmse = r["targets"][tname]["oos"]["rmse"]
                 ax.plot(pred.index, pred.values, lw=1.1, alpha=0.85,
                         label=f"{r['exp_id']} {r['strategy']} (OOS RMSE {rmse:.3f})")
+            cle = cleveland_series().get(tname)
+            if cle is not None:
+                import pandas as _pd
+                j = _pd.DataFrame({"a": actual}).join(cle.rename("c"), how="inner").dropna()
+                if len(j):
+                    crmse = float((((j["c"] - j["a"]) ** 2).mean()) ** 0.5)
+                    ax.plot(j.index, j["c"].values, color="darkorange", lw=1.4, ls="--",
+                            label=f"クリーブランド連銀 nowcast（発表直前, OOS RMSE {crmse:.3f})")
             ax.axhline(0, color="gray", lw=0.6)
             allv = [actual.values] + [p.values for _, p in series]
             import numpy as _np
@@ -190,6 +219,7 @@ def build_readme(results, graph_ok=None):
     lines.append("- 候補条件: DEV・OOSの**両方**でナイーブ予測（前月の前月比をそのまま予測、同一月集合）を上回ること")
     lines.append("- 副指標: ランキング表には追従の副指標（onset RMSE・追従率・分散比）も併記する。RMSEは平均へ圧縮した予測を優遇するため、変動開始月と大変動月の成績を分けて見る。副指標は表示専用で、候補判定には使わない")
     lines.append("- 留保: 現在ビンテージのデータ（季節調整の改定を含む）。発表ラグは一律ルールで近似。OOSはコロナ・インフレ高騰期を含む")
+    lines.append("- グラフの破線はクリーブランド連銀の Inflation Nowcasting（発表直前値）。当botの予測時点（対象月の月末）より後、発表直前までの情報を使うため、時点の条件はbotより有利な点に注意")
     lines.append("- 取得データと出典の一覧: [data/README.md](data/README.md)")
     lines.append("")
     for tname in ("headline", "core"):
@@ -277,6 +307,13 @@ def publish_data():
     lines.append(f"  - 取得経路: {mh.get('via', '')}")
     lines.append(f"  - 注記: {mh.get('notes', '')}")
     lines.append("")
+    cle = man.get("external", {}).get("cleveland_nowcast", {})
+    if cle:
+        lines.append(f"- **クリーブランド連銀 Inflation Nowcasting**: {cle.get('name', '')}")
+        lines.append(f"  - 出典: {cle.get('source', '')} — {cle.get('url', '')}")
+        lines.append(f"  - 取得経路: {cle.get('via', '')}")
+        lines.append(f"  - 注記: {cle.get('notes', '')}")
+        lines.append("")
     lines.append("## 出典マニフェスト")
     lines.append("")
     lines.append("機械可読版は [data/data_sources.json](data_sources.json) にあります。")
@@ -304,7 +341,8 @@ def main():
         if os.path.isfile(src):
             shutil.copyfile(src, dst)
     for name in ("config.yaml", "engine.py", "evaluator.py", "data_fetch.py", "build_panel_v3.py",
-                 "build_goods_drivers.py", "publish_cpi_research.py", "scorecard.py", "analyze_scorecard.py"):
+                 "build_goods_drivers.py", "publish_cpi_research.py", "scorecard.py", "analyze_scorecard.py",
+                 "fetch_cleveland_nowcast.py"):
         srcp = os.path.join(BASE, name)
         if os.path.isfile(srcp):
             shutil.copyfile(srcp, os.path.join(REPO, "scripts", name))
