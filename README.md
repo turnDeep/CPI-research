@@ -283,6 +283,8 @@
 
 ## 検証ログ（新しい順）
 
+- **EXP-0247** bottomup_mh_split2_np_lag_gas_sw60（2026-11-13 12:20 JST）: 総合 DEV 0.1518 / OOS 0.1580（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0651 / OOS 0.1621（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0247.md)
+- **EXP-0246** bottomup_mh_split_np_lag_gas_sw60（2026-11-13 12:14 JST）: 総合 DEV 0.1515 / OOS 0.1574（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0652 / OOS 0.1632（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0246.md)
 - **EXP-0245** bottomup_mh_sserv_np_fast_lag_gas（2026-11-13 12:08 JST）: 総合 DEV 0.1576 / OOS 0.1603（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0658 / OOS 0.1685（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0245.md)
 - **EXP-0244** bottomup_mh_split2_np_lag_gas_hl36（2026-11-13 12:03 JST）: 総合 DEV 0.1568 / OOS 0.1539（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0650 / OOS 0.1593（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0244.md)
 - **EXP-0243** enet_lag_gas_delta_gate_m（2026-11-13 11:57 JST）: 総合 DEV 0.1597 / OOS 0.1692（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0662 / OOS 0.1576（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0243.md)
