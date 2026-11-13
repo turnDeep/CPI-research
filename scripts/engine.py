@@ -1084,6 +1084,10 @@ STRATEGIES = {
     "enet_mh_ppi_lag": ("ppi_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_mh_real_lag": ("real_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_mh_slow_lag": ("slow_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    # 第92弾: ラグセット格子残り3セット（期待・エネルギー除外・全指標）× 水準型+Manheim
+    "enet_mh_expectations_lag": ("expectations_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_mh_noenergy_lag": ("noenergy_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_mh_all_lag": ("all_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
