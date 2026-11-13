@@ -961,6 +961,10 @@ STRATEGIES = {
     "rf_expectations_lag": ("expectations_lag", "rf"),
     "gbm_expectations_lag": ("expectations_lag", "gbm"),
     "pca_ridge_market_lag": ("market_lag", "pca_ridge"),
+    # 第84弾: ラグセット×他モデルの未実施セル（残り）
+    "pca_ridge_expectations_lag": ("expectations_lag", "pca_ridge"),
+    "lasso_market_lag": ("market_lag", "lasso"),
+    "pca_ridge_goods_lag": ("goods_lag", "pca_ridge"),
     "lasso_noenergy_lag": ("noenergy_lag", "lasso"),
     "lasso_slow_lag": ("slow_lag", "lasso"),
     "pca_ridge_noenergy_lag": ("noenergy_lag", "pca_ridge"),
