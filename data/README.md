@@ -74,6 +74,11 @@ CPI予測botが取得したデータ一式です。**現在ビンテージ**（�
   - 取得経路: Cox Automotive 公式サイトの月次インサイト記事に付随する公開 Excel ファイル (Oct-2026版) の 'Download the Data' リンクから取得
   - 注記: 公表は翌月の第5営業日。manheim_oct2026.xlsx が原ファイル、manheim_index.csv はその DATA シートから抽出した月次指数（1997-01〜2026-10）。
 
+- **クリーブランド連銀 Inflation Nowcasting**: クリーブランド連銀 Inflation Nowcasting の月次 nowcast（総合CPI・コアCPI、前月比%）。対象月ごとの日次推移から、発表直前値（系列の最終値）と月末時点値を抽出。発表値（当時の公表値）も併記
+  - 出典: Federal Reserve Bank of Cleveland — https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting
+  - 取得経路: 同ページのグラフ用JSON（nowcast_month.json、2013-07以降の月次パネル）を fetch_cleveland_nowcast.py で取得し、原データを data/external/nowcast_month.json、抽出CSVを data/external/cleveland_nowcast.csv に保存
+  - 注記: nowcast は当時公表されたビンテージそのもの（後から改定されない）。発表直前値は対象月の翌月・発表直前までの情報を使うため、当botの予測時点（対象月の月末）より条件が有利。比較はREADMEのTop5グラフの破線。月末時点値もCSVに併記してある
+
 ## 出典マニフェスト
 
 機械可読版は [data/data_sources.json](data_sources.json) にあります。
