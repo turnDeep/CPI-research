@@ -89,6 +89,10 @@ FEATURE_SETS = {
     "lag_gas_real_ppi_claims": ["cpi_lag", "labor", "demand", "housing", "ppi", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_gas_expectations_ppi_claims": ["cpi_lag", "expectations", "ppi", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_gas_market_ppi_claims": ["cpi_lag", "energy", "expectations", "money", "ppi", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第114弾（2026-11-13）: 0356系を共通の第3構成要素とする 3者アンサンブル用の和集合（続き）
+    # 0392 の和集合は lag_gas_noenergy_claims（ppi_lag_claims ⊂ 同セットのため）と同一、
+    # 0393 の和集合は lag_gas_goods_claims と同一で新規セットは不要。0394 のみ新規。
+    "lag_gas_energy_ppi_claims": ["energy", "ppi", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -1386,6 +1390,70 @@ class EnsOwnMH3WayMktPpi(EnsOwnMH3Way):
     c_set = "ppi_lag_claims"
 
 
+# ---------- 第114弾（2026-11-13、0239系＋0350系＋0356系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayNoenergyPpi(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0350 系（水準型+Manheim、noenergy_lag_claims）と
+    EXP-0356 系（水準型+Manheim、ppi_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0350 の値（総合 (0.03, 0.8)、コア (0.01, 0.8)）、c は EXP-0356 の値
+    （総合 (0.03, 0.2)、コア (0.003, 0.5)）を事前固定として使う。混合比率の探索はしない。
+    0350系（コア 0.1423）は claims 付き単体の4番手で、0356系（コア 0.1629）は最も弱いが
+    PPI の上流価格シグナルはエネルギー除外系列と別系統のため、弱い側同士の誤差が相殺されれば
+    0343 を上回るかの切り分け。EXP-0386（0239+0340+0350、コア 0.1339）で弱い側を 0340系から
+    0356系に置き換えたもの。和集合は lag_gas_noenergy_claims と同一
+    （ppi_lag_claims ⊂ lag_gas_noenergy_claims のため）。
+    noenergy セットは期待系列を含むため和集合では a 側の学習行が 300→162か月に減る留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.2,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.8, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+    b_set = "noenergy_lag_claims"
+    c_set = "ppi_lag_claims"
+
+
+# ---------- 第114弾（2026-11-13、0239系＋0354系＋0356系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayGoodsPpi(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0354 系（水準型+Manheim、goods_lag_claims）と
+    EXP-0356 系（水準型+Manheim、ppi_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0354 の値（総合 (0.03, 0.5)、コア (0.003, 0.8)）、c は EXP-0356 の値
+    （総合 (0.03, 0.2)、コア (0.003, 0.5)）を事前固定として使う。混合比率の探索はしない。
+    0354系（総合 0.1683）は claims 付き単体の総合2番手で、0356系（コア 0.1629）は最も弱いが
+    PPI の上流価格シグナルは財系列と別系統のため、弱い側同士の誤差が相殺されれば 0343 を
+    上回るかの切り分け。EXP-0387（0239+0340+0354、コア 0.1373）で弱い側を 0340系から
+    0356系に置き換えたもの。和集合は lag_gas_goods_claims と同一
+    （ppi_lag_claims ⊂ lag_gas_goods_claims のため）。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.5, "c_alpha_h": 0.03, "c_l1_h": 0.2,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.003, "b_l1_c": 0.8, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+    b_set = "goods_lag_claims"
+    c_set = "ppi_lag_claims"
+
+
+# ---------- 第114弾（2026-11-13、0239系＋0357系＋0356系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayEnergyPpi(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0357 系（水準型+Manheim、energy_lag_claims）と
+    EXP-0356 系（水準型+Manheim、ppi_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0357 の値（総合 (0.03, 0.5)、コア (0.003, 0.5)）、c は EXP-0356 の値
+    （総合 (0.03, 0.2)、コア (0.003, 0.5)）を事前固定として使う。混合比率の探索はしない。
+    0357系（総合 0.1663）は claims 付き単体の総合最強で、0356系（コア 0.1629）は最も弱いが
+    PPI の上流価格シグナルはエネルギー系列と別系統のため、弱い側同士の誤差が相殺されれば 0343 を
+    上回るかの切り分け。EXP-0385（0239+0340+0357、コア 0.1381）で弱い側を 0340系から
+    0356系に置き換えたもの。和集合は lag_gas_energy_ppi_claims
+    （lag_gas ∪ energy_lag_claims ∪ ppi_lag_claims）。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.5, "c_alpha_h": 0.03, "c_l1_h": 0.2,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.003, "b_l1_c": 0.5, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+    b_set = "energy_lag_claims"
+    c_set = "ppi_lag_claims"
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -1528,6 +1596,10 @@ MODELS = {
     "ens_own_mh_3way_real_ppi": (lambda p: EnsOwnMH3WayRealPpi(p), [dict(EnsOwnMH3WayRealPpi.SPEC)]),
     "ens_own_mh_3way_exp_ppi": (lambda p: EnsOwnMH3WayExpPpi(p), [dict(EnsOwnMH3WayExpPpi.SPEC)]),
     "ens_own_mh_3way_mkt_ppi": (lambda p: EnsOwnMH3WayMktPpi(p), [dict(EnsOwnMH3WayMktPpi.SPEC)]),
+    # 第114弾: 0356系を共通の第3構成要素とする条件維持 3者等重みアンサンブル（続き）。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_noenergy_ppi": (lambda p: EnsOwnMH3WayNoenergyPpi(p), [dict(EnsOwnMH3WayNoenergyPpi.SPEC)]),
+    "ens_own_mh_3way_goods_ppi": (lambda p: EnsOwnMH3WayGoodsPpi(p), [dict(EnsOwnMH3WayGoodsPpi.SPEC)]),
+    "ens_own_mh_3way_energy_ppi": (lambda p: EnsOwnMH3WayEnergyPpi(p), [dict(EnsOwnMH3WayEnergyPpi.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -2073,6 +2145,10 @@ STRATEGIES = {
     "ens_239_340_356_own": ("lag_gas_real_ppi_claims", "ens_own_mh_3way_real_ppi", {"halflife": 60, "refit_every": 1}),
     "ens_239_351_356_own": ("lag_gas_expectations_ppi_claims", "ens_own_mh_3way_exp_ppi", {"halflife": 60, "refit_every": 1}),
     "ens_239_355_356_own": ("lag_gas_market_ppi_claims", "ens_own_mh_3way_mkt_ppi", {"halflife": 60, "refit_every": 1}),
+    # 第114弾: 0356系を共通の第3構成要素とする条件維持 3者等重みアンサンブル（続き）
+    "ens_239_350_356_own": ("lag_gas_noenergy_claims", "ens_own_mh_3way_noenergy_ppi", {"halflife": 60, "refit_every": 1}),
+    "ens_239_354_356_own": ("lag_gas_goods_claims", "ens_own_mh_3way_goods_ppi", {"halflife": 60, "refit_every": 1}),
+    "ens_239_357_356_own": ("lag_gas_energy_ppi_claims", "ens_own_mh_3way_energy_ppi", {"halflife": 60, "refit_every": 1}),
 }
 
 
