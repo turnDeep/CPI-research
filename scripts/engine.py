@@ -458,6 +458,10 @@ MODELS = {
                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_np_hl36": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36),
                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_np_hl24": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=24),
+                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_hl36": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=True, goods_manheim=True, halflife=36),
+                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
 }
 
 STRATEGIES = {
@@ -519,6 +523,7 @@ STRATEGIES = {
     "enet_lag_gas_delta_m": ("lag_gas", "enet_delta", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
+    "enet_lag_gas_delta_ew12_m": ("lag_gas", "enet_delta", {"halflife": 12, "refit_every": 1}),
     "enet_lag_gas_shrinklong_m": ("lag_gas", "enet_shrinklong", {"refit_every": 1}),
     "enet_lag_gas_seasgas_m": ("lag_gas", "enet_seasgas", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta": ("lag_gas", "enet_delta", {"halflife": 60}),
@@ -666,6 +671,8 @@ STRATEGIES = {
     "bottomup_mh_lag_gas": ("lag_gas", "bottomup_mh", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas": ("lag_gas", "bottomup_mh_np", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas_hl36": ("lag_gas", "bottomup_mh_np_hl36", {"refit_every": 1}),
+    "bottomup_mh_np_lag_gas_hl24": ("lag_gas", "bottomup_mh_np_hl24", {"refit_every": 1}),
+    "bottomup_mh_lag_gas_hl36": ("lag_gas", "bottomup_mh_hl36", {"refit_every": 1}),
 }
 
 
