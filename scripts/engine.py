@@ -52,6 +52,9 @@ FEATURE_SETS = {
     "lag_gas_real": ["cpi_lag", "labor", "demand", "housing", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     # 第96弾（2026-11-13 監査第6弾の続き）: claims 派生列つき real_lag（0322系の回復遅れの切り分け用）
     "real_lag_claims": ["labor", "demand", "housing", "cpi_lag", "claims"],
+    # 第97弾（2026-11-13）: claims 派生列つき slow_lag / 0239+0340 アンサンブル用の和集合
+    "slow_lag_claims": ["ppi", "food", "labor", "demand", "housing", "alt_prices", "cpi_lag", "claims"],
+    "lag_gas_real_claims": ["cpi_lag", "labor", "demand", "housing", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -850,7 +853,7 @@ class EnsOwnMH:
         names = list(feature_names)
         pos = {n: i for i, n in enumerate(names)}
         fa = features_for("lag_gas")
-        fb = features_for("real_lag")
+        fb = features_for(getattr(self, "b_set", "real_lag"))
         self.ia_ = [pos[n] for n in fa]
         self.ib_ = [pos[n] for n in fb]
         (aa, al), (ba, bl) = self._params()
@@ -869,6 +872,19 @@ class EnsOwnMH:
     def predict(self, X):
         X = np.asarray(X, dtype=float)
         return self.w * self.a_.predict(X[:, self.ia_]) + (1.0 - self.w) * self.b_.predict(X[:, self.ib_])
+
+
+# ---------- 第97弾（2026-11-13、0239系＋0340系の条件維持 50:50 アンサンブル） ----------
+class EnsOwnMHClaims(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、b は EXP-0340 の
+    DEV 選定値（総合 (0.03, 0.8)、コア (0.01, 0.5)）を事前固定として使う。混合比率は探索しない。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "w": 0.5}
+    b_set = "real_lag_claims"
 
 
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
@@ -944,6 +960,8 @@ MODELS = {
     # 第96弾: EnsOwnMH の混合重みを事前固定した版（w=0.75 / w=0.25）。グリッドは w 固定の1点のみ。
     "ens_own_mh_w75": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC, w=0.75)]),
     "ens_own_mh_w25": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC, w=0.25)]),
+    # 第97弾: 0239系+0340系（claims付き実物）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_claims": (lambda p: EnsOwnMHClaims(p), [dict(EnsOwnMHClaims.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1234,6 +1252,10 @@ STRATEGIES = {
     "ens_239_322_own_w25": ("lag_gas_real", "ens_own_mh_w25", {"halflife": 60, "refit_every": 1}),
     # 第96弾: 0322系（実物+Manheim）に claims 派生列を追加（回復遅れの切り分け）
     "enet_mh_real_lag_claims_ew60_m": ("real_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    # 第97弾: 0239系+0340系（claims付き実物）の条件維持 50:50 アンサンブル
+    "ens_239_340_own": ("lag_gas_real_claims", "ens_own_mh_claims", {"halflife": 60, "refit_every": 1}),
+    # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
+    "enet_mh_slow_lag_claims_ew60_m": ("slow_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
     "enet_mh_lag_gas_claims_ew60_m": ("lag_gas_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾・手順4 = EXP-0216 系のエネルギーセルだけを財/サービスに分割
