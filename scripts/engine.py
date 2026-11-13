@@ -1229,7 +1229,7 @@ class EnsOwnMH3WayRealMkt(EnsOwnMH3Way):
     """
 
     SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.8,
-            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.01, "c_l1_c": 0.8}
     b_set = "real_lag_claims"
     c_set = "market_lag_claims"
 
@@ -1454,6 +1454,29 @@ class EnsOwnMH3WayEnergyPpi(EnsOwnMH3Way):
     c_set = "ppi_lag_claims"
 
 
+# ---------- 第115弾（2026-11-13、0239系＋0362系＋0356系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayAllPpi(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0362 系（水準型+Manheim、all_lag_claims）と
+    EXP-0356 系（水準型+Manheim、ppi_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0362 の値（総合 (0.03, 0.8)、コア (0.01, 0.8)）、c は EXP-0356 の値
+    （総合 (0.03, 0.2)、コア (0.003, 0.5)）を事前固定として使う。混合比率の探索はしない。
+    0362系（コア 0.1436）は claims 付き単体の3番手で、0356系（コア 0.1629）は最も弱いが
+    PPI の上流価格シグナルは全指標系列と別系統のため、弱い側同士の誤差が相殺されれば 0343 を
+    上回るかの切り分け。第114弾で「0362系との組み合わせは残し、次弾以降で扱う」としていた
+    0356格子の最後の1件。EXP-0388（0239+0340+0362、コア 0.1345）で弱い側を 0340系から
+    0356系に置き換えたもの。和集合は lag_gas_all_claims と同一
+    （ppi_lag_claims ⊂ all_lag_claims のため新規セットは不要）。
+    all_lag_claims は期待系列を含むため和集合では a 側の学習行が 300→162か月に減る留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.2,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.8, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+    b_set = "all_lag_claims"
+    c_set = "ppi_lag_claims"
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -1600,6 +1623,10 @@ MODELS = {
     "ens_own_mh_3way_noenergy_ppi": (lambda p: EnsOwnMH3WayNoenergyPpi(p), [dict(EnsOwnMH3WayNoenergyPpi.SPEC)]),
     "ens_own_mh_3way_goods_ppi": (lambda p: EnsOwnMH3WayGoodsPpi(p), [dict(EnsOwnMH3WayGoodsPpi.SPEC)]),
     "ens_own_mh_3way_energy_ppi": (lambda p: EnsOwnMH3WayEnergyPpi(p), [dict(EnsOwnMH3WayEnergyPpi.SPEC)]),
+    # 第115弾: 0356格子の最後の1件（0239+0362+0356）と、首位タイの3者アンサンブル2件の a 重み括り（w_a=0.5、弱い側は各 0.25）。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_all_ppi": (lambda p: EnsOwnMH3WayAllPpi(p), [dict(EnsOwnMH3WayAllPpi.SPEC)]),
+    "ens_own_mh_3way_real_exp_w50": (lambda p: EnsOwnMH3WayRealExp(p), [dict(EnsOwnMH3WayRealExp.SPEC, w_a=0.5)]),
+    "ens_own_mh_3way_real_mkt_w50": (lambda p: EnsOwnMH3WayRealMkt(p), [dict(EnsOwnMH3WayRealMkt.SPEC, w_a=0.5)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -2149,6 +2176,10 @@ STRATEGIES = {
     "ens_239_350_356_own": ("lag_gas_noenergy_claims", "ens_own_mh_3way_noenergy_ppi", {"halflife": 60, "refit_every": 1}),
     "ens_239_354_356_own": ("lag_gas_goods_claims", "ens_own_mh_3way_goods_ppi", {"halflife": 60, "refit_every": 1}),
     "ens_239_357_356_own": ("lag_gas_energy_ppi_claims", "ens_own_mh_3way_energy_ppi", {"halflife": 60, "refit_every": 1}),
+    # 第115弾: 0356格子の最後の1件（0239+0362+0356）/ 首位タイの3者アンサンブル2件の a 重み括り（w_a=0.5、弱い側は各 0.25）
+    "ens_239_362_356_own": ("lag_gas_all_claims", "ens_own_mh_3way_all_ppi", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_351_own_w50": ("lag_gas_real_expectations_claims", "ens_own_mh_3way_real_exp_w50", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_355_own_w50": ("lag_gas_real_market_claims", "ens_own_mh_3way_real_mkt_w50", {"halflife": 60, "refit_every": 1}),
 }
 
 
