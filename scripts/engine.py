@@ -347,11 +347,12 @@ class BottomUpEN:
     mode="persist" はセル予測を前月値そのままにする対照版（集約だけの効果を分離するため）。"""
 
     def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120,
-                 goods_manheim=False, halflife=60):
+                 goods_manheim=False, halflife=60, goods_alpha_mult=1.0):
         self.alpha, self.l1_ratio, self.use_path = alpha, l1_ratio, use_path
         self.mode, self.share_window = mode, share_window
         self.goods_manheim = goods_manheim
         self.halflife = halflife
+        self.goods_alpha_mult = goods_alpha_mult
 
     def set_target(self, target_col):
         self.target_col_ = target_col
@@ -399,7 +400,7 @@ class BottomUpEN:
             d = d[np.isfinite(d).all(axis=1)]
             age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in d.index], dtype=float)
             w = 0.5 ** (age / float(self.halflife))
-            pipe = _enet_pipe(self.alpha, self.l1_ratio)
+            pipe = _enet_pipe(self.alpha * (self.goods_alpha_mult if cell == "goods" else 1.0), self.l1_ratio)
             pipe.fit(d.drop(columns=["tgt"]).values, d["tgt"].values, m__sample_weight=w)
             self.models_[cell] = pipe
             self.means_[cell] = d.drop(columns=["tgt"]).mean()
@@ -454,6 +455,8 @@ MODELS = {
     "bottomup_persist": (lambda p: BottomUpEN(mode="persist"), _grid({"alpha": [0.01]})),
     "bottomup_mh": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=True, goods_manheim=True),
                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_np_ga": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, goods_alpha_mult=p["ga_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3]})),
     "bottomup_mh_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True),
                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_np_hl36": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36),
@@ -514,6 +517,8 @@ STRATEGIES = {
     "ens_avg_lag_gas": ("lag_gas", "ens_avg"),
     "enet_lag_gas_roll120_m": ("lag_gas", "enet", {"train_window": 120, "refit_every": 1}),
     "enet_lag_gas_ew60_m": ("lag_gas", "enet", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_ew60_m_cal": ("lag_gas", "enet", {"halflife": 60, "refit_every": 1,
+                                "calibrate": {"window": 48, "min_pairs": 12, "clip_lo": 1.0, "clip_hi": 1.6}}),
     "ridge_lag_gas_ew60_m": ("lag_gas", "ridge", {"halflife": 60, "refit_every": 1}),
     "ridge_lag_gas_roll120_m": ("lag_gas", "ridge", {"train_window": 120, "refit_every": 1}),
     "gbm_lag_gas_ew60_m": ("lag_gas", "gbm", {"halflife": 60, "refit_every": 1}),
@@ -676,6 +681,9 @@ STRATEGIES = {
     "bottomup_persist_lag_gas": ("lag_gas", "bottomup_persist", {"refit_every": 1}),
     "bottomup_mh_lag_gas": ("lag_gas", "bottomup_mh", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas": ("lag_gas", "bottomup_mh_np", {"refit_every": 1}),
+    "bottomup_mh_np_lag_gas_cal": ("lag_gas", "bottomup_mh_np", {"refit_every": 1,
+                                   "calibrate": {"window": 48, "min_pairs": 12, "clip_lo": 1.0, "clip_hi": 1.6}}),
+    "bottomup_mh_np_ga_lag_gas": ("lag_gas", "bottomup_mh_np_ga", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas_hl36": ("lag_gas", "bottomup_mh_np_hl36", {"refit_every": 1}),
     "bottomup_mh_np_lag_gas_hl24": ("lag_gas", "bottomup_mh_np_hl24", {"refit_every": 1}),
     "bottomup_mh_lag_gas_hl36": ("lag_gas", "bottomup_mh_hl36", {"refit_every": 1}),
@@ -704,7 +712,7 @@ def _fit(model, X, y, train_index, origin, halflife, feature_names=None):
         model.fit(X, y, sample_weight=w)
 
 
-def backtest(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None):
+def backtest(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None, calibrate=None):
     panel, _ = load_panel()
     origin_start, origin_end = pd.Timestamp(origin_start), pd.Timestamp(origin_end)
     usable = panel[features + [target_col]].dropna()
@@ -739,11 +747,30 @@ def backtest(features, build, params, origin_start, origin_end, target_col, trai
         rows.append({"origin": o, "y": float(usable.loc[o, target_col]), "pred": pred,
                      "y_prev": y_prev_o})
         since_fit += 1
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if calibrate and len(df):
+        # 第64弾: 逐次キャリブレーション。起源 i の補正は「それ以前の起源の生予測と実績」だけから
+        # 傾き b（y~pred の OLS）を推定して行うため因果的（先読みなし）。履歴は同一ウィンドウ内の
+        # 行だけを使う（DEV/OOS は別ランなので OOS 冒頭は履歴が貯まるまで無補正）。
+        w = int(calibrate.get("window", 48)); mp = int(calibrate.get("min_pairs", 12))
+        lo = float(calibrate.get("clip_lo", 1.0)); hi = float(calibrate.get("clip_hi", 1.6))
+        raw = df["pred"].values.copy(); ys = df["y"].values
+        adj = raw.copy()
+        for i in range(len(df)):
+            hp, hy = raw[max(0, i - w):i], ys[max(0, i - w):i]
+            if len(hp) >= mp:
+                dp = hp - hp.mean()
+                den = float((dp ** 2).sum())
+                if den > 1e-12:
+                    b = float((dp * (hy - hy.mean())).sum() / den)
+                    b = min(max(b, lo), hi)
+                    adj[i] = float(hy.mean() + b * (raw[i] - hp.mean()))
+        df["pred"] = adj
+    return df
 
 
-def window_metrics(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None):
-    df = backtest(features, build, params, origin_start, origin_end, target_col, train_window=train_window, halflife=halflife, refit_every=refit_every)
+def window_metrics(features, build, params, origin_start, origin_end, target_col, train_window=None, halflife=None, refit_every=None, calibrate=None):
+    df = backtest(features, build, params, origin_start, origin_end, target_col, train_window=train_window, halflife=halflife, refit_every=refit_every, calibrate=calibrate)
     if df.empty:
         return None, df
     return evaluator.metrics(df["y"], df["pred"], df["y_prev"]), df
@@ -774,8 +801,8 @@ def next_oos_look(key):
     return c[key]
 
 
-def _eval_target(features, build, grid, target_col, look_key, oos_end, train_window=None, halflife=None, refit_every=None):
-    kw = dict(train_window=train_window, halflife=halflife, refit_every=refit_every)
+def _eval_target(features, build, grid, target_col, look_key, oos_end, train_window=None, halflife=None, refit_every=None, calibrate=None):
+    kw = dict(train_window=train_window, halflife=halflife, refit_every=refit_every, calibrate=calibrate)
     best = None
     for params in grid:
         m, _ = window_metrics(features, build, params, DEV_START, DEV_END, target_col, **kw)
@@ -813,7 +840,7 @@ def run_experiment(exp_id, strategy_name):
     for tname, tcol in TARGETS.items():
         targets[tname] = _eval_target(features, build, grid, tcol, f"{tname}_oos", oos_end,
                                       train_window=opts.get("train_window"), halflife=opts.get("halflife"),
-                                      refit_every=opts.get("refit_every"))
+                                      refit_every=opts.get("refit_every"), calibrate=opts.get("calibrate"))
     return {
         "exp_id": exp_id, "strategy": strategy_name, "feature_set": set_name,
         "model": model_name, "n_features": len(features), "train_opts": opts,
