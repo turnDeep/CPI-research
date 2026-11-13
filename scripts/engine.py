@@ -81,6 +81,8 @@ FEATURE_SETS = {
     "lag_gas_real_expectations_claims": ["cpi_lag", "labor", "demand", "housing", "expectations", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     # 第110弾（2026-11-13）: 0239+0340+0355 アンサンブル用の和集合（lag_gas ∪ real_lag_claims ∪ market_lag_claims）
     "lag_gas_real_market_claims": ["cpi_lag", "labor", "demand", "housing", "energy", "expectations", "money", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第111弾（2026-11-13）: 0239+0340+0357 アンサンブル用の和集合（lag_gas ∪ real_lag_claims ∪ energy_lag_claims）
+    "lag_gas_real_energy_claims": ["cpi_lag", "labor", "demand", "housing", "energy", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -1217,9 +1219,32 @@ class EnsOwnMH3WayRealMkt(EnsOwnMH3Way):
     """
 
     SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.8,
-            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.01, "c_l1_c": 0.8}
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.003, "c_l1_c": 0.5}
     b_set = "real_lag_claims"
     c_set = "market_lag_claims"
+
+
+# ---------- 第111弾（2026-11-13、0239系＋0340系＋0357系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayRealEnergy(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
+    EXP-0357 系（水準型+Manheim、energy_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0340 の値（総合 (0.03, 0.8)、コア (0.01, 0.5)）、c は EXP-0357 の値
+    （総合 (0.03, 0.5)、コア (0.003, 0.5)）を事前固定として使う。混合比率の探索はしない。
+    0340系は首位 EXP-0343 の弱い側で、0357系（総合 0.1663）は claims 付き単体の最強。
+    2者平均では 0343（コア 0.1318）・0361（コア 0.1377）といずれも首位に届かなかったため、首位の
+    弱い側と総合最強の弱い側を両方入れた 3者平均が 0343 を上回るかの切り分け。EXP-0382
+    （0239+0340+0355、コア 0.1332）で弱い側を 0355系から 0357系に置き換えたもの。和集合は
+    lag_gas_real_energy_claims（lag_gas ∪ real_lag_claims ∪ energy_lag_claims）。
+    0357系はエネルギーセットでガソリン・ブレント経由で a 側と特徴量が重なるため、誤差相関が
+    高いと相殺が弱まる留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.5,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.003, "c_l1_c": 0.5}
+    b_set = "real_lag_claims"
+    c_set = "energy_lag_claims"
 
 
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
@@ -1316,6 +1341,9 @@ MODELS = {
     "ens_own_mh_claims_exp_w25": (lambda p: EnsOwnMHClaimsExp(p), [dict(EnsOwnMHClaimsExp.SPEC, w=0.25)]),
     # 第102弾: 0239系+0355系（claims付き市場）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims_mkt": (lambda p: EnsOwnMHClaimsMkt(p), [dict(EnsOwnMHClaimsMkt.SPEC)]),
+    # 第111弾: 0239系+0355系アンサンブルの混合重みを事前固定（50:50 の EXP-0358 からの両方向）。
+    "ens_own_mh_claims_mkt_w75": (lambda p: EnsOwnMHClaimsMkt(p), [dict(EnsOwnMHClaimsMkt.SPEC, w=0.75)]),
+    "ens_own_mh_claims_mkt_w25": (lambda p: EnsOwnMHClaimsMkt(p), [dict(EnsOwnMHClaimsMkt.SPEC, w=0.25)]),
     # 第103弾: 0239系+0350系（claims付きエネルギー除外）/ 0239系+0354系（claims付き財）/ 0239系+0357系（claims付きエネルギー）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims_noenergy": (lambda p: EnsOwnMHClaimsNoenergy(p), [dict(EnsOwnMHClaimsNoenergy.SPEC)]),
     "ens_own_mh_claims_goods": (lambda p: EnsOwnMHClaimsGoods(p), [dict(EnsOwnMHClaimsGoods.SPEC)]),
@@ -1351,6 +1379,8 @@ MODELS = {
     "ens_own_mh_claims_energy_w25": (lambda p: EnsOwnMHClaimsEnergy(p), [dict(EnsOwnMHClaimsEnergy.SPEC, w=0.25)]),
     # 第110弾: 0239系+0340系+0355系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_3way_real_mkt": (lambda p: EnsOwnMH3WayRealMkt(p), [dict(EnsOwnMH3WayRealMkt.SPEC)]),
+    # 第111弾: 0239系+0340系+0357系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_real_energy": (lambda p: EnsOwnMH3WayRealEnergy(p), [dict(EnsOwnMH3WayRealEnergy.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1676,6 +1706,10 @@ STRATEGIES = {
     "ens_239_357_own_w75": ("lag_gas_energy_claims", "ens_own_mh_claims_energy_w75", {"halflife": 60, "refit_every": 1}),
     "ens_239_357_own_w25": ("lag_gas_energy_claims", "ens_own_mh_claims_energy_w25", {"halflife": 60, "refit_every": 1}),
     "ens_239_340_355_own": ("lag_gas_real_market_claims", "ens_own_mh_3way_real_mkt", {"halflife": 60, "refit_every": 1}),
+    # 第111弾: 0239系+0355系アンサンブルの混合重みを事前固定（50:50 の EXP-0358 からの両方向）/ 0239系+0340系+0357系の条件維持 3者等重みアンサンブル
+    "ens_239_355_own_w75": ("lag_gas_market_claims", "ens_own_mh_claims_mkt_w75", {"halflife": 60, "refit_every": 1}),
+    "ens_239_355_own_w25": ("lag_gas_market_claims", "ens_own_mh_claims_mkt_w25", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_357_own": ("lag_gas_real_energy_claims", "ens_own_mh_3way_real_energy", {"halflife": 60, "refit_every": 1}),
     # 第101弾: claims 派生列つき goods_lag / market_lag（0340・0342・0350・0351 の転移の続き）
     "enet_mh_goods_lag_claims_ew60_m": ("goods_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_mh_market_lag_claims_ew60_m": ("market_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
