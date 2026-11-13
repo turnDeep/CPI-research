@@ -1627,6 +1627,10 @@ MODELS = {
     "ens_own_mh_3way_all_ppi": (lambda p: EnsOwnMH3WayAllPpi(p), [dict(EnsOwnMH3WayAllPpi.SPEC)]),
     "ens_own_mh_3way_real_exp_w50": (lambda p: EnsOwnMH3WayRealExp(p), [dict(EnsOwnMH3WayRealExp.SPEC, w_a=0.5)]),
     "ens_own_mh_3way_real_mkt_w50": (lambda p: EnsOwnMH3WayRealMkt(p), [dict(EnsOwnMH3WayRealMkt.SPEC, w_a=0.5)]),
+    # 第116弾: 3者等重みの上位3件（0390・0386・0388）の a 重み括り（w_a=0.5、弱い側は各 0.25）。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_exp_ppi_w50": (lambda p: EnsOwnMH3WayExpPpi(p), [dict(EnsOwnMH3WayExpPpi.SPEC, w_a=0.5)]),
+    "ens_own_mh_3way_real_noenergy_w50": (lambda p: EnsOwnMH3WayRealNoenergy(p), [dict(EnsOwnMH3WayRealNoenergy.SPEC, w_a=0.5)]),
+    "ens_own_mh_3way_real_all_w50": (lambda p: EnsOwnMH3WayRealAll(p), [dict(EnsOwnMH3WayRealAll.SPEC, w_a=0.5)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -2180,6 +2184,10 @@ STRATEGIES = {
     "ens_239_362_356_own": ("lag_gas_all_claims", "ens_own_mh_3way_all_ppi", {"halflife": 60, "refit_every": 1}),
     "ens_239_340_351_own_w50": ("lag_gas_real_expectations_claims", "ens_own_mh_3way_real_exp_w50", {"halflife": 60, "refit_every": 1}),
     "ens_239_340_355_own_w50": ("lag_gas_real_market_claims", "ens_own_mh_3way_real_mkt_w50", {"halflife": 60, "refit_every": 1}),
+    # 第116弾: 3者等重みの上位3件（0390・0386・0388）の a 重み括り（w_a=0.5、弱い側は各 0.25）
+    "ens_239_351_356_own_w50": ("lag_gas_expectations_ppi_claims", "ens_own_mh_3way_exp_ppi_w50", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_350_own_w50": ("lag_gas_noenergy_claims", "ens_own_mh_3way_real_noenergy_w50", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_362_own_w50": ("lag_gas_all_claims", "ens_own_mh_3way_real_all_w50", {"halflife": 60, "refit_every": 1}),
 }
 
 
