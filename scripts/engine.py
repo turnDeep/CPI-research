@@ -539,6 +539,95 @@ class GateDeltaEN:
         return self.slow_.predict(X)
 
 
+class GateEnetMH:
+    """第76弾（監査第5弾の推奨2）: EXP-0239（水準型＋Manheim入力）の条件付き高速化。
+    低速型（半減期60か月の重み＝戦略側の sample_weight）と高速型（半減期24か月）はどちらも
+    EnetMH で Manheim を入力として含む。origin の Manheim 前月比がゲート条件を満たす月だけ
+    高速型へ gamma で寄せる。gate_mode="abs": |mh1|>=theta。"rev": それに加えて
+    直前月との符号反転（方向転換）を要求する。0243（変化分型・Manheim非入力）との違いは
+    ベースが 0239 と同一であること。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.5, theta=2.0, gamma=0.5, gate_mode="abs"):
+        self.alpha, self.l1_ratio, self.theta, self.gamma = alpha, l1_ratio, theta, gamma
+        self.gate_mode = gate_mode
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        index = pd.DatetimeIndex(index)
+        self.slow_ = EnetMH(self.alpha, self.l1_ratio)
+        self.slow_.fit_indexed(X, y, index, sample_weight=sample_weight)
+        last = index.max()
+        age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in index], dtype=float)
+        self.fast_ = EnetMH(self.alpha, self.l1_ratio)
+        self.fast_.fit_indexed(X, y, index, sample_weight=0.5 ** (age / 24.0))
+        return self
+
+    def fit(self, X, y, sample_weight=None):
+        idx = pd.date_range("2000-01-01", periods=len(y), freq="MS")
+        return self.fit_indexed(X, y, idx, sample_weight=sample_weight)
+
+    def predict_ctx(self, X, ctx):
+        base = self.slow_.predict_ctx(X, ctx)
+        try:
+            row = _mh_values([ctx["origin"]]).iloc[0]
+            mh1, mh2 = float(row["gd_manheim__mom1"]), float(row["gd_manheim__mom2"])
+        except Exception:
+            mh1 = mh2 = float("nan")
+        fire = np.isfinite(mh1) and abs(mh1) >= self.theta
+        if fire and self.gate_mode == "rev":
+            fire = np.isfinite(mh2) and mh1 * mh2 < 0
+        if fire:
+            fast = self.fast_.predict_ctx(X, ctx)
+            return base + self.gamma * (fast - base)
+        return base
+
+    def predict(self, X):
+        return self.slow_.predict(X)
+
+
+def _dist_values(index):
+    """第76弾（監査第5弾の推奨3）: Manheim→中古車CPI の転嫁の遅れを表す特徴量（origin t 行）。
+    参照月系列 M(m)=Manheim前月比、B(m)=中古車CPI前月比はどちらも lag1 列を1か月戻して復元し、
+    origin t では参照月 t-1 以前だけを使う（因果）。
+    blk は 2か月ブロック平均（隣接ラグ係数の暴れを抑える平滑化）、gap は直近3/6か月の
+    「卸売の累積変化 − CPIの累積変化」＝未反映分。"""
+    _, v3 = _bu_frames()
+    M = v3["gd_manheim__mom1"].shift(-1)
+    B = v3["drv_usedcar__lag1"].shift(-1)
+    D = M - B
+    out = pd.DataFrame(index=v3.index)
+    out["mh_blk12"] = (M.shift(1) + M.shift(2)) / 2.0
+    out["mh_blk34"] = (M.shift(3) + M.shift(4)) / 2.0
+    out["mh_blk56"] = (M.shift(5) + M.shift(6)) / 2.0
+    out["mh_gap3"] = D.shift(1).rolling(3).sum()
+    out["mh_gap6"] = D.shift(1).rolling(6).sum()
+    return out.reindex(pd.DatetimeIndex(index))
+
+
+DIST_COLS = ["mh_blk12", "mh_blk34", "mh_blk56", "mh_gap3", "mh_gap6"]
+
+
+class EnetMHDist(EnetMH):
+    """第76弾（監査第5弾の推奨3）: EXP-0239 に Manheim の分布ラグ（ブロック平均）と
+    未反映ギャップ（gap3/gap6）を追加。0239 では Manheim 3特徴量の寄与が相殺していた
+    （2021-04 で合計 +0.005pt）ため、ラグ構造と累積差を明示的に与える。"""
+
+    def _aug_fit(self, X, index):
+        Xa = super()._aug_fit(X, index)
+        D = _dist_values(index)
+        self.dist_means_ = D.mean()
+        return np.column_stack([Xa, D.fillna(self.dist_means_).values])
+
+    def _aug_pred(self, X, origin):
+        Xa = super()._aug_pred(X, origin)
+        row = _dist_values([origin]).iloc[0].values.astype(float)
+        vals = np.where(np.isfinite(row), row, self.dist_means_.values.astype(float))
+        return np.column_stack([Xa, np.tile(vals, (len(Xa), 1))])
+
+    def _aug_means(self, X):
+        Xa = super()._aug_means(X)
+        return np.column_stack([Xa, np.tile(self.dist_means_.values.astype(float), (len(Xa), 1))])
+
+
 class BottomUpSplitEN(BottomUpEN):
     """推奨2・3: セル内部を分割し、項目ごとに先行指標と反応速度を変えるボトムアップ。
     - goods 分割: 中古車（Manheim 主導の専用モデル）／新車（PPI新車も使用）／その他（残差）を、
@@ -604,9 +693,8 @@ class BottomUpSplitEN(BottomUpEN):
             f_new = pd.DataFrame(index=v3.index)
             for col in ("drv_newcar__lag1", "drv_newcar__avg3", "drv_newcar__avg12"):
                 f_new[col] = v3[col]
-            for col in ("gd_wpu141105__mom1", "gd_wpu141105__avg3"):
-                if col in v3.columns:
-                    f_new[col] = v3[col]
+            for col in ("gd_ppicars__mom1", "gd_ppicars__avg3"):
+                f_new[col] = v3[col]  # 必須列: 無ければ KeyError（監査第5弾: 旧名 wpu141105 の silent skip を修正）
             self.sub_["goods"] = {
                 "w": {**w, "other": wo}, "c": c,
                 "used": self._fit_en(f_used, used, index, self.halflife),
@@ -725,6 +813,12 @@ MODELS = {
                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
+    "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
+                     _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
+    "enet_mh_gate_rev": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="rev"),
+                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
+    "enet_mh_dist": (lambda p: EnetMHDist(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_split": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_goods=True),
                           _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_sserv": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_serv=True),
@@ -880,6 +974,10 @@ STRATEGIES = {
     "enet_lag_gas_mh_delta_m": ("lag_gas_mh", "enet_delta_mh", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_mh_ew60_m": ("lag_gas_mh", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta_gate_m": ("lag_gas", "enet_delta_gate", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_mh_ew24_m": ("lag_gas_mh", "enet_mh", {"halflife": 24, "refit_every": 1}),
+    "enet_lag_gas_mh_gate_m": ("lag_gas_mh", "enet_mh_gate", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_mh_gate_rev_m": ("lag_gas_mh", "enet_mh_gate_rev", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_mh_dist_m": ("lag_gas_mh", "enet_mh_dist", {"halflife": 60, "refit_every": 1}),
     "bottomup_mh_split_np_lag_gas": ("lag_gas", "bottomup_mh_split", {"refit_every": 1}),
     "bottomup_mh_sserv_np_lag_gas": ("lag_gas", "bottomup_mh_sserv", {"refit_every": 1}),
     "bottomup_mh_split2_np_lag_gas": ("lag_gas", "bottomup_mh_split2", {"refit_every": 1}),
