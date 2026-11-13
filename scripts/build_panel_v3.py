@@ -111,6 +111,13 @@ def main():
         out[f"drv_{name}__lag1"] = ms.shift(1)
         out[f"drv_{name}__avg3"] = ms.shift(1).rolling(3, min_periods=2).mean()
         out[f"drv_{name}__avg12"] = ms.shift(1).rolling(12, min_periods=6).mean()
+    # エネルギー分割サブセル（2026-11-13 監査第6弾・手順4）: 財（ガソリン・燃料油等、CUSR0000SAME）と
+    # サービス（電気・都市ガス、CUSR0000SEHF）。cm_energy の内訳として BottomUpSplitEEN が使う。
+    for name, sid in {"ecomm": "CUSR0000SAME", "eserv": "CUSR0000SEHF"}.items():
+        ms = mom(load_raw(sid).resample("MS").mean()).reindex(months)
+        out[f"cm_{name}"] = ms
+        for k, v in lag_feats(ms, f"cm_{name}").items():
+            out[k] = v.reindex(months)
     # エネルギー経路特徴量（対象月内の情報）
     gas = load_raw("GASREGW")
     gm = gas.resample("MS")

@@ -1,5 +1,6 @@
 {
  "panel_version": 2,
+ "panel_revision": "2026-11-13 fix (audit wave 6): slow-lag tail order (reindex before shift) + ICSA release-date approximation (week-end + 5 days, assigned to release month) + claims derived columns (icsa__chg1/peakdrop12/dev36)",
  "env": {
   "pandas": "3.1.0",
   "numpy": "2.5.4",
@@ -20,7 +21,7 @@
   "2026-10-01"
  ],
  "n_months": 382,
- "n_features": 84,
+ "n_features": 87,
  "feature_groups": {
   "ppiaco__mom": "ppi",
   "ppiaco__mom3": "ppi",
@@ -96,6 +97,9 @@
   "cusr0000sacl1e__mom3": "components",
   "cusr0000sas__mom": "components",
   "cusr0000sas__mom3": "components",
+  "icsa__chg1": "claims",
+  "icsa__peakdrop12": "claims",
+  "icsa__dev36": "claims",
   "cpiaucsl__lag1": "cpi_lag",
   "cpiaucsl__lag2": "cpi_lag",
   "cpiaucsl__avg3": "cpi_lag",
@@ -182,6 +186,9 @@
   "cusr0000sacl1e__mom3": "1995-01-01",
   "cusr0000sas__mom": "1995-01-01",
   "cusr0000sas__mom3": "1995-01-01",
+  "icsa__chg1": "1995-02-01",
+  "icsa__peakdrop12": "1995-12-01",
+  "icsa__dev36": "1995-12-01",
   "cpiaucsl__lag1": "1995-01-01",
   "cpiaucsl__lag2": "1995-01-01",
   "cpiaucsl__avg3": "1995-01-01",

@@ -8,6 +8,17 @@
   （対象月の月末時点で前月分まで発表済みのため、予測時点ルールに反しない）。
 - 欠測処理（パネルv2、2026-11-12監査対応）: 月次カレンダーを維持し、欠測月の行は削除しない。
   pct_change は fill_method=None を明示（前方補完で架空の変化率を作らない）。ラグは暦月ベース。
+- 2026-11-13 外部監査（第6弾）対応の2修正:
+  (1) 月次ラグの末尾落ち: slow 系列は「shift してから月次カレンダーへ reindex」すると、
+      原系列の最終月から lag か月分の値が shift 先の行が無くて落ちる（例: CSUSHPISA lag2 で
+      2026-09・10 が欠測化し、real 系セットの評価月が 76 か月に減っていた）。
+      reindex してから shift する順序に修正。
+  (2) ICSA（新規失業保険申請、週次）の公表日: 週終了日（土曜）の属する月で月平均を作ると、
+      月末時点で未公表の週（例: 2020-03-28 終了週は 4/2 公表）が混入する。
+      公表日を「週終了 + 5日」と近似し、公表日の属する月へ割り当ててから月平均を作る
+      （祝日・正確な公表履歴・当時ビンテージまでは再現しない近似）。
+  あわせて ICSA から派生列（group=claims）を作る: 月次変化率・直近12か月ピークからの
+  低下率・直近36か月平均からの乖離。いずれも公表日ベースの月次値からのみ作る。
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -113,26 +124,48 @@ def main():
     panel["y"] = y.reindex(months)
     panel["y_core"] = y_core.reindex(months)
     feature_groups = {}
+    icsa_lvl = None
     for sid, (group, kind, (timing, lag)) in REGISTRY.items():
-        m = monthly(raw[sid])
+        src = raw[sid]
+        if sid == "ICSA":
+            # 公表日近似（週終了 + 5日）の属する月へ割り当ててから月次化する
+            src = src.copy()
+            src.index = src.index + pd.Timedelta(days=5)
+        m = monthly(src)
         tr = transforms(m, kind)
+        if sid == "ICSA":
+            icsa_lvl = tr["lvl"]
         for tname, series in tr.items():
             col = f"{sid.lower()}__{tname}"
             if timing == "slow":
-                panel[col] = series.shift(lag).reindex(months)
+                # 拡張カレンダー（原系列の全期間 ∪ パネル月）上で shift してから切り出す。
+                # shift→reindex の順だと末尾 lag か月分が落ち、reindex→shift だと冒頭の
+                # 履歴（1995年より前）を使う窓が壊れるため、両方を避けるこの順序にする。
+                ext = series.reindex(series.index.union(months))
+                panel[col] = ext.shift(lag).reindex(months)
             else:  # fast: 対象月の月平均まで使用可
                 panel[col] = series.reindex(months)
             feature_groups[col] = group
+    # ICSA 派生列（group=claims、2026-11-13 監査第6弾の手順3用）: 急増と正常化を区別するための3指標。
+    # いずれも公表日ベースの月次水準からのみ作る（fast 扱い: 当月の値は月末時点で全て公表済み）。
+    if icsa_lvl is not None:
+        lvl = icsa_lvl.reindex(months)
+        panel["icsa__chg1"] = lvl.pct_change(1, fill_method=None) * 100
+        panel["icsa__peakdrop12"] = (lvl / lvl.rolling(12, min_periods=12).max() - 1) * 100
+        panel["icsa__dev36"] = (lvl / lvl.rolling(36, min_periods=12).mean() - 1) * 100
+        for c in ("icsa__chg1", "icsa__peakdrop12", "icsa__dev36"):
+            feature_groups[c] = "claims"
     # CPI自体の直前値（ラグ）: 2026-11-12 ユーザー許可。前月分まで発表済みの範囲のみ。
     # 欠測処理（2026-11-12 監査対応、パネルv2）: 月次カレンダーを維持したまま作る。
     # lag1/lag2 は暦月の厳密な前月・前々月（欠測月には NaN を置き、直前の有効月で代用しない）。
     # avgN は窓内の利用可能な月での平均とし、窓の半数未満しか無ければ NaN（定義として明示）。
     for prefix, src in (("cpiaucsl", y), ("cpilfesl", y_core)):
-        panel[f"{prefix}__lag1"] = src.shift(1).reindex(months)
-        panel[f"{prefix}__lag2"] = src.shift(2).reindex(months)
-        panel[f"{prefix}__avg3"] = src.shift(1).rolling(3, min_periods=2).mean().reindex(months)
-        panel[f"{prefix}__avg6"] = src.shift(1).rolling(6, min_periods=3).mean().reindex(months)
-        panel[f"{prefix}__avg12"] = src.shift(1).rolling(12, min_periods=6).mean().reindex(months)
+        s = src.reindex(src.index.union(months))  # 拡張カレンダー上でラグを作り、後で months で切り出す
+        panel[f"{prefix}__lag1"] = s.shift(1).reindex(months)
+        panel[f"{prefix}__lag2"] = s.shift(2).reindex(months)
+        panel[f"{prefix}__avg3"] = s.shift(1).rolling(3, min_periods=2).mean().reindex(months)
+        panel[f"{prefix}__avg6"] = s.shift(1).rolling(6, min_periods=3).mean().reindex(months)
+        panel[f"{prefix}__avg12"] = s.shift(1).rolling(12, min_periods=6).mean().reindex(months)
         for tname in ("lag1", "lag2", "avg3", "avg6", "avg12"):
             feature_groups[f"{prefix}__{tname}"] = "cpi_lag"
     # パネルv2: 欠測月（y が無い月）も行を削除せずカレンダーに残す。予測・評価の可否は engine 側が
@@ -141,6 +174,7 @@ def main():
     import sklearn
     summary = {
         "panel_version": 2,
+        "panel_revision": "2026-11-13 fix (audit wave 6): slow-lag tail order (reindex before shift) + ICSA release-date approximation (week-end + 5 days, assigned to release month) + claims derived columns (icsa__chg1/peakdrop12/dev36)",
         "env": {"pandas": pd.__version__, "numpy": np.__version__, "sklearn": sklearn.__version__},
         "missing_target_months": {
             "y": [str(d.date())[:7] for d in panel.index[panel["y"].isna()]],
