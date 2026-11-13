@@ -1076,6 +1076,10 @@ STRATEGIES = {
     "enet_lag_gas_mh_ew72_m": ("lag_gas_mh", "enet_mh", {"halflife": 72, "refit_every": 1}),
     "enet_lag_gas_mh_ew96_m": ("lag_gas_mh", "enet_mh", {"halflife": 96, "refit_every": 1}),
     "enet_lag_gas_mh_ew120_m": ("lag_gas_mh", "enet_mh", {"halflife": 120, "refit_every": 1}),
+    # 第90弾: ラグセット格子最良3セット × 水準型+Manheim（EXP-0239 の鍵の転移）
+    "enet_mh_goods_lag": ("goods_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_mh_energy_lag": ("energy_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_mh_market_lag": ("market_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
