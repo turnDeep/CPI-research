@@ -50,6 +50,8 @@ FEATURE_SETS = {
     # 第93弾（2026-11-13 監査第6弾）: 手順3 claims 派生列つき lag_gas / 手順2 アンサンブル用の和集合
     "lag_gas_claims": ["cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_gas_real": ["cpi_lag", "labor", "demand", "housing", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第96弾（2026-11-13 監査第6弾の続き）: claims 派生列つき real_lag（0322系の回復遅れの切り分け用）
+    "real_lag_claims": ["labor", "demand", "housing", "cpi_lag", "claims"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -939,6 +941,9 @@ MODELS = {
     "enet_mh": (lambda p: EnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "ens_own_mh": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC)]),
+    # 第96弾: EnsOwnMH の混合重みを事前固定した版（w=0.75 / w=0.25）。グリッドは w 固定の1点のみ。
+    "ens_own_mh_w75": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC, w=0.75)]),
+    "ens_own_mh_w25": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC, w=0.25)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1224,6 +1229,11 @@ STRATEGIES = {
     "enet_mh_all_lag": ("all_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順2 = 0239系+0322系の条件維持 50:50 アンサンブル
     "ens_239_322_own": ("lag_gas_real", "ens_own_mh", {"halflife": 60, "refit_every": 1}),
+    # 第96弾: 0239系+0322系アンサンブルの混合重みを事前固定（50:50 の EXP-0337 からの両方向）
+    "ens_239_322_own_w75": ("lag_gas_real", "ens_own_mh_w75", {"halflife": 60, "refit_every": 1}),
+    "ens_239_322_own_w25": ("lag_gas_real", "ens_own_mh_w25", {"halflife": 60, "refit_every": 1}),
+    # 第96弾: 0322系（実物+Manheim）に claims 派生列を追加（回復遅れの切り分け）
+    "enet_mh_real_lag_claims_ew60_m": ("real_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
     "enet_mh_lag_gas_claims_ew60_m": ("lag_gas_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾・手順4 = EXP-0216 系のエネルギーセルだけを財/サービスに分割
