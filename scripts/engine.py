@@ -347,13 +347,15 @@ class BottomUpEN:
     mode="persist" はセル予測を前月値そのままにする対照版（集約だけの効果を分離するため）。"""
 
     def __init__(self, alpha=0.01, l1_ratio=0.5, use_path=True, mode="en", share_window=120,
-                 goods_manheim=False, halflife=60, goods_alpha_mult=1.0, serv_alpha_mult=1.0):
+                 goods_manheim=False, halflife=60, goods_alpha_mult=1.0, serv_alpha_mult=1.0,
+                 energy_alpha_mult=1.0):
         self.alpha, self.l1_ratio, self.use_path = alpha, l1_ratio, use_path
         self.mode, self.share_window = mode, share_window
         self.goods_manheim = goods_manheim
         self.halflife = halflife
         self.goods_alpha_mult = goods_alpha_mult
         self.serv_alpha_mult = serv_alpha_mult
+        self.energy_alpha_mult = energy_alpha_mult
 
     def set_target(self, target_col):
         self.target_col_ = target_col
@@ -401,7 +403,7 @@ class BottomUpEN:
             d = d[np.isfinite(d).all(axis=1)]
             age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in d.index], dtype=float)
             w = 0.5 ** (age / float(self.halflife))
-            mult = self.goods_alpha_mult if cell == "goods" else (self.serv_alpha_mult if cell == "serv" else 1.0)
+            mult = self.goods_alpha_mult if cell == "goods" else (self.serv_alpha_mult if cell == "serv" else (self.energy_alpha_mult if cell == "energy" else 1.0))
             pipe = _enet_pipe(self.alpha * mult, self.l1_ratio)
             pipe.fit(d.drop(columns=["tgt"]).values, d["tgt"].values, m__sample_weight=w)
             self.models_[cell] = pipe
@@ -503,6 +505,10 @@ MODELS = {
                           _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "sa_mult": [1.0, 0.3]})),
     "bottomup_mh_np_ga_sa_hl24_sw60": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=24, share_window=60, goods_alpha_mult=p["ga_mult"], serv_alpha_mult=p["sa_mult"]),
                           _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3], "sa_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_en": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, energy_alpha_mult=p["en_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "en_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_ga_sa_en": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, goods_alpha_mult=p["ga_mult"], serv_alpha_mult=p["sa_mult"], energy_alpha_mult=p["en_mult"]),
+                          _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3], "sa_mult": [1.0, 0.3], "en_mult": [1.0, 0.3]})),
 }
 
 STRATEGIES = {
@@ -565,6 +571,7 @@ STRATEGIES = {
     "ens_avg_lag_gas_m": ("lag_gas", "ens_avg", {"refit_every": 1}),
     "enet_lag_gas_delta_m": ("lag_gas", "enet_delta", {"halflife": 60, "refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
+    "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
     "enet_lag_gas_delta_ew12_m": ("lag_gas", "enet_delta", {"halflife": 12, "refit_every": 1}),
     "enet_lag_gas_shrinklong_m": ("lag_gas", "enet_shrinklong", {"refit_every": 1}),
@@ -737,6 +744,8 @@ STRATEGIES = {
     "bottomup_mh_np_ga_sa_lag_gas_hl36_sw60": ("lag_gas", "bottomup_mh_np_ga_sa_hl36_sw60", {"refit_every": 1}),
     "bottomup_mh_np_sa_lag_gas_hl36_sw60": ("lag_gas", "bottomup_mh_np_sa_hl36_sw60", {"refit_every": 1}),
     "bottomup_mh_np_ga_sa_lag_gas_hl24_sw60": ("lag_gas", "bottomup_mh_np_ga_sa_hl24_sw60", {"refit_every": 1}),
+    "bottomup_mh_np_en_lag_gas": ("lag_gas", "bottomup_mh_np_en", {"refit_every": 1}),
+    "bottomup_mh_np_ga_sa_en_lag_gas": ("lag_gas", "bottomup_mh_np_ga_sa_en", {"refit_every": 1}),
 }
 
 
