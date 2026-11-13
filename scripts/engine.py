@@ -751,11 +751,13 @@ class BottomUpSplitEN(BottomUpEN):
 # 同一 (alpha, l1_ratio) を使う。直接型は lag_gas 特徴量＋Manheim内部追加、
 # ボトムアップ側は X を使わず panel_v3 からセルを推定するため、特徴量セットは lag_gas。
 class EnsDirectBU:
-    """直接型（Manheim追加の水準型 or 変化分回帰）とボトムアップ分割版の等重み平均。"""
+    """直接型（Manheim追加の水準型 or 変化分回帰）とボトムアップ分割版の重み付き平均。
+    w は直接型の重み（既定 0.5 で等重み）。w をグリッドに入れたモデルは DEV で選択する。"""
 
-    def __init__(self, alpha=0.01, l1_ratio=0.5, direct="enet_mh", bottomup="split2"):
+    def __init__(self, alpha=0.01, l1_ratio=0.5, direct="enet_mh", bottomup="split2", w=0.5):
         self.alpha, self.l1_ratio = alpha, l1_ratio
         self.direct_kind, self.bottomup_kind = direct, bottomup
+        self.w = w
 
     def set_target(self, target_col):
         self.target_col_ = target_col
@@ -783,7 +785,7 @@ class EnsDirectBU:
     def predict_ctx(self, X, ctx):
         pd_ = float(np.asarray(self.direct_.predict_ctx(X, ctx)).ravel()[0])
         pb = float(np.asarray(self.bottomup_.predict_ctx(X, ctx)).ravel()[0])
-        return np.array([0.5 * pd_ + 0.5 * pb])
+        return np.array([self.w * pd_ + (1.0 - self.w) * pb])
 
 
 MODELS = {
@@ -843,6 +845,12 @@ MODELS = {
                            _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "ens_delta_bu": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], direct="enet_delta_mh", bottomup="split2"),
                      _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_direct_bu_w": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], w=p["w"], direct="enet_mh", bottomup="split2"),
+                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "w": [0.25, 0.5, 0.75]})),
+    "ens_direct_bu_hl36_w": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], w=p["w"], direct="enet_mh", bottomup="split2_hl36"),
+                             _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "w": [0.25, 0.5, 0.75]})),
+    "ens_delta_bu_w": (lambda p: EnsDirectBU(alpha=p["alpha"], l1_ratio=p["l1_ratio"], w=p["w"], direct="enet_delta_mh", bottomup="split2"),
+                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "w": [0.25, 0.5, 0.75]})),
     "enet_shrinklong": (lambda p: ShrinkLongEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], lam=p["lam"]),
                         _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "lam": [0.25, 0.5, 0.75]})),
     "enet_seasgas": (lambda p: SeasonalGasEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
@@ -990,6 +998,9 @@ STRATEGIES = {
     "ens_direct_bu_split2": ("lag_gas", "ens_direct_bu", {"refit_every": 1}),
     "ens_direct_bu_split2_hl36": ("lag_gas", "ens_direct_bu_hl36", {"refit_every": 1}),
     "ens_delta_bu_split2": ("lag_gas", "ens_delta_bu", {"refit_every": 1}),
+    "ens_direct_bu_split2_w": ("lag_gas", "ens_direct_bu_w", {"refit_every": 1}),
+    "ens_direct_bu_split2_hl36_w": ("lag_gas", "ens_direct_bu_hl36_w", {"refit_every": 1}),
+    "ens_delta_bu_split2_w": ("lag_gas", "ens_delta_bu_w", {"refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
