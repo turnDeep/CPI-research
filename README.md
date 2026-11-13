@@ -7,21 +7,22 @@
 - 評価: OOS（2020-01〜最新）を選定後に一度だけ評価。RMSEの単位は%ポイント
 - 候補条件: DEV・OOSの**両方**でナイーブ予測（前月の前月比をそのまま予測、同一月集合）を上回ること
 - 留保: 現在ビンテージのデータ（季節調整の改定を含む）。発表ラグは一律ルールで近似。OOSはコロナ・インフレ高騰期を含む
+- 取得データと出典の一覧: [data/README.md](data/README.md)
 
 ## 🏆 総合CPI ランキング Top 10（OOS RMSEが小さい順・候補条件を満たしたものだけ）
 
 | 順位 | 実験 | 手法 | DEV RMSE | OOS RMSE | OOS MAE | OOS n | OOS参照 |
 |---|---|---|---|---|---|---|---|
-| 1 | EXP-0207 | bottomup_mh_np_lag_gas_hl36 | 0.1572 | 0.1562 | 0.1189 | 78 | 208回目 |
-| 2 | EXP-0203 | bottomup_mh_np_lag_gas | 0.1574 | 0.1573 | 0.1210 | 78 | 201回目 |
-| 3 | EXP-0210 | bottomup_mh_lag_gas_hl36 | 0.1586 | 0.1593 | 0.1220 | 78 | 211回目 |
-| 4 | EXP-0209 | bottomup_mh_np_lag_gas_hl24 | 0.1584 | 0.1604 | 0.1222 | 78 | 210回目 |
-| 5 | EXP-0204 | bottomup_mh_lag_gas | 0.1593 | 0.1605 | 0.1240 | 78 | 202回目 |
-| 6 | EXP-0211 | bottomup_mh_lag_gas_hl24 | 0.1595 | 0.1618 | 0.1231 | 78 | 213回目 |
-| 7 | EXP-0201 | bottomup_np_lag_gas | 0.1576 | 0.1622 | 0.1212 | 78 | 196回目 |
-| 8 | EXP-0200 | bottomup_lag_gas | 0.1596 | 0.1656 | 0.1237 | 78 | 195回目 |
-| 9 | EXP-0185 | lasso_lag_gas_ew60_m | 0.1596 | 0.1659 | 0.1219 | 78 | 191回目 |
-| 10 | EXP-0195 | enet_lag_gas_shrinklong_m | 0.1593 | 0.1661 | 0.1259 | 78 | 189回目 |
+| 1 | EXP-0216 | bottomup_mh_np_ga_lag_gas | 0.1573 | 0.1513 | 0.1171 | 78 | 216回目 |
+| 2 | EXP-0207 | bottomup_mh_np_lag_gas_hl36 | 0.1572 | 0.1562 | 0.1189 | 78 | 208回目 |
+| 3 | EXP-0203 | bottomup_mh_np_lag_gas | 0.1574 | 0.1573 | 0.1210 | 78 | 201回目 |
+| 4 | EXP-0215 | bottomup_mh_np_lag_gas_cal | 0.1631 | 0.1574 | 0.1210 | 78 | 215回目 |
+| 5 | EXP-0210 | bottomup_mh_lag_gas_hl36 | 0.1586 | 0.1593 | 0.1220 | 78 | 211回目 |
+| 6 | EXP-0209 | bottomup_mh_np_lag_gas_hl24 | 0.1584 | 0.1604 | 0.1222 | 78 | 210回目 |
+| 7 | EXP-0204 | bottomup_mh_lag_gas | 0.1593 | 0.1605 | 0.1240 | 78 | 202回目 |
+| 8 | EXP-0211 | bottomup_mh_lag_gas_hl24 | 0.1595 | 0.1618 | 0.1231 | 78 | 213回目 |
+| 9 | EXP-0201 | bottomup_np_lag_gas | 0.1576 | 0.1622 | 0.1212 | 78 | 196回目 |
+| 10 | EXP-0200 | bottomup_lag_gas | 0.1596 | 0.1656 | 0.1237 | 78 | 195回目 |
 
 ### 総合CPI ランキングTop5の予測と実績（OOS）
 
@@ -276,6 +277,9 @@
 
 ## 検証ログ（新しい順）
 
+- **EXP-0216** bottomup_mh_np_ga_lag_gas（2026-11-13 09:29 JST）: 総合 DEV 0.1573 / OOS 0.1513（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0658 / OOS 0.1651（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0216.md)
+- **EXP-0215** bottomup_mh_np_lag_gas_cal（2026-11-13 09:26 JST）: 総合 DEV 0.1631 / OOS 0.1574（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0670 / OOS 0.1688（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0215.md)
+- **EXP-0214** enet_lag_gas_ew60_m_cal（2026-11-13 09:23 JST）: 総合 DEV 0.1617 / OOS 0.1714（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0675 / OOS 0.1718（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0214.md)
 - **EXP-0211** bottomup_mh_lag_gas_hl24（2026-11-13 09:22 JST）: 総合 DEV 0.1595 / OOS 0.1618（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0667 / OOS 0.1695（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0211.md)
 - **EXP-0210** bottomup_mh_lag_gas_hl36（2026-11-13 09:03 JST）: 総合 DEV 0.1586 / OOS 0.1593（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0659 / OOS 0.1634（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0210.md)
 - **EXP-0209** bottomup_mh_np_lag_gas_hl24（2026-11-13 09:00 JST）: 総合 DEV 0.1584 / OOS 0.1604（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0667 / OOS 0.1695（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0209.md)
