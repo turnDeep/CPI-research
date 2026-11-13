@@ -91,6 +91,7 @@
 - EXP-0281 rf_noenergy_lag: OOSでナイーブ以下（DEV 0.1524 / OOS 0.3394）
 - EXP-0287 pca_ridge_noenergy_lag: OOSでナイーブ以下（DEV 0.1603 / OOS 0.3258）
 - EXP-0308 gbm_ppi_lag: DEVでナイーブ以下（DEV 0.3079 / OOS 0.3044）
+- EXP-0311 pca_ridge_real_lag: OOSでナイーブ以下（DEV 0.1920 / OOS 0.7743）
 
 ## 🏆 コアCPI（食料・エネルギーを除く） ランキング Top 10（OOS RMSEが小さい順・候補条件を満たしたものだけ）
 
@@ -325,9 +326,15 @@
 - EXP-0306 enet_ppi_lag: OOSでナイーブ以下（DEV 0.0720 / OOS 0.1880）
 - EXP-0307 enet_real_lag: OOSでナイーブ以下（DEV 0.0583 / OOS 0.1851）
 - EXP-0308 gbm_ppi_lag: OOSでナイーブ以下（DEV 0.0768 / OOS 0.2030）
+- EXP-0309 lasso_ppi_lag: OOSでナイーブ以下（DEV 0.0724 / OOS 0.1909）
+- EXP-0310 rf_real_lag: OOSでナイーブ以下（DEV 0.0599 / OOS 0.2027）
+- EXP-0311 pca_ridge_real_lag: OOSでナイーブ以下（DEV 0.0583 / OOS 0.2289）
 
 ## 検証ログ（新しい順）
 
+- **EXP-0311** pca_ridge_real_lag（2026-11-13 16:48 JST）: 総合 DEV 0.1920 / OOS 0.7743（ナイーブ 0.3189）→棄却 ｜ コア DEV 0.0583 / OOS 0.2289（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0311.md)
+- **EXP-0310** rf_real_lag（2026-11-13 16:47 JST）: 総合 DEV 0.1899 / OOS 0.3019（ナイーブ 0.3189）→✅候補 ｜ コア DEV 0.0599 / OOS 0.2027（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0310.md)
+- **EXP-0309** lasso_ppi_lag（2026-11-13 16:45 JST）: 総合 DEV 0.2832 / OOS 0.2948（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0724 / OOS 0.1909（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0309.md)
 - **EXP-0308** gbm_ppi_lag（2026-11-13 16:37 JST）: 総合 DEV 0.3079 / OOS 0.3044（ナイーブ 0.3182）→棄却 ｜ コア DEV 0.0768 / OOS 0.2030（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0308.md)
 - **EXP-0307** enet_real_lag（2026-11-13 16:35 JST）: 総合 DEV 0.1850 / OOS 0.2790（ナイーブ 0.3189）→✅候補 ｜ コア DEV 0.0583 / OOS 0.1851（ナイーブ 0.1811）→棄却 [詳細](experiments/EXP-0307.md)
 - **EXP-0306** enet_ppi_lag（2026-11-13 16:35 JST）: 総合 DEV 0.2822 / OOS 0.2889（ナイーブ 0.3182）→✅候補 ｜ コア DEV 0.0720 / OOS 0.1880（ナイーブ 0.1800）→棄却 [詳細](experiments/EXP-0306.md)
