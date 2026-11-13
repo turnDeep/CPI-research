@@ -47,6 +47,9 @@ FEATURE_SETS = {
     "energy_lag": ["energy", "cpi_lag"],
     "expectations_lag": ["expectations", "cpi_lag"],
     "noenergy_lag": ["food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
+    # 第93弾（2026-11-13 監査第6弾）: 手順3 claims 派生列つき lag_gas / 手順2 アンサンブル用の和集合
+    "lag_gas_claims": ["cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_gas_real": ["cpi_lag", "labor", "demand", "housing", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -753,6 +756,119 @@ class BottomUpSplitEN(BottomUpEN):
         return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
 
 
+# ---------- 第93弾（2026-11-13 監査第6弾・手順4: エネルギーセルの分割） ----------
+class BottomUpSplitEEN(BottomUpSplitEN):
+    """EXP-0216 系（ga 緩和つきボトムアップ）のエネルギーセルだけを、財（CUSR0000SACE、
+    ガソリン・燃料油等。ドライバーは自セルのラグ＋ガソリン/原油の月次変化）と
+    サービス（CUSR0000SEHF、電気・都市ガス。ドライバーは自セルのラグ＋天然ガス価格）に
+    分割する版。他セル（食料・コア財・サービス）と集約方法は親クラスと同一に固定し、
+    エネルギー分割の効果だけを測る。内部ウエイトは goods/serv 分割と同じ
+    直近 share_window か月の制約付き最小二乗（origin 未満のみ、因果）。"""
+
+    def __init__(self, *args, **kw):
+        kw["split_goods"] = False
+        kw["split_serv"] = False
+        super().__init__(*args, **kw)
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        super().fit_indexed(X, y, index, sample_weight=sample_weight, feature_names=feature_names)
+        panel, v3 = _bu_frames()
+        origin = index.max() + pd.DateOffset(months=1)
+        ecomm = v3["cm_ecomm"].rename("ecomm")
+        w, c = self._split_weights(origin, v3["cm_energy"], pd.DataFrame({"ecomm": ecomm}))
+        wes = max(1.0 - w["ecomm"], 0.05)
+        eserv = (v3["cm_energy"] - w["ecomm"] * ecomm - c) / wes
+        f_ecomm = pd.DataFrame(index=v3.index)
+        for col in ("cm_ecomm__lag1", "cm_ecomm__lag2", "cm_ecomm__avg3", "cm_ecomm__avg6", "cm_ecomm__avg12"):
+            f_ecomm[col] = v3[col]
+        for col in ("gasregw__mom", "gasregw__mom3", "dcoilbrenteu__mom", "dcoilbrenteu__mom3",
+                    "dcoilwtico__mom", "dcoilwtico__mom3"):
+            f_ecomm[col] = panel[col]
+        f_eserv = pd.DataFrame(index=v3.index)
+        for col in ("cm_eserv__lag1", "cm_eserv__lag2", "cm_eserv__avg3", "cm_eserv__avg6", "cm_eserv__avg12"):
+            f_eserv[col] = v3[col]
+        for col in ("dhhngsp__mom", "dhhngsp__mom3"):
+            f_eserv[col] = panel[col]
+        self.sub_["energy"] = {
+            "w": {"ecomm": w["ecomm"], "eserv": wes}, "c": c,
+            "ecomm": self._fit_en(f_ecomm, ecomm, index, self.halflife),
+            "eserv": self._fit_en(f_eserv, eserv, index, self.halflife),
+            "f_ecomm": f_ecomm, "f_eserv": f_eserv,
+        }
+        return self
+
+    def predict_ctx(self, X, ctx):
+        panel, v3 = _bu_frames()
+        o = ctx["origin"]
+        mhat = {}
+        for cell in BU_CELLS:
+            if self.mode == "persist":
+                mhat[cell] = float(v3[f"cm_{cell}"].shift(1).loc[o])
+            elif cell == "energy" and "energy" in self.sub_:
+                e = self.sub_["energy"]
+                pe = self._pred_en(e["ecomm"], e["f_ecomm"], o)
+                ps = self._pred_en(e["eserv"], e["f_eserv"], o)
+                mhat[cell] = e["w"]["ecomm"] * pe + e["w"]["eserv"] * ps + e["c"]
+            else:
+                row = self._cell_frame(cell).loc[[o]].fillna(self.means_[cell])
+                mhat[cell] = float(self.models_[cell].predict(row.values)[0])
+        s = self.shares_
+        if getattr(self, "target_col_", "y") == "y_core":
+            den = s["goods"] + s["serv"]
+            return np.array([(s["goods"] * mhat["goods"] + s["serv"] * mhat["serv"]) / den])
+        return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
+
+
+# ---------- 第95弾（2026-11-13 監査第6弾・手順2: 個別条件を維持した 0239+0322 平均） ----------
+class EnsOwnMH:
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0322 系（水準型+Manheim、real_lag）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    旧 EnsDirectBU との違い: 構成モデルへ同一の (alpha, l1) を渡さず、直接型の学習条件も
+    単体実験と同一に保つ（監査第6弾の指摘への対応）。パラメータは修正済みパネルでの
+    基準再計算 EXP-0332（0239系）・EXP-0333（0322系）の DEV 選定値を事前固定として使う:
+    総合 a=(0.03, 0.5) b=(0.03, 0.8)、コア a=(0.003, 0.5) b=(0.03, 0.2)。混合比率は探索しない。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.03, "b_l1_c": 0.2, "w": 0.5}
+
+    def __init__(self, spec=None):
+        self.spec = dict(spec) if spec else dict(self.SPEC)
+        self.w = float(self.spec.get("w", 0.5))
+
+    def set_target(self, target_col):
+        self.target_col_ = target_col
+
+    def _params(self):
+        suf = "h" if getattr(self, "target_col_", "y") == "y" else "c"
+        s = self.spec
+        return (s[f"a_alpha_{suf}"], s[f"a_l1_{suf}"]), (s[f"b_alpha_{suf}"], s[f"b_l1_{suf}"])
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        names = list(feature_names)
+        pos = {n: i for i, n in enumerate(names)}
+        fa = features_for("lag_gas")
+        fb = features_for("real_lag")
+        self.ia_ = [pos[n] for n in fa]
+        self.ib_ = [pos[n] for n in fb]
+        (aa, al), (ba, bl) = self._params()
+        Xa = np.asarray(X, dtype=float)[:, self.ia_]
+        Xb = np.asarray(X, dtype=float)[:, self.ib_]
+        self.a_ = EnetMH(alpha=aa, l1_ratio=al).fit_indexed(Xa, y, index, sample_weight=sample_weight, feature_names=fa)
+        self.b_ = EnetMH(alpha=ba, l1_ratio=bl).fit_indexed(Xb, y, index, sample_weight=sample_weight, feature_names=fb)
+        return self
+
+    def predict_ctx(self, X, ctx):
+        X = np.asarray(X, dtype=float)
+        pa = float(np.asarray(self.a_.predict_ctx(X[:, self.ia_], ctx)).ravel()[0])
+        pb = float(np.asarray(self.b_.predict_ctx(X[:, self.ib_], ctx)).ravel()[0])
+        return np.array([self.w * pa + (1.0 - self.w) * pb])
+
+    def predict(self, X):
+        X = np.asarray(X, dtype=float)
+        return self.w * self.a_.predict(X[:, self.ia_]) + (1.0 - self.w) * self.b_.predict(X[:, self.ib_])
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -822,6 +938,7 @@ MODELS = {
                       _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "enet_mh": (lambda p: EnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "ens_own_mh": (lambda p: EnsOwnMH(p), [dict(EnsOwnMH.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -885,6 +1002,8 @@ MODELS = {
                     _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_np_ga": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, goods_alpha_mult=p["ga_mult"]),
                           _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3]})),
+    "bottomup_mh_np_ga_esplit": (lambda p: BottomUpSplitEEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, goods_alpha_mult=p["ga_mult"]),
+                                 _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.5, 0.8], "ga_mult": [1.0, 0.3]})),
     "bottomup_mh_np": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True),
                        _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "bottomup_mh_np_hl36": (lambda p: BottomUpEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, halflife=36),
@@ -1103,6 +1222,12 @@ STRATEGIES = {
     "enet_mh_expectations_lag": ("expectations_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_mh_noenergy_lag": ("noenergy_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
     "enet_mh_all_lag": ("all_lag", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    # 第95弾（2026-11-13 監査第6弾）: 手順2 = 0239系+0322系の条件維持 50:50 アンサンブル
+    "ens_239_322_own": ("lag_gas_real", "ens_own_mh", {"halflife": 60, "refit_every": 1}),
+    # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
+    "enet_mh_lag_gas_claims_ew60_m": ("lag_gas_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    # 第95弾・手順4 = EXP-0216 系のエネルギーセルだけを財/サービスに分割
+    "bottomup_mh_np_ga_esplit_lag_gas": ("lag_gas", "bottomup_mh_np_ga_esplit", {"refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),
