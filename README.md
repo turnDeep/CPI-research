@@ -19,10 +19,10 @@
 | 4 | EXP-0203 | bottomup_mh_np_lag_gas | 0.1574 | 0.1573 | 0.1210 | 78 | 201回目 |
 | 5 | EXP-0215 | bottomup_mh_np_lag_gas_cal | 0.1631 | 0.1574 | 0.1210 | 78 | 215回目 |
 | 6 | EXP-0213 | bottomup_mh_np_lag_gas_hl36_sw60 | 0.1526 | 0.1581 | 0.1189 | 78 | 218回目 |
-| 7 | EXP-0210 | bottomup_mh_lag_gas_hl36 | 0.1586 | 0.1593 | 0.1220 | 78 | 211回目 |
-| 8 | EXP-0212 | bottomup_mh_np_lag_gas_sw60 | 0.1518 | 0.1602 | 0.1211 | 78 | 217回目 |
-| 9 | EXP-0219 | bottomup_mh_np_ga_lag_gas_sw60 | 0.1518 | 0.1602 | 0.1211 | 78 | 221回目 |
-| 10 | EXP-0209 | bottomup_mh_np_lag_gas_hl24 | 0.1584 | 0.1604 | 0.1222 | 78 | 210回目 |
+| 7 | EXP-0220 | bottomup_mh_np_ga_lag_gas_hl36_sw60 | 0.1526 | 0.1581 | 0.1189 | 78 | 222回目 |
+| 8 | EXP-0210 | bottomup_mh_lag_gas_hl36 | 0.1586 | 0.1593 | 0.1220 | 78 | 211回目 |
+| 9 | EXP-0212 | bottomup_mh_np_lag_gas_sw60 | 0.1518 | 0.1602 | 0.1211 | 78 | 217回目 |
+| 10 | EXP-0219 | bottomup_mh_np_ga_lag_gas_sw60 | 0.1518 | 0.1602 | 0.1211 | 78 | 221回目 |
 
 ### 総合CPI ランキングTop5の予測と実績（OOS）
 
@@ -277,6 +277,7 @@
 
 ## 検証ログ（新しい順）
 
+- **EXP-0220** bottomup_mh_np_ga_lag_gas_hl36_sw60（2026-11-13 10:01 JST）: 総合 DEV 0.1526 / OOS 0.1581（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0659 / OOS 0.1639（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0220.md)
 - **EXP-0219** bottomup_mh_np_ga_lag_gas_sw60（2026-11-13 09:46 JST）: 総合 DEV 0.1518 / OOS 0.1602（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0658 / OOS 0.1658（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0219.md)
 - **EXP-0218** bottomup_mh_np_ga_lag_gas_hl24（2026-11-13 09:42 JST）: 総合 DEV 0.1584 / OOS 0.1604（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0667 / OOS 0.1695（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0218.md)
 - **EXP-0217** bottomup_mh_np_ga_lag_gas_hl36（2026-11-13 09:39 JST）: 総合 DEV 0.1572 / OOS 0.1562（ナイーブ 0.3179）→✅候補 ｜ コア DEV 0.0659 / OOS 0.1634（ナイーブ 0.1789）→✅候補 [詳細](experiments/EXP-0217.md)
