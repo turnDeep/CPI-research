@@ -68,6 +68,10 @@ FEATURE_SETS = {
     "ppi_lag_claims": ["ppi", "cpi_lag", "claims"],
     "energy_lag_claims": ["energy", "cpi_lag", "claims"],
     "lag_gas_market_claims": ["cpi_lag", "energy", "expectations", "money", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第103弾（2026-11-13）: 0239+0350 / 0239+0354 / 0239+0357 アンサンブル用の和集合（lag_gas ∪ 各 claims 付きラグセット）
+    "lag_gas_noenergy_claims": ["food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_gas_goods_claims": ["energy", "food", "ppi", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_gas_energy_claims": ["energy", "cpi_lag", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -945,6 +949,52 @@ class EnsOwnMHClaimsMkt(EnsOwnMH):
     b_set = "market_lag_claims"
 
 
+# ---------- 第103弾（2026-11-13、0239系＋0350系の条件維持 50:50 アンサンブル） ----------
+class EnsOwnMHClaimsNoenergy(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0350 系（水準型+Manheim、noenergy_lag_claims）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、b は EXP-0350 の
+    DEV 選定値（総合 (0.03, 0.8)、コア (0.01, 0.8)）を事前固定として使う。混合比率は探索しない。
+    0350系は単体コア 0.1423 で claims 付き単体では 0351系（0.1371）・0355系（0.1408）に次ぐ強さのため、0343・0346・
+    0353・0358 と同じ流儀で弱い側を置き換えた切り分け。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.8, "w": 0.5}
+    b_set = "noenergy_lag_claims"
+
+
+# ---------- 第103弾（2026-11-13、0239系＋0354系の条件維持 50:50 アンサンブル） ----------
+class EnsOwnMHClaimsGoods(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0354 系（水準型+Manheim、goods_lag_claims）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、b は EXP-0354 の
+    DEV 選定値（総合 (0.03, 0.5)、コア (0.003, 0.8)）を事前固定として使う。混合比率は探索しない。
+    0354系は単体コア 0.1514 で claims 付き単体の中では中位だが、総合 OOS 0.1683 は claims 付き単体で
+    0357系（0.1663）に次ぐ強さのため、コアだけでなく総合側の切り分けとしても測る。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.5,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.003, "b_l1_c": 0.8, "w": 0.5}
+    b_set = "goods_lag_claims"
+
+
+# ---------- 第103弾（2026-11-13、0239系＋0357系の条件維持 50:50 アンサンブル） ----------
+class EnsOwnMHClaimsEnergy(EnsOwnMH):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0357 系（水準型+Manheim、energy_lag_claims）の
+    予測だけを 50:50 で平均するアンサンブル。各構成モデルは自前の特徴量セット・自前の
+    DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習をそのまま維持する。
+    a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、b は EXP-0357 の
+    DEV 選定値（総合 (0.03, 0.5)、コア (0.003, 0.5)）を事前固定として使う。混合比率は探索しない。
+    0357系は単体総合 OOS 0.1663 で claims 付き単体では最強、コアは 0.1577 と中位のため、総合側の
+    切り分けとして測る。エネルギーセットはガソリン・ブレントの速い価格が中心で、a 側（lag_gas）と
+    特徴量が重なるため誤差相関が高い可能性があり、相殺が弱まる留保がある。"""
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.5,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.003, "b_l1_c": 0.5, "w": 0.5}
+    b_set = "energy_lag_claims"
+
+
 # ---------- 第99弾（2026-11-13、0239系＋0340系＋0342系の条件維持 3者等重みアンサンブル） ----------
 class EnsOwnMH3Way(EnsOwnMH):
     """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
@@ -1094,6 +1144,10 @@ MODELS = {
     "ens_own_mh_claims_exp": (lambda p: EnsOwnMHClaimsExp(p), [dict(EnsOwnMHClaimsExp.SPEC)]),
     # 第102弾: 0239系+0355系（claims付き市場）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims_mkt": (lambda p: EnsOwnMHClaimsMkt(p), [dict(EnsOwnMHClaimsMkt.SPEC)]),
+    # 第103弾: 0239系+0350系（claims付きエネルギー除外）/ 0239系+0354系（claims付き財）/ 0239系+0357系（claims付きエネルギー）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_claims_noenergy": (lambda p: EnsOwnMHClaimsNoenergy(p), [dict(EnsOwnMHClaimsNoenergy.SPEC)]),
+    "ens_own_mh_claims_goods": (lambda p: EnsOwnMHClaimsGoods(p), [dict(EnsOwnMHClaimsGoods.SPEC)]),
+    "ens_own_mh_claims_energy": (lambda p: EnsOwnMHClaimsEnergy(p), [dict(EnsOwnMHClaimsEnergy.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1411,6 +1465,10 @@ STRATEGIES = {
     "enet_mh_energy_lag_claims_ew60_m": ("energy_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第102弾: 0239系+0355系（claims付き市場）の条件維持 50:50 アンサンブル
     "ens_239_355_own": ("lag_gas_market_claims", "ens_own_mh_claims_mkt", {"halflife": 60, "refit_every": 1}),
+    # 第103弾: 0239系+0350系（claims付きエネルギー除外）/ 0239系+0354系（claims付き財）/ 0239系+0357系（claims付きエネルギー）の条件維持 50:50 アンサンブル
+    "ens_239_350_own": ("lag_gas_noenergy_claims", "ens_own_mh_claims_noenergy", {"halflife": 60, "refit_every": 1}),
+    "ens_239_354_own": ("lag_gas_goods_claims", "ens_own_mh_claims_goods", {"halflife": 60, "refit_every": 1}),
+    "ens_239_357_own": ("lag_gas_energy_claims", "ens_own_mh_claims_energy", {"halflife": 60, "refit_every": 1}),
     # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
     "enet_mh_slow_lag_claims_ew60_m": ("slow_lag_claims", "enet_mh", {"halflife": 60, "refit_every": 1}),
     # 第95弾（2026-11-13 監査第6弾）: 手順3 = EXP-0239 系に claims 派生列（急増と正常化の区別）を追加
