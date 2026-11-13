@@ -977,6 +977,10 @@ STRATEGIES = {
     "lasso_ppi_lag": ("ppi_lag", "lasso"),
     "rf_real_lag": ("real_lag", "rf"),
     "pca_ridge_real_lag": ("real_lag", "pca_ridge"),
+    # 第88弾: ラグセット×他モデルの未実施セル（実物・PPIセットの残り）
+    "lasso_real_lag": ("real_lag", "lasso"),
+    "gbm_real_lag": ("real_lag", "gbm"),
+    "rf_ppi_lag": ("ppi_lag", "rf"),
     "lasso_noenergy_lag": ("noenergy_lag", "lasso"),
     "lasso_slow_lag": ("slow_lag", "lasso"),
     "pca_ridge_noenergy_lag": ("noenergy_lag", "pca_ridge"),
