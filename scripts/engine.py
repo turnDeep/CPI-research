@@ -38,6 +38,15 @@ FEATURE_SETS = {
     "energy": ["energy"],
     "expectations": ["expectations"],
     "noenergy": ["food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices"],
+    # 第80弾（2026-11-13 ユーザー指示）: ラグなし初期実験のラグあり版のための対応セット
+    "goods_lag": ["energy", "food", "ppi", "cpi_lag"],
+    "market_lag": ["energy", "expectations", "money", "cpi_lag"],
+    "real_lag": ["labor", "demand", "housing", "cpi_lag"],
+    "slow_lag": ["ppi", "food", "labor", "demand", "housing", "alt_prices", "cpi_lag"],
+    "ppi_lag": ["ppi", "cpi_lag"],
+    "energy_lag": ["energy", "cpi_lag"],
+    "expectations_lag": ["expectations", "cpi_lag"],
+    "noenergy_lag": ["food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -924,6 +933,29 @@ MODELS = {
 
 STRATEGIES = {
     "ridge_all": ("all", "ridge"),
+    # 第80弾: ラグなし初期実験（EXP-0001〜0027）のラグあり版
+    "pca_ridge_all_lag": ("all_lag", "pca_ridge"),
+    "ridge_goods_lag": ("goods_lag", "ridge"),
+    "ridge_market_lag": ("market_lag", "ridge"),
+    "ridge_real_lag": ("real_lag", "ridge"),
+    "ridge_ppi_lag": ("ppi_lag", "ridge"),
+    "ridge_energy_lag": ("energy_lag", "ridge"),
+    "ridge_expectations_lag": ("expectations_lag", "ridge"),
+    "ridge_slow_lag": ("slow_lag", "ridge"),
+    "ridge_noenergy_lag": ("noenergy_lag", "ridge"),
+    "enet_goods_lag": ("goods_lag", "enet"),
+    "enet_noenergy_lag": ("noenergy_lag", "enet"),
+    "enet_slow_lag": ("slow_lag", "enet"),
+    "gbm_goods_lag": ("goods_lag", "gbm"),
+    "gbm_market_lag": ("market_lag", "gbm"),
+    "gbm_noenergy_lag": ("noenergy_lag", "gbm"),
+    "gbm_slow_lag": ("slow_lag", "gbm"),
+    "lasso_noenergy_lag": ("noenergy_lag", "lasso"),
+    "lasso_slow_lag": ("slow_lag", "lasso"),
+    "pca_ridge_noenergy_lag": ("noenergy_lag", "pca_ridge"),
+    "rf_goods_lag": ("goods_lag", "rf"),
+    "rf_market_lag": ("market_lag", "rf"),
+    "rf_noenergy_lag": ("noenergy_lag", "rf"),
     "ridge_goods": ("goods", "ridge"),
     "ridge_market": ("market", "ridge"),
     "ridge_real": ("real", "ridge"),
