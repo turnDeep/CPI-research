@@ -83,6 +83,8 @@ FEATURE_SETS = {
     "lag_gas_real_market_claims": ["cpi_lag", "labor", "demand", "housing", "energy", "expectations", "money", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     # 第111弾（2026-11-13）: 0239+0340+0357 アンサンブル用の和集合（lag_gas ∪ real_lag_claims ∪ energy_lag_claims）
     "lag_gas_real_energy_claims": ["cpi_lag", "labor", "demand", "housing", "energy", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    # 第112弾（2026-11-13）: 0239+0340+0354 アンサンブル用の和集合（lag_gas ∪ real_lag_claims ∪ goods_lag_claims）
+    "lag_gas_real_goods_claims": ["cpi_lag", "labor", "demand", "housing", "energy", "food", "ppi", "claims", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
 }
 
 DEV_START, DEV_END = "2008-01-01", "2019-12-01"
@@ -1247,6 +1249,73 @@ class EnsOwnMH3WayRealEnergy(EnsOwnMH3Way):
     c_set = "energy_lag_claims"
 
 
+# ---------- 第112弾（2026-11-13、0239系＋0340系＋0350系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayRealNoenergy(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
+    EXP-0350 系（水準型+Manheim、noenergy_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0340 の値（総合 (0.03, 0.8)、コア (0.01, 0.5)）、c は EXP-0350 の値
+    （総合 (0.03, 0.8)、コア (0.01, 0.8)）を事前固定として使う。混合比率の探索はしない。
+    0340系は首位 EXP-0343 の弱い側で、0350系（コア 0.1423）は claims 付き単体の4番手。
+    2者平均では 0343（コア 0.1318）・0359（コア 0.1364）といずれも首位に届かなかったため、首位の
+    弱い側と4番手の弱い側を両方入れた 3者平均が 0343 を上回るかの切り分け。EXP-0379
+    （0239+0340+0351、コア 0.1318 で首位タイ）で弱い側を 0351系から 0350系に置き換えたもの。和集合は
+    lag_gas_noenergy_claims と同一（real_lag_claims ⊂ noenergy_lag_claims のため新規セットは不要。
+    第99弾と同じ流儀）。noenergy セットは期待系列を含むため和集合では a 側の学習行が減る留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.01, "c_l1_c": 0.8}
+    b_set = "real_lag_claims"
+    c_set = "noenergy_lag_claims"
+
+
+# ---------- 第112弾（2026-11-13、0239系＋0340系＋0354系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayRealGoods(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
+    EXP-0354 系（水準型+Manheim、goods_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0340 の値（総合 (0.03, 0.8)、コア (0.01, 0.5)）、c は EXP-0354 の値
+    （総合 (0.03, 0.5)、コア (0.003, 0.8)）を事前固定として使う。混合比率の探索はしない。
+    0340系は首位 EXP-0343 の弱い側で、0354系（総合 0.1683）は claims 付き単体の総合2番手。
+    2者平均では 0343（コア 0.1318）・0360（コア 0.1372）といずれも首位に届かなかったため、首位の
+    弱い側と総合2番手の弱い側を両方入れた 3者平均が 0343 を上回るかの切り分け。EXP-0382
+    （0239+0340+0355、コア 0.1332）で弱い側を 0355系から 0354系に置き換えたもの。和集合は
+    lag_gas_real_goods_claims（lag_gas ∪ real_lag_claims ∪ goods_lag_claims）。
+    0354系は財セットでガソリン・ブレント経由で a 側と特徴量が重なるため、誤差相関が高いと
+    相殺が弱まる留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.5,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.003, "c_l1_c": 0.8}
+    b_set = "real_lag_claims"
+    c_set = "goods_lag_claims"
+
+
+# ---------- 第112弾（2026-11-13、0239系＋0340系＋0362系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayRealAll(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0340 系（水準型+Manheim、real_lag_claims）と
+    EXP-0362 系（水準型+Manheim、all_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0340 の値（総合 (0.03, 0.8)、コア (0.01, 0.5)）、c は EXP-0362 の値
+    （総合 (0.03, 0.8)、コア (0.01, 0.8)）を事前固定として使う。混合比率の探索はしない。
+    0340系は首位 EXP-0343 の弱い側で、0362系（コア 0.1436）は claims 付き単体の3番手。
+    2者平均では 0343（コア 0.1318）・0365（コア 0.1372）といずれも首位に届かなかったため、首位の
+    弱い側と3番手の弱い側を両方入れた 3者平均が 0343 を上回るかの切り分け。EXP-0379
+    （0239+0340+0351、コア 0.1318 で首位タイ）で弱い側を 0351系から 0362系に置き換えたもの。和集合は
+    lag_gas_all_claims と同一（lag_gas ∪ real_lag_claims ⊂ all_lag_claims のため新規セットは不要）。
+    all_lag_claims は期待系列を含むため和集合では a 側の学習行が 300→162か月に減る留保あり。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.03, "b_l1_h": 0.8, "c_alpha_h": 0.03, "c_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.5, "c_alpha_c": 0.01, "c_l1_c": 0.8}
+    b_set = "real_lag_claims"
+    c_set = "all_lag_claims"
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -1381,6 +1450,10 @@ MODELS = {
     "ens_own_mh_3way_real_mkt": (lambda p: EnsOwnMH3WayRealMkt(p), [dict(EnsOwnMH3WayRealMkt.SPEC)]),
     # 第111弾: 0239系+0340系+0357系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_3way_real_energy": (lambda p: EnsOwnMH3WayRealEnergy(p), [dict(EnsOwnMH3WayRealEnergy.SPEC)]),
+    # 第112弾: 0239系+0340系+0350系 / +0354系 / +0362系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_real_noenergy": (lambda p: EnsOwnMH3WayRealNoenergy(p), [dict(EnsOwnMH3WayRealNoenergy.SPEC)]),
+    "ens_own_mh_3way_real_goods": (lambda p: EnsOwnMH3WayRealGoods(p), [dict(EnsOwnMH3WayRealGoods.SPEC)]),
+    "ens_own_mh_3way_real_all": (lambda p: EnsOwnMH3WayRealAll(p), [dict(EnsOwnMH3WayRealAll.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1918,6 +1991,10 @@ STRATEGIES = {
     "bottomup_mh_np_ga_en_lag_gas": ("lag_gas", "bottomup_mh_np_ga_en", {"refit_every": 1}),
     "bottomup_mh_np_sa_en_lag_gas": ("lag_gas", "bottomup_mh_np_sa_en", {"refit_every": 1}),
     "bottomup_mh_np_en_lag_gas_hl36": ("lag_gas", "bottomup_mh_np_en_hl36", {"refit_every": 1}),
+    # 第112弾: 0239系+0340系+0350系 / +0354系 / +0362系の条件維持 3者等重みアンサンブル
+    "ens_239_340_350_own": ("lag_gas_noenergy_claims", "ens_own_mh_3way_real_noenergy", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_354_own": ("lag_gas_real_goods_claims", "ens_own_mh_3way_real_goods", {"halflife": 60, "refit_every": 1}),
+    "ens_239_340_362_own": ("lag_gas_all_claims", "ens_own_mh_3way_real_all", {"halflife": 60, "refit_every": 1}),
 }
 
 
