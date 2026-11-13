@@ -1112,6 +1112,26 @@ class EnsOwnMH3WayExpMkt(EnsOwnMH3Way):
     c_set = "market_lag_claims"
 
 
+# ---------- 第106弾（2026-11-13、0239系＋0351系＋0362系の条件維持 3者等重みアンサンブル） ----------
+class EnsOwnMH3WayExpAll(EnsOwnMH3Way):
+    """EXP-0239 系（水準型+Manheim、lag_gas）と EXP-0351 系（水準型+Manheim、expectations_lag_claims）と
+    EXP-0362 系（水準型+Manheim、all_lag_claims）の予測だけを 1/3 ずつ等重みで平均するアンサンブル。
+    各構成モデルは自前の特徴量セット・自前の DEV 選定パラメータ（対象ごと）・半減期60・毎月再学習を
+    そのまま維持する。a のパラメータは修正済みパネルでの EXP-0332（0239系）の DEV 選定値、
+    b は EXP-0351 の値（総合 (0.01, 0.5)、コア (0.01, 0.8)）、c は EXP-0362 の値
+    （総合 (0.03, 0.8)、コア (0.01, 0.8)）を事前固定として使う。混合比率の探索はしない。
+    0351系（コア 0.1371）と 0362系（コア 0.1436）は claims 付き単体の最強・3番手で、2者平均では
+    0353（コア 0.1374）・0365（コア 0.1372）といずれも 0343（0.1318）に届かなかったため、
+    強い弱い側2系統を両方入れた 3者平均が 0343 を上回るかの切り分け。和集合は
+    lag_gas_all_claims と同一（expectations_lag_claims ⊂ all_lag_claims、lag_gas ⊂ all_lag_claims のため）。
+    """
+
+    SPEC = {"a_alpha_h": 0.03, "a_l1_h": 0.5, "b_alpha_h": 0.01, "b_l1_h": 0.5, "c_alpha_h": 0.03, "c_l1_h": 0.8,
+            "a_alpha_c": 0.003, "a_l1_c": 0.5, "b_alpha_c": 0.01, "b_l1_c": 0.8, "c_alpha_c": 0.01, "c_l1_c": 0.8}
+    b_set = "expectations_lag_claims"
+    c_set = "all_lag_claims"
+
+
 # ---------- 第75弾（2026-11-13、直接型×ボトムアップのアンサンブル） ----------
 # EXP-0239（水準型+Manheim）と EXP-0242（財3分割＋サービス2分割のボトムアップ）の
 # OOS誤差相関は 0.864 と、直接型×ボトムアップで過去最も低く、アンサンブルの素材候補。
@@ -1214,8 +1234,13 @@ MODELS = {
     "ens_own_mh_claims_ppi_w25": (lambda p: EnsOwnMHClaimsPpi(p), [dict(EnsOwnMHClaimsPpi.SPEC, w=0.25)]),
     # 第105弾: 0239系+0362系（claims付き全指標）の条件維持 50:50 アンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_claims_all": (lambda p: EnsOwnMHClaimsAll(p), [dict(EnsOwnMHClaimsAll.SPEC)]),
+    # 第106弾: 0239系+0362系アンサンブルの混合重みを事前固定（50:50 の EXP-0365 からの両方向）。
+    "ens_own_mh_claims_all_w75": (lambda p: EnsOwnMHClaimsAll(p), [dict(EnsOwnMHClaimsAll.SPEC, w=0.75)]),
+    "ens_own_mh_claims_all_w25": (lambda p: EnsOwnMHClaimsAll(p), [dict(EnsOwnMHClaimsAll.SPEC, w=0.25)]),
     # 第104弾: 0239系+0351系+0355系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
     "ens_own_mh_3way_exp_mkt": (lambda p: EnsOwnMH3WayExpMkt(p), [dict(EnsOwnMH3WayExpMkt.SPEC)]),
+    # 第106弾: 0239系+0351系+0362系の条件維持 3者等重みアンサンブル。グリッドは SPEC 固定の1点のみ。
+    "ens_own_mh_3way_exp_all": (lambda p: EnsOwnMH3WayExpAll(p), [dict(EnsOwnMH3WayExpAll.SPEC)]),
     "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
                         _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
     "enet_mh_gate": (lambda p: GateEnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"], gate_mode="abs"),
@@ -1543,6 +1568,9 @@ STRATEGIES = {
     "ens_239_351_355_own": ("lag_gas_market_claims", "ens_own_mh_3way_exp_mkt", {"halflife": 60, "refit_every": 1}),
     # 第105弾: 0239系+0362系（claims付き全指標）の条件維持 50:50 アンサンブル / 0239系+0356系アンサンブルの混合重みを事前固定（50:50 の EXP-0363 からの両方向）
     "ens_239_362_own": ("lag_gas_all_claims", "ens_own_mh_claims_all", {"halflife": 60, "refit_every": 1}),
+    "ens_239_362_own_w75": ("lag_gas_all_claims", "ens_own_mh_claims_all_w75", {"halflife": 60, "refit_every": 1}),
+    "ens_239_362_own_w25": ("lag_gas_all_claims", "ens_own_mh_claims_all_w25", {"halflife": 60, "refit_every": 1}),
+    "ens_239_351_362_own": ("lag_gas_all_claims", "ens_own_mh_3way_exp_all", {"halflife": 60, "refit_every": 1}),
     "ens_239_356_own_w75": ("lag_gas_ppi_claims", "ens_own_mh_claims_ppi_w75", {"halflife": 60, "refit_every": 1}),
     "ens_239_356_own_w25": ("lag_gas_ppi_claims", "ens_own_mh_claims_ppi_w25", {"halflife": 60, "refit_every": 1}),
     # 第97弾: claims 派生列つき slow_lag（EXP-0341 の同一パネル比較用）
