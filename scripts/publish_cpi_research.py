@@ -307,13 +307,14 @@ def publish_data():
     lines.append(f"  - 取得経路: {mh.get('via', '')}")
     lines.append(f"  - 注記: {mh.get('notes', '')}")
     lines.append("")
-    cle = man.get("external", {}).get("cleveland_nowcast", {})
-    if cle:
-        lines.append(f"- **クリーブランド連銀 Inflation Nowcasting**: {cle.get('name', '')}")
-        lines.append(f"  - 出典: {cle.get('source', '')} — {cle.get('url', '')}")
-        lines.append(f"  - 取得経路: {cle.get('via', '')}")
-        lines.append(f"  - 注記: {cle.get('notes', '')}")
-        lines.append("")
+    for key in ("cleveland_nowcast", "zori_us"):
+        e = man.get("external", {}).get(key, {})
+        if e:
+            lines.append(f"- **{e.get('name', '')}**")
+            lines.append(f"  - 出典: {e.get('source', '')} — {e.get('url', '')}")
+            lines.append(f"  - 取得経路: {e.get('via', '')}")
+            lines.append(f"  - 注記: {e.get('notes', '')}")
+            lines.append("")
     lines.append("## 出典マニフェスト")
     lines.append("")
     lines.append("機械可読版は [data/data_sources.json](data_sources.json) にあります。")

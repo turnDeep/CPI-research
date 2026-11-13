@@ -25,6 +25,7 @@ FEATURE_SETS = {
     "all_lag": ["energy", "food", "ppi", "labor", "demand", "housing", "money", "expectations", "alt_prices", "cpi_lag"],
     "lag": ["cpi_lag"],
     "lag_gas": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
+    "lag_gas_mh": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_gasreg": ["cpi_lag", "col:gasregw__mom", "col:gasregw__mom3"],
     "lag_brent": ["cpi_lag", "col:dcoilbrenteu__mom", "col:dcoilbrenteu__mom3"],
     "lag_comp": ["cpi_lag", "components"],
@@ -427,6 +428,234 @@ class BottomUpEN:
         return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
 
 
+# ---------- 第72弾（2026-11-13 外部監査の推奨: 先行情報の追加と項目別の反応速度） ----------
+# 推奨1: コア首位（変化分回帰）へ Manheim を直接追加。推奨2: コア財を中古車/新車/その他に分割。
+# 推奨3: サービスを住居/住居以外に分け半減期を変える。推奨4: 先行指標が大きく動いた月だけ反応を強めるゲート。
+# 特徴量セット lag_gas_mh は panel v2 の列としては lag_gas と同一で、Manheim 3列は
+# BottomUpEN と同様にモデル内部で panel_v3 から origin 時点の行を引いて追加する。
+MH_COLS = ["gd_manheim__mom1", "gd_manheim__mom2", "gd_manheim__avg3"]
+
+
+def _mh_values(index):
+    _, v3 = _bu_frames()
+    return v3[MH_COLS].reindex(pd.DatetimeIndex(index))
+
+
+class _MHAug:
+    """Manheim 3列（gd_manheim__mom1/mom2/avg3、参照月 t-1 基準で origin に間に合う）を
+    X に内部追加する共通処理。学習時は train_index で引き当て、欠測は学習行の平均で埋める。"""
+
+    def _aug_fit(self, X, index):
+        M = _mh_values(index)
+        self.mh_means_ = M.mean()
+        return np.column_stack([np.asarray(X, dtype=float), M.fillna(self.mh_means_).values])
+
+    def _aug_pred(self, X, origin):
+        X = np.asarray(X, dtype=float)
+        row = _mh_values([origin]).iloc[0].values.astype(float)
+        vals = np.where(np.isfinite(row), row, self.mh_means_.values.astype(float))
+        return np.column_stack([X, np.tile(vals, (len(X), 1))])
+
+    def _aug_means(self, X):
+        X = np.asarray(X, dtype=float)
+        return np.column_stack([X, np.tile(self.mh_means_.values.astype(float), (len(X), 1))])
+
+
+class DeltaENMH(_MHAug, DeltaEN):
+    """推奨1の本命: 変化分回帰（EXP-0194 と同じ学習方式）に Manheim を直接追加した版。"""
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        return DeltaEN.fit_indexed(self, self._aug_fit(X, index), y, index,
+                                   sample_weight=sample_weight, feature_names=feature_names)
+
+    def predict_ctx(self, X, ctx):
+        return DeltaEN.predict_ctx(self, self._aug_pred(X, ctx["origin"]), ctx)
+
+    def predict(self, X):
+        return DeltaEN.predict(self, self._aug_means(X))
+
+
+class EnetMH(_MHAug):
+    """推奨1の対照: 水準型 ElasticNet（EXP-0180 系）に Manheim を追加した版。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.5):
+        self.alpha, self.l1_ratio = alpha, l1_ratio
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        Xa = self._aug_fit(X, index)
+        self.en_ = _enet_pipe(self.alpha, self.l1_ratio)
+        yv = np.asarray(y, dtype=float)
+        if sample_weight is None:
+            self.en_.fit(Xa, yv)
+        else:
+            self.en_.fit(Xa, yv, m__sample_weight=np.asarray(sample_weight, dtype=float))
+        return self
+
+    def fit(self, X, y, sample_weight=None):
+        idx = pd.date_range("2000-01-01", periods=len(y), freq="MS")
+        return self.fit_indexed(X, y, idx, sample_weight=sample_weight)
+
+    def predict_ctx(self, X, ctx):
+        return self.en_.predict(self._aug_pred(X, ctx["origin"]))
+
+    def predict(self, X):
+        return self.en_.predict(self._aug_means(X))
+
+
+class GateDeltaEN:
+    """推奨4: 基本は半減期60か月の変化分回帰。Manheim 前月比の絶対値が theta（%/月）以上の月だけ、
+    半減期24か月の高速型の予測へ gamma の重みで寄せる。ゲート条件は origin 時点で観測できる
+    公表済み指標だけから作る（当月CPIが急変したかでは切り替えない＝先読みなし）。"""
+
+    def __init__(self, alpha=0.01, l1_ratio=0.5, theta=2.0, gamma=0.5):
+        self.alpha, self.l1_ratio, self.theta, self.gamma = alpha, l1_ratio, theta, gamma
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        index = pd.DatetimeIndex(index)
+        self.slow_ = DeltaEN(self.alpha, self.l1_ratio)
+        self.slow_.fit_indexed(X, y, index, sample_weight=sample_weight)
+        last = index.max()
+        age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in index], dtype=float)
+        self.fast_ = DeltaEN(self.alpha, self.l1_ratio)
+        self.fast_.fit_indexed(X, y, index, sample_weight=0.5 ** (age / 24.0))
+        return self
+
+    def fit(self, X, y, sample_weight=None):
+        idx = pd.date_range("2000-01-01", periods=len(y), freq="MS")
+        return self.fit_indexed(X, y, idx, sample_weight=sample_weight)
+
+    def predict_ctx(self, X, ctx):
+        base = self.slow_.predict_ctx(X, ctx)
+        try:
+            mh1 = float(_mh_values([ctx["origin"]])["gd_manheim__mom1"].iloc[0])
+        except Exception:
+            mh1 = float("nan")
+        if np.isfinite(mh1) and abs(mh1) >= self.theta:
+            fast = self.fast_.predict_ctx(X, ctx)
+            return base + self.gamma * (fast - base)
+        return base
+
+    def predict(self, X):
+        return self.slow_.predict(X)
+
+
+class BottomUpSplitEN(BottomUpEN):
+    """推奨2・3: セル内部を分割し、項目ごとに先行指標と反応速度を変えるボトムアップ。
+    - goods 分割: 中古車（Manheim 主導の専用モデル）／新車（PPI新車も使用）／その他（残差）を、
+      直近 share_window か月の実効ウエイト（origin 未満のみ、因果）で内部集約して goods セルに戻す。
+    - serv 分割: 住居（半減期 shelter_halflife の長期記憶）／住居以外（同 nonshelter_halflife）を同様に集約。
+    サブセルの目標系列は panel_v3 の drv_* の lag1 列を1か月戻して復元する（参照月ベースで
+    FRED 原系列の前月比と一致することを 2021-04 の +8.44 で確認済み）。
+    残差セルは「集約系列 − ウエイト×分割系列 − 定数」をウエイト残りで割った系列として定義する。
+    サブモデルの alpha は親セルの alpha そのまま（mult は掛けない）。"""
+
+    def __init__(self, *args, split_goods=False, split_serv=False,
+                 shelter_halflife=120, nonshelter_halflife=36, **kw):
+        super().__init__(*args, **kw)
+        self.split_goods, self.split_serv = split_goods, split_serv
+        self.shelter_halflife, self.nonshelter_halflife = shelter_halflife, nonshelter_halflife
+
+    @staticmethod
+    def _base_from_lag1(v3, col):
+        return v3[col].shift(-1)  # lag1 列を1か月戻すと参照月の前月比そのもの
+
+    def _split_weights(self, origin, agg, subs):
+        from scipy.optimize import lsq_linear
+        df = pd.DataFrame({"agg": agg}).join(subs)
+        hist = df.index[df.index < origin][-self.share_window:]
+        d = df.loc[hist].dropna()
+        A = np.column_stack([d[s].values for s in subs.columns] + [np.ones(len(d))])
+        res = lsq_linear(A, d["agg"].values,
+                         bounds=([0.0] * len(subs.columns) + [-np.inf],
+                                 [0.8] * len(subs.columns) + [np.inf]))
+        return dict(zip(subs.columns, res.x[:-1])), float(res.x[-1])
+
+    def _fit_en(self, frame, target, index, halflife):
+        d = frame.loc[[t for t in index if t in frame.index]].copy()
+        d["tgt"] = target.loc[d.index]
+        d = d[np.isfinite(d).all(axis=1)]
+        last = index.max()
+        age = np.array([(last.year - t.year) * 12 + (last.month - t.month) for t in d.index], dtype=float)
+        w = 0.5 ** (age / float(halflife))
+        pipe = _enet_pipe(self.alpha, self.l1_ratio)
+        pipe.fit(d.drop(columns=["tgt"]).values, d["tgt"].values, m__sample_weight=w)
+        return pipe, d.drop(columns=["tgt"]).mean()
+
+    @staticmethod
+    def _pred_en(model_means, frame, origin):
+        pipe, means = model_means
+        row = frame.loc[[origin]].fillna(means)
+        return float(pipe.predict(row.values)[0])
+
+    def fit_indexed(self, X, y, index, sample_weight=None, feature_names=None):
+        super().fit_indexed(X, y, index, sample_weight=sample_weight, feature_names=feature_names)
+        panel, v3 = _bu_frames()
+        origin = index.max() + pd.DateOffset(months=1)
+        self.sub_ = {}
+        if self.split_goods:
+            used = self._base_from_lag1(v3, "drv_usedcar__lag1").rename("used")
+            new = self._base_from_lag1(v3, "drv_newcar__lag1").rename("new")
+            w, c = self._split_weights(origin, v3["cm_goods"], pd.DataFrame({"used": used, "new": new}))
+            wo = max(1.0 - w["used"] - w["new"], 0.05)
+            other = (v3["cm_goods"] - w["used"] * used - w["new"] * new - c) / wo
+            f_used = pd.DataFrame(index=v3.index)
+            for col in ("drv_usedcar__lag1", "drv_usedcar__avg3", "drv_usedcar__avg12") + tuple(MH_COLS):
+                f_used[col] = v3[col]
+            f_new = pd.DataFrame(index=v3.index)
+            for col in ("drv_newcar__lag1", "drv_newcar__avg3", "drv_newcar__avg12"):
+                f_new[col] = v3[col]
+            for col in ("gd_wpu141105__mom1", "gd_wpu141105__avg3"):
+                if col in v3.columns:
+                    f_new[col] = v3[col]
+            self.sub_["goods"] = {
+                "w": {**w, "other": wo}, "c": c,
+                "used": self._fit_en(f_used, used, index, self.halflife),
+                "new": self._fit_en(f_new, new, index, self.halflife),
+                "other": self._fit_en(self._cell_frame("goods"), other, index, self.halflife),
+                "f_used": f_used, "f_new": f_new,
+            }
+        if self.split_serv:
+            shel = self._base_from_lag1(v3, "drv_shelter__lag1").rename("shelter")
+            w, c = self._split_weights(origin, v3["cm_serv"], pd.DataFrame({"shelter": shel}))
+            wns = max(1.0 - w["shelter"], 0.05)
+            nons = (v3["cm_serv"] - w["shelter"] * shel - c) / wns
+            f_serv = self._cell_frame("serv")
+            self.sub_["serv"] = {
+                "w": {"shelter": w["shelter"], "nonshelter": wns}, "c": c,
+                "shelter": self._fit_en(f_serv, shel, index, self.shelter_halflife),
+                "nonshelter": self._fit_en(f_serv, nons, index, self.nonshelter_halflife),
+            }
+        return self
+
+    def predict_ctx(self, X, ctx):
+        panel, v3 = _bu_frames()
+        o = ctx["origin"]
+        mhat = {}
+        for cell in BU_CELLS:
+            if self.mode == "persist":
+                mhat[cell] = float(v3[f"cm_{cell}"].shift(1).loc[o])
+            elif cell == "goods" and self.split_goods and "goods" in self.sub_:
+                g = self.sub_["goods"]
+                pu = self._pred_en(g["used"], g["f_used"], o)
+                pn = self._pred_en(g["new"], g["f_new"], o)
+                po = self._pred_en(g["other"], self._cell_frame("goods"), o)
+                mhat[cell] = g["w"]["used"] * pu + g["w"]["new"] * pn + g["w"]["other"] * po + g["c"]
+            elif cell == "serv" and self.split_serv and "serv" in self.sub_:
+                sv = self.sub_["serv"]
+                f_serv = self._cell_frame("serv")
+                ps = self._pred_en(sv["shelter"], f_serv, o)
+                pn = self._pred_en(sv["nonshelter"], f_serv, o)
+                mhat[cell] = sv["w"]["shelter"] * ps + sv["w"]["nonshelter"] * pn + sv["c"]
+            else:
+                row = self._cell_frame(cell).loc[[o]].fillna(self.means_[cell])
+                mhat[cell] = float(self.models_[cell].predict(row.values)[0])
+        s = self.shares_
+        if getattr(self, "target_col_", "y") == "y_core":
+            den = s["goods"] + s["serv"]
+            return np.array([(s["goods"] * mhat["goods"] + s["serv"] * mhat["serv"]) / den])
+        return np.array([sum(s[c] * mhat[c] for c in BU_CELLS)])
+
+
 MODELS = {
     "ridge": (lambda p: Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=p["alpha"]))]),
               _grid({"alpha": [0.1, 1.0, 10.0, 100.0, 1000.0]})),
@@ -448,6 +677,18 @@ MODELS = {
                 _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "enet_delta": (lambda p: DeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
                    _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "enet_delta_mh": (lambda p: DeltaENMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                      _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "enet_mh": (lambda p: EnetMH(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
+                _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "enet_delta_gate": (lambda p: GateDeltaEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], theta=p["theta"], gamma=p["gamma"]),
+                        _grid({"alpha": [0.01, 0.03], "l1_ratio": [0.2, 0.5], "theta": [2.0, 3.5], "gamma": [0.5, 1.0]})),
+    "bottomup_mh_split": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_goods=True),
+                          _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_sserv": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_serv=True),
+                          _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
+    "bottomup_mh_split2": (lambda p: BottomUpSplitEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], use_path=False, goods_manheim=True, split_goods=True, split_serv=True),
+                           _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8]})),
     "enet_shrinklong": (lambda p: ShrinkLongEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"], lam=p["lam"]),
                         _grid({"alpha": [0.003, 0.01, 0.03], "l1_ratio": [0.2, 0.5, 0.8], "lam": [0.25, 0.5, 0.75]})),
     "enet_seasgas": (lambda p: SeasonalGasEN(alpha=p["alpha"], l1_ratio=p["l1_ratio"]),
@@ -576,6 +817,12 @@ STRATEGIES = {
     "enet_lag_gas_biascorr_m": ("lag_gas", "enet_bias", {"refit_every": 1}),
     "ens_avg_lag_gas_m": ("lag_gas", "ens_avg", {"refit_every": 1}),
     "enet_lag_gas_delta_m": ("lag_gas", "enet_delta", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_mh_delta_m": ("lag_gas_mh", "enet_delta_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_mh_ew60_m": ("lag_gas_mh", "enet_mh", {"halflife": 60, "refit_every": 1}),
+    "enet_lag_gas_delta_gate_m": ("lag_gas", "enet_delta_gate", {"halflife": 60, "refit_every": 1}),
+    "bottomup_mh_split_np_lag_gas": ("lag_gas", "bottomup_mh_split", {"refit_every": 1}),
+    "bottomup_mh_sserv_np_lag_gas": ("lag_gas", "bottomup_mh_sserv", {"refit_every": 1}),
+    "bottomup_mh_split2_np_lag_gas": ("lag_gas", "bottomup_mh_split2", {"refit_every": 1}),
     "enet_lag_gas_delta_ew36_m": ("lag_gas", "enet_delta", {"halflife": 36, "refit_every": 1}),
     "enet_lag_gas_delta_ew48_m": ("lag_gas", "enet_delta", {"halflife": 48, "refit_every": 1}),
     "enet_lag_gas_delta_ew24_m": ("lag_gas", "enet_delta", {"halflife": 24, "refit_every": 1}),

@@ -13,6 +13,13 @@
    "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
    "via": "同ページのグラフ用JSON（nowcast_month.json、2013-07以降の月次パネル）を fetch_cleveland_nowcast.py で取得し、原データを data/external/nowcast_month.json、抽出CSVを data/external/cleveland_nowcast.csv に保存",
    "notes": "nowcast は当時公表されたビンテージそのもの（後から改定されない）。発表直前値は対象月の翌月・発表直前までの情報を使うため、当botの予測時点（対象月の月末）より条件が有利。比較はREADMEのTop5グラフの破線。月末時点値もCSVに併記してある"
+  },
+  "zori_us": {
+   "name": "Zillow ZORI（全米・季節調整済、市場家賃の観測指数、月次）",
+   "source": "Zillow Research",
+   "url": "https://www.zillow.com/research/data/",
+   "via": "公式の公開CSV（Metro_zori_uc_sfrcondomfr_sm_sa_month.csv）から United States 行を抽出して data/external/zori_us.csv に保存（水準と前月比%）",
+   "notes": "2015-01〜2026-09 の141か月。CPI住居は新規契約家賃に遅れて追随するため住居セルの先行指標候補だが、履歴が2015年開始で現行の物差し（DEV 2008-01〜2019-12で選定）には使えない。フェーズ2用に保管のみで、現行モデルでは未使用"
   }
  },
  "note": "CPI予測botが取得した系列の出典マニフェスト。via は全て FRED (Federal Reserve Bank of St. Louis) の fredgraph CSV（取得日 2026-11-12〜13、現在ビンテージ＝改定後の値）。source は原資料の公表機関。",
@@ -78,11 +85,11 @@
    "source": "米国労働統計局 (BLS)"
   },
   "CUSR0000SETA01": {
-   "name": "CPI 中古車 (Used cars and trucks、季節調整済)",
+   "name": "CPI 新車 (New vehicles、季節調整済)",
    "source": "米国労働統計局 (BLS)"
   },
   "CUSR0000SETA02": {
-   "name": "CPI 新車 (New vehicles、季節調整済)",
+   "name": "CPI 中古車 (Used cars and trucks、季節調整済)",
    "source": "米国労働統計局 (BLS)"
   },
   "DCOILBRENTEU": {

@@ -25,8 +25,8 @@ CPI予測botが取得したデータ一式です。**現在ビンテージ**（�
 | CUSR0000SEHA | CPI 家賃 (Rent of primary residence、季節調整済) | 米国労働統計局 (BLS) | 1981-01-01 〜 2026-10-01 | 550 |
 | CUSR0000SEHC | CPI 帰属家賃 (Owners' equivalent rent、季節調整済) | 米国労働統計局 (BLS) | 1983-01-01 〜 2026-10-01 | 526 |
 | CUSR0000SETA | CPI 自動車関連（BLS項目コード SETA、季節調整済） | 米国労働統計局 (BLS) | 1993-01-01 〜 2026-10-01 | 406 |
-| CUSR0000SETA01 | CPI 中古車 (Used cars and trucks、季節調整済) | 米国労働統計局 (BLS) | 1953-01-01 〜 2026-10-01 | 886 |
-| CUSR0000SETA02 | CPI 新車 (New vehicles、季節調整済) | 米国労働統計局 (BLS) | 1953-01-01 〜 2026-10-01 | 886 |
+| CUSR0000SETA01 | CPI 新車 (New vehicles、季節調整済) | 米国労働統計局 (BLS) | 1953-01-01 〜 2026-10-01 | 886 |
+| CUSR0000SETA02 | CPI 中古車 (Used cars and trucks、季節調整済) | 米国労働統計局 (BLS) | 1953-01-01 〜 2026-10-01 | 886 |
 | DCOILBRENTEU | 原油価格 Brent（日次） | 米国エネルギー情報局 (EIA) | 1987-05-20 〜 2026-11-03 | 10295 |
 | DCOILWTICO | 原油価格 WTI（日次） | 米国エネルギー情報局 (EIA) | 1986-01-02 〜 2026-11-03 | 10654 |
 | DEXCHUS | 為替レート 中国人民元/米ドル（日次） | 連邦準備制度理事会 (FRB) | 1981-01-02 〜 2026-11-06 | 11961 |
@@ -74,10 +74,15 @@ CPI予測botが取得したデータ一式です。**現在ビンテージ**（�
   - 取得経路: Cox Automotive 公式サイトの月次インサイト記事に付随する公開 Excel ファイル (Oct-2026版) の 'Download the Data' リンクから取得
   - 注記: 公表は翌月の第5営業日。manheim_oct2026.xlsx が原ファイル、manheim_index.csv はその DATA シートから抽出した月次指数（1997-01〜2026-10）。
 
-- **クリーブランド連銀 Inflation Nowcasting**: クリーブランド連銀 Inflation Nowcasting の月次 nowcast（総合CPI・コアCPI、前月比%）。対象月ごとの日次推移から、発表直前値（系列の最終値）と月末時点値を抽出。発表値（当時の公表値）も併記
+- **クリーブランド連銀 Inflation Nowcasting の月次 nowcast（総合CPI・コアCPI、前月比%）。対象月ごとの日次推移から、発表直前値（系列の最終値）と月末時点値を抽出。発表値（当時の公表値）も併記**
   - 出典: Federal Reserve Bank of Cleveland — https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting
   - 取得経路: 同ページのグラフ用JSON（nowcast_month.json、2013-07以降の月次パネル）を fetch_cleveland_nowcast.py で取得し、原データを data/external/nowcast_month.json、抽出CSVを data/external/cleveland_nowcast.csv に保存
   - 注記: nowcast は当時公表されたビンテージそのもの（後から改定されない）。発表直前値は対象月の翌月・発表直前までの情報を使うため、当botの予測時点（対象月の月末）より条件が有利。比較はREADMEのTop5グラフの破線。月末時点値もCSVに併記してある
+
+- **Zillow ZORI（全米・季節調整済、市場家賃の観測指数、月次）**
+  - 出典: Zillow Research — https://www.zillow.com/research/data/
+  - 取得経路: 公式の公開CSV（Metro_zori_uc_sfrcondomfr_sm_sa_month.csv）から United States 行を抽出して data/external/zori_us.csv に保存（水準と前月比%）
+  - 注記: 2015-01〜2026-09 の141か月。CPI住居は新規契約家賃に遅れて追随するため住居セルの先行指標候補だが、履歴が2015年開始で現行の物差し（DEV 2008-01〜2019-12で選定）には使えない。フェーズ2用に保管のみで、現行モデルでは未使用
 
 ## 出典マニフェスト
 
