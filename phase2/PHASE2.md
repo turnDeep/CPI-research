@@ -777,3 +777,54 @@ goods 0.1683・market 0.1752 で、残り6件の中で総合の比較基準 0.17
   の単体移植)。項目5 (候補条件を満たした単体と S3・EXP2-0017 系のアンサンブル)
   は、単体で S3 を上回る腕が出た後に検討する (今波の 3腕はコアでいずれも S3 を
   下回っており、アンサンブルの相手としての見込みは総合側のエネルギーに限られる)。
+
+## 第12弾の事前固定 (2026-11-14、実行前に固定)
+
+フロンティア項目4 (claims派生つきラグセットの単体移植の残り 3件)。第11弾で
+残りとされた slow (EXP-0342)・noenergy (EXP-0350)・ppi (EXP-0356) で項目4は
+完了する。比較基準: 総合 EXP2-0020 (0.1732)、コア EXP2-0027 (0.1497、暫定候補
+として以後の基準)。移植規則は EXP2-0013/0014 および第11弾と同じ: 水準型
+ElasticNet・半減期60・毎月再学習、パラメータは対象ごとにフェーズ2 DEV
+(2008〜2019) で GRID から選定、OOS 2020-01〜2026-10 の共通 78か月で一度だけ
+評価。CPIラグ10 は初回値版 (panel_p2 の LAG)、claims 3 は項目1で再構築した版
+(icsa__chg1_v / icsa__peakdrop12_v / icsa__dev36_v)、それ以外の非CPI列は
+フェーズ1パネルの値を継承 (発表ラグ一律近似・現在ビンテージ)。+ Manheim ラグ3本
+(panel_p2 の gd_manheim__mom1/2/avg3)。
+
+- EXP2-0039 (W12_slow): EXP-0342 の移植単体。特徴量は slow_lag_claims 43本
+  + Manheim 3本。内訳: ppi 4 (ppiaco・wpsfd49207 の mom/mom3)、food 6
+  (トウモロコシ・大豆・小麦の mom/mom3)、labor 8 (ces・icsa__diff/lvl・
+  payems・unrate)、demand 8 (houst・indpro・permit・rsxfs の mom/mom3)、
+  housing 2 (csushpisa の mom/mom3)、alt_prices 2 (pcepi の mom/mom3)、
+  CPIラグ10 は初回値版、claims 3 は再構築版。labor 内の icsa__diff/lvl は
+  フェーズ1パネル値を使う (_v 版は使わない。第11弾の移植規則と同一にし、
+  波11・12の比較可能性を保つため。mich も同様にフェーズ1パネル値)。
+- EXP2-0040 (W12_noenergy): EXP-0350 の移植単体。特徴量は noenergy_lag_claims
+  61本 + Manheim 3本。内訳: food 6、ppi 4、labor 8、demand 8、housing 2、
+  money 12 (dexuseu・dff・dtwexbgs・fedfunds・m2sl・nfci)、expectations 6
+  (mich・t10yie・t5yie の diff/lvl)、alt_prices 2、CPIラグ10 は初回値版、
+  claims 3 は再構築版。labor・expectations の扱いは EXP2-0039 と同じ。
+- EXP2-0041 (W12_ppi): EXP-0356 の移植単体。特徴量は ppi_lag_claims 17本
+  + Manheim 3本。内訳: ppi 4、CPIラグ10 は初回値版、claims 3 は再構築版。
+  非CPI列はフェーズ1パネルの値を継承。他は EXP2-0039 と同じ。
+
+3件の見込み (事前固定): フェーズ1 (改定値ターゲット) の単体 OOS は slow が
+総合 0.3226 (ナイーブ 0.3179 を下回り棄却)・コア 0.1554、noenergy が総合
+0.2569・コア 0.1423、ppi が総合 0.2496・コア 0.1629。第11弾では移植後の総合
+OOS がフェーズ1単体より 0.009〜0.015 悪化したため、総合の比較基準 0.1732 に
+届く見込みは 3件とも低い。コアでは noenergy のフェーズ1単体 0.1423 が基準
+0.1497 を 0.0074 上回っており、移植の悪化幅次第で唯一の挑戦者となる。slow・
+ppi のコアも基準には届かない見込みだが、項目4の完了として測る。
+
+- 判定は対象ごと。paired t は総合の比較相手を EXP2-0020 (pred_W6_bu_goodsalpha)、
+  コアの比較相手を EXP2-0027 (pred_W8_claims_v) とする。S3 の OOS 再現
+  (総合 0.1868・コア 0.1608) を未改変の panel_p2 で確認してから使う。
+  候補条件は DEV・OOS の同一月集合でナイーブ超え。有意でなければ「優位性未確認」
+  と書く。良い結果も「追試候補」と明記する。新しい最良が出たら以後の比較基準を
+  結果セクションに明記する。
+- DEV n の見込み: slow は 141 (claims _v が 2003-01 からのため 60行が揃う最初の
+  origin は 2008-04)、noenergy は 105 (money 群の dtwexbgs__mom3 が 2006-04
+  からのため。第11弾の market と同じ)、ppi は 141。OOS は 3腕とも共通 78か月。
+- フォワード予測: 次回発表は 11月分 CPI (12/10 公表予定、origin 12/9)。11月分の
+  入力 (Manheim 11月値等) がまだ存在しないため今波では計算しない。11月データが
+  出そろった後の波で現行最良モデルにより計算・保存する。
