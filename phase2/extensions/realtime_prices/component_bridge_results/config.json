@@ -1,0 +1,57 @@
+{
+  "alpha": 10.0,
+  "min_train": 60,
+  "half_life": 60.0,
+  "proxies": {
+    "food": {
+      "WPSFD49207_lag1": [
+        0
+      ],
+      "WPSFD49207_lag3": [
+        0
+      ]
+    },
+    "energy": {
+      "gas_mom": [
+        0,
+        1,
+        2
+      ],
+      "brent_mom": [
+        0,
+        1,
+        2
+      ]
+    },
+    "goods": {
+      "mh_mom": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "WPSFD4131_lag1": [
+        0
+      ]
+    },
+    "serv": {}
+  },
+  "targets": {
+    "headline": [
+      "food",
+      "energy",
+      "goods",
+      "serv"
+    ],
+    "core": [
+      "goods",
+      "serv"
+    ]
+  },
+  "evaluation_start": "2020-01-01",
+  "input_sha256": {
+    "panel_auto.csv": "85ff3bd4cf6bd9b544a080d1fea46765b4b6b76370ac4fb53bed4bc5cfa900ce",
+    "cells_first_release.csv": "aad023be36c77a617aeee0109896742778c0f322917ceb8efd2975ea8d09f286"
+  },
+  "interpretation": "探索的比較。この評価結果によるモデル選択は行わない"
+}

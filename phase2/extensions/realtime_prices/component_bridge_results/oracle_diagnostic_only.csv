@@ -1,0 +1,17 @@
+target,model,replace_with_actual,n,rmse,diagnostic_only
+headline,baseline,food,78,0.3068271856482054,True
+headline,baseline,energy,78,0.13952409362196325,True
+headline,baseline,goods,78,0.2869486322405333,True
+headline,baseline,serv,78,0.2651357944514964,True
+headline,baseline,ALL,78,0.03995023456034024,True
+headline,bridge,food,78,0.1739930290474868,True
+headline,bridge,energy,78,0.13583800961811604,True
+headline,bridge,goods,78,0.14974983396476613,True
+headline,bridge,serv,78,0.14097701302181473,True
+headline,bridge,ALL,78,0.03995023456034024,True
+core,baseline,goods,78,0.124014058695045,True
+core,baseline,serv,78,0.11320904218205208,True
+core,baseline,ALL,78,0.01201756723799331,True
+core,bridge,goods,78,0.124014058695045,True
+core,bridge,serv,78,0.10485523281209053,True
+core,bridge,ALL,78,0.012017567237993305,True
