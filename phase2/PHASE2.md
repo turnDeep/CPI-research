@@ -1551,3 +1551,67 @@ S3・EXP2-0027・EXP2-0020 の3者スタッキングを実施する。3者の DE
 - フォワード予測: 次回発表は 11月分 CPI (12/10 公表予定、origin 12/9)。11月分の
   入力 (Manheim 11月値等) がまだ存在しないため今波では計算しない。11月データが
   出そろった後の波で現行最良モデルにより計算・保存する。
+
+## 第20弾の事前固定 (2026-11-14、実行前に固定)
+
+打開フロンティア項目2(a) Zillow ZORI 賃貸指数。取得→実公表日ゲート→現行最良への
+追加効果を1波で完結させる。
+比較基準: 総合 EXP2-0020 (0.1732)、コア EXP2-0027 (0.1497)。
+
+### 取得と公表日ゲート
+- 出典: Zillow Research「Housing Data」(https://www.zillow.com/research/data/) の
+  Rentals セクション、Data Type「ZORI (Smoothed): All Homes Plus Multifamily Time
+  Series ($)」、Geography「Metro & U.S.」。CSV:
+  https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv
+  (2026-11-14 取得、phase2/zori_metro_us.csv に保存)。全国行は
+  RegionName="United States" の1行。無料・ログイン不要。
+- カバレッジ: 全国 ZORI (Smoothed) 2015-01〜2026-09 (141か月)。2026-09 の値は
+  $1,931.94 で、Zillow の 2026-10-15 付 Rental Market Report の公表値 $1,932 と一致。
+- 公表日ゲートの根拠: 2026-09 分 ZORI は 2026-10-15 に公表 (PR Newswire)。
+  9月分 CPI の公表日は 2026-10-14、origin は 2026-10-13。すなわち対象月 M の
+  ZORI は origin 時点では未公表。2026-10 分 ZORI も 2026-11-14 時点で未公表
+  (取得ファイルの最終月は 2026-09) で、10月分 CPI の origin (2026-11-09) 時点でも
+  未公表だった。よって origin 時点で利用可能な最新 ZORI は M-1 分。ゲート:
+  特徴量はすべて M-1 以前の ZORI 値のみから作る (lag1 の入手可能性)。
+- 留保: ZORI は現行ファイルの値を使用する。Zillow は月次で全履歴を更新するため、
+  過去月の値が公表時ビンテージと異なる可能性がある (ALFRED のようなビンテージ復元は
+  不可)。Manheim と同じクラスの留保。
+
+### 特徴量の定義 (build_zori.py)
+- zori__mom[M] = 100×(ZORI[M-1]/ZORI[M-2]−1)、zori__mom_l1[M] =
+  100×(ZORI[M-2]/ZORI[M-3]−1)、zori__avg3[M] = 直近3か月の mom
+  (M-1・M-2・M-3) の平均。Manheim S3 の3列構造 (mom/mom_l1/avg3) と同一の形で、
+  入手可能性を1か月後ろ倒ししたもの。
+- ラグ構造は上記の1通りだけに事前固定する (探索しない)。DEV での選定は
+  ElasticNet の alpha・l1_ratio のグリッドのみ (第1弾と同一グリッド)。
+
+### 訓練期間の制約 (事前固定の逸脱とその理由)
+- ZORI は 2015-01 開始のため、第1弾の MIN_TRAIN=60 では DEV 窓 (2008-01〜2019-12)
+  に学習可能な起源が0件になる (usable 開始 2015-04 + 60か月 = 2020-04)。そのため
+  本弾のみ MIN_TRAIN=36 とする。DEV の実効起源は 2018-04〜2019-12 (n=21)。
+  OOS (2020-01〜2026-10) は 78か月すべてで訓練月数 57〜129 のため n=78 を維持する。
+- DEV n=21 でのグリッド選定は識別が弱い。そのため実験3として S3 の固定パラメータ
+  (総合 alpha 0.03/l1 0.8、コア alpha 0.01/l1 0.8) での同一セットを併せて測り、
+  パラメータ選定への感応度を確認する。
+- 判定は OOS 共通78か月での RMSE と基準 (EXP2-0020・EXP2-0027・S3) との paired t、
+  および急変月で行う。候補条件は DEV・OOS の同一月集合でナイーブ超え (DEV は n=21
+  の実効起源で判定)。良い結果も「追試候補」と明記する。新しい最良が出たら以後の
+  比較基準を結果セクションに明記する。
+
+### 実験
+- EXP2-0062 (W20_zori): S3 + ZORI 3列。GRID 選定 (DEV、MIN_TRAIN=36)。
+- EXP2-0063 (W20_zori_claims): EXP2-0027 (S3+claims 3列) + ZORI 3列。GRID 選定
+  (DEV、MIN_TRAIN=36)。claims 列は panel_vint_mich_icsa.parquet から (第19弾と同一)。
+- EXP2-0064 (W20_zori_fixed): S3 + ZORI 3列、パラメータは S3 の DEV 選定値を固定
+  (選定なし)。感応度確認。
+- いずれも両対象 (総合・コア) で測る。pred ファイルは
+  pred_W20_*_{headline,core}.parquet に保存する。
+- 診断 (候補外): ZORI mom (入手可能ラグ) と shelter CPI 前月比 (現行ビンテージ
+  data/raw/CUSR0000SAH1.csv から計算、診断専用) およびコア y との相関を OOS 月で
+  表示するだけとし、特徴量・選定には使わない。
+- shelter セルへの組み込み (BU) は本波では行わない。cells_p2.parquet に shelter
+  セルがなく、CUSR0000SAH1 の初回公表値セルを ALFRED ビンテージから再構築する
+  別ビルドが必要なため、次波以降の課題として残す。
+- フォワード予測: 次回発表は 11月分 CPI (12/10 公表予定、origin 12/9)。11月分の
+  入力 (Manheim 11月値等) がまだ存在しないため今波では計算しない。11月データが
+  出そろった後の波で現行最良モデルにより計算・保存する。
