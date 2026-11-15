@@ -1,0 +1,310 @@
+{
+ "wave": 63,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "note": "All diagnostic (stage 3 continuation of revision 6). TSA = release-gated current-vintage monthly demand proxy. Surprise = value - trailing 12m mean (past only), same definition as waves 59-60.",
+ "acquisition": {
+  "source": "https://www.tsa.gov/travel/passenger-volumes (+ yearly pages 2019-2025)",
+  "acquired": "2026-11-15",
+  "daily_n": 2873,
+  "daily_range": [
+   "2019-01-01",
+   "2026-11-12"
+  ],
+  "daily_missing": 0,
+  "daily_dupes": 0,
+  "monthly_n": 95,
+  "monthly_range": [
+   "2019-01-01",
+   "2026-11-01"
+  ],
+  "gate": "Daily values published by 9 a.m. next business day (TSA page); target-month monthly mean complete before CPI deadline (origin = business day before release, 16:00 ET).",
+  "vintage": "Current vintage only (TSA publishes each daily count once; no revision history published). Same position as Manheim/ZORI per revision 7."
+ },
+ "reference_wave59_realised_corr": {
+  "air": 0.448,
+  "lodg": 0.33
+ },
+ "EXP2-0190": {
+  "tsa_surprise_vs_e27": {
+   "n": 78,
+   "corr_all": -0.005277845669219772,
+   "corr_sharp": -0.03933880758730563,
+   "corr_normal": 0.06635124025238663,
+   "slope_all": -1.5342287654136792e-09,
+   "r2_all": 2.7855654908259808e-05,
+   "sharp_sign_agree": 3,
+   "sharp_n": 9,
+   "guide_pass": false,
+   "sharp_detail": [
+    {
+     "month": "2020-03",
+     "e": 0.0583,
+     "sx": -1137203.6077
+    },
+    {
+     "month": "2020-04",
+     "e": -0.045,
+     "sx": -2102348.7222
+    },
+    {
+     "month": "2020-05",
+     "e": 0.0455,
+     "sx": -1803240.1609
+    },
+    {
+     "month": "2020-07",
+     "e": 0.385,
+     "sx": -999108.4458
+    },
+    {
+     "month": "2021-04",
+     "e": 0.6126,
+     "sx": 681381.2423
+    },
+    {
+     "month": "2021-07",
+     "e": -0.2033,
+     "sx": 1001567.0796
+    },
+    {
+     "month": "2021-10",
+     "e": 0.0959,
+     "sx": 516812.3547
+    },
+    {
+     "month": "2022-07",
+     "e": -0.2432,
+     "sx": 357215.3892
+    },
+    {
+     "month": "2022-10",
+     "e": -0.1874,
+     "sx": 170644.3519
+    }
+   ]
+  },
+  "tsa_yoy_vs_e27": {
+   "n": 78,
+   "corr_all": 0.4130981995310218,
+   "corr_sharp": 0.6120076396456722,
+   "corr_normal": 0.22117574170867582,
+   "slope_all": 0.00045982346325009556,
+   "r2_all": 0.17065012245577205,
+   "sharp_sign_agree": 3,
+   "sharp_n": 9,
+   "guide_pass": false,
+   "sharp_detail": [
+    {
+     "month": "2020-03",
+     "e": 0.0583,
+     "sx": -48.9641
+    },
+    {
+     "month": "2020-04",
+     "e": -0.045,
+     "sx": -94.1397
+    },
+    {
+     "month": "2020-05",
+     "e": 0.0455,
+     "sx": -89.4857
+    },
+    {
+     "month": "2020-07",
+     "e": 0.385,
+     "sx": -72.1697
+    },
+    {
+     "month": "2021-04",
+     "e": 0.6126,
+     "sx": 929.5759
+    },
+    {
+     "month": "2021-07",
+     "e": -0.2033,
+     "sx": 190.9362
+    },
+    {
+     "month": "2021-10",
+     "e": 0.0959,
+     "sx": 114.5647
+    },
+    {
+     "month": "2022-07",
+     "e": -0.2432,
+     "sx": 11.3451
+    },
+    {
+     "month": "2022-10",
+     "e": -0.1874,
+     "sx": 17.5737
+    }
+   ]
+  },
+  "tsa_surprise_vs_air_item_surprise": {
+   "n": 78,
+   "corr_all": 0.13937475894053247,
+   "corr_sharp": 0.38882412540130384,
+   "corr_normal": -0.14501954409804355
+  },
+  "tsa_yoy_vs_air_item_surprise": {
+   "n": 78,
+   "corr_all": 0.25905807546151344,
+   "corr_sharp": 0.6428288632212812,
+   "corr_normal": 0.07714657168376883
+  }
+ },
+ "EXP2-0191": {
+  "tsa_surprise_vs_e27": {
+   "n": 78,
+   "corr_all": -0.005277845669219772,
+   "corr_sharp": -0.03933880758730563,
+   "corr_normal": 0.06635124025238663,
+   "slope_all": -1.5342287654136792e-09,
+   "r2_all": 2.7855654908259808e-05,
+   "sharp_sign_agree": 3,
+   "sharp_n": 9,
+   "guide_pass": false,
+   "sharp_detail": [
+    {
+     "month": "2020-03",
+     "e": 0.0583,
+     "sx": -1137203.6077
+    },
+    {
+     "month": "2020-04",
+     "e": -0.045,
+     "sx": -2102348.7222
+    },
+    {
+     "month": "2020-05",
+     "e": 0.0455,
+     "sx": -1803240.1609
+    },
+    {
+     "month": "2020-07",
+     "e": 0.385,
+     "sx": -999108.4458
+    },
+    {
+     "month": "2021-04",
+     "e": 0.6126,
+     "sx": 681381.2423
+    },
+    {
+     "month": "2021-07",
+     "e": -0.2033,
+     "sx": 1001567.0796
+    },
+    {
+     "month": "2021-10",
+     "e": 0.0959,
+     "sx": 516812.3547
+    },
+    {
+     "month": "2022-07",
+     "e": -0.2432,
+     "sx": 357215.3892
+    },
+    {
+     "month": "2022-10",
+     "e": -0.1874,
+     "sx": 170644.3519
+    }
+   ]
+  },
+  "tsa_yoy_vs_e27": {
+   "n": 78,
+   "corr_all": 0.4130981995310218,
+   "corr_sharp": 0.6120076396456722,
+   "corr_normal": 0.22117574170867582,
+   "slope_all": 0.00045982346325009556,
+   "r2_all": 0.17065012245577205,
+   "sharp_sign_agree": 3,
+   "sharp_n": 9,
+   "guide_pass": false,
+   "sharp_detail": [
+    {
+     "month": "2020-03",
+     "e": 0.0583,
+     "sx": -48.9641
+    },
+    {
+     "month": "2020-04",
+     "e": -0.045,
+     "sx": -94.1397
+    },
+    {
+     "month": "2020-05",
+     "e": 0.0455,
+     "sx": -89.4857
+    },
+    {
+     "month": "2020-07",
+     "e": 0.385,
+     "sx": -72.1697
+    },
+    {
+     "month": "2021-04",
+     "e": 0.6126,
+     "sx": 929.5759
+    },
+    {
+     "month": "2021-07",
+     "e": -0.2033,
+     "sx": 190.9362
+    },
+    {
+     "month": "2021-10",
+     "e": 0.0959,
+     "sx": 114.5647
+    },
+    {
+     "month": "2022-07",
+     "e": -0.2432,
+     "sx": 11.3451
+    },
+    {
+     "month": "2022-10",
+     "e": -0.1874,
+     "sx": 17.5737
+    }
+   ]
+  },
+  "tsa_surprise_vs_lodg_item_surprise": {
+   "n": 78,
+   "corr_all": 0.17591267383081802,
+   "corr_sharp": 0.6240400094250375,
+   "corr_normal": -0.1876966617521414
+  },
+  "tsa_yoy_vs_lodg_item_surprise": {
+   "n": 78,
+   "corr_all": 0.3078747951948452,
+   "corr_sharp": 0.666902983380839,
+   "corr_normal": -0.040367069535177554
+  },
+  "hotel_indicator_investigation": {
+   "str_weekly": {
+    "status": "not_obtainable",
+    "finding": "STR/CoStar publishes weekly US hotel performance (occupancy/ADR/RevPAR) in press releases (e.g. week ending 7 Nov 2026 published 12 Nov 2026, ~5 days after week end), but the full history is commercial (STAR reports) and no free machine-readable monthly series exists. Rebuilding one would require scraping ~350 weekly releases whose figures are often YoY% only.",
+    "verdict": "保留 (取得不可)"
+   },
+   "hopper_hotel": {
+    "status": "not_obtainable",
+    "finding": "No public monthly hotel price index time series from Hopper was found; Hopper publishes airfare analysis in reports, not a downloadable monthly hotel series.",
+    "verdict": "保留 (取得不可)"
+   },
+   "fred_hotel_occupancy": {
+    "status": "not_obtainable",
+    "finding": "No FRED monthly US hotel occupancy rate series was found.",
+    "verdict": "保留 (取得不可)"
+   }
+  }
+ }
+}
