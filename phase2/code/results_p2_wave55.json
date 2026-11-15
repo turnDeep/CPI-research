@@ -1,0 +1,2970 @@
+{
+ "wave": 55,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0172": {
+  "label": "EXP2-0172 不足版の再取得試行",
+  "attempts": [
+   {
+    "file": "2025-2Q snapshot",
+    "url": "https://content.naic.org/sites/default/files/2025-2q-snapshots.pdf",
+    "direct_curl_http": "403",
+    "direct_curl_size": 1905,
+    "direct_curl_is_pdf": false,
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "closest_url": null,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "rows": [],
+    "fetched": false
+   },
+   {
+    "file": "2023-ye",
+    "url": "https://content.naic.org/sites/default/files/2023-ye-snapshot.pdf",
+    "direct_curl_http": "403",
+    "direct_curl_size": 5836,
+    "direct_curl_is_pdf": false,
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "closest_url": null,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "rows": []
+   },
+   {
+    "file": "2024-ye",
+    "url": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
+    "direct_curl_http": "403",
+    "direct_curl_size": 1906,
+    "direct_curl_is_pdf": false,
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "closest_url": null,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "rows": []
+   },
+   {
+    "file": "2022 annual",
+    "url": "https://content.naic.org/sites/default/files/2022-annual-health-industry-commentary.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "closest_url": null,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "rows": []
+   },
+   {
+    "file": "2023 annual",
+    "url": "https://content.naic.org/sites/default/files/2023-annual-health-industry-commentary.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "closest_url": null,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "rows": []
+   },
+   {
+    "file": "CDX prefix search annual-health",
+    "url": "http://web.archive.org/cdx/search/cdx?url=content.naic.org/sites/default/files/&matchType=prefix&filter=original:.*annual-health.*&output=json&collapse=urlkey&limit=500",
+    "prefix_search": {
+     "cdx_status": "TimeoutError: timed out"
+    }
+   }
+  ],
+  "snapshot_2025q2": null,
+  "browser_observations": {
+   "date": "2026-11-15",
+   "items": [
+    "2025-ye-snapshot.pdf は browser.open でテキスト取得できた (crawl 2026-11-15 06:18 UTC)。Health Entities 表: NEP 2025 $1,313,367 / 2024 $1,160,417 / 2023 $1,096,140 / 2022 $1,007,592 / 2021 $898,044。Total Hospital & Medical Exp: 2025 $1,194,003 / 2024 $1,039,844 / 2023 $954,616 / 2022 $869,054 / 2021 $782,708。Health セクションの注記: Figures reflect filings received as of April 6, 2026。FY 値は 2024/2025 annual 版と一致。",
+    "2025-2q-snapshots.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (task browser-task:c43d3668-970f-53cc-8e3e-baf2588fcbbe)。",
+    "2024-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (同上)。",
+    "2023-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (同上)。"
+   ],
+   "method": "browser.open text fetch (search-backend crawl) + browser.browse recovery pending",
+   "summary": "2025-ye-snapshot.pdf のテキストは取得でき、FY 値は年次版と一致。2025-2Q・2024-ye・2023-ye は browser.open で 404 で、browser.browse による回復確認を依頼中。年末スナップショットの FY 値は本波では代替源として使わない (事前固定どおり)。取得した PDF ファイル自体はローカルに保存されていないため、値の出所は browser.open のテキスト取得である。",
+   "urls": {
+    "2023-ye": "https://content.naic.org/sites/default/files/2023-ye-snapshot.pdf",
+    "2024-ye": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
+    "2025-2q": "https://content.naic.org/sites/default/files/2025-2q-snapshots.pdf",
+    "2025-ye": "https://content.naic.org/sites/default/files/2025-ye-snapshot.pdf"
+   }
+  },
+  "notes": [
+   "2025-2Q スナップショットは直接取得 (curl)・Wayback availability・CDX exact の3経路で確認する。",
+   "年末スナップショット (2023-ye/2024-ye) は存在確認のみで、FY 値の代替源としては本波では使わない。",
+   "2022/2023 annual は CDX prefix 検索で保存 URL の探索を試みる。",
+   "得られなかった版の値は後年版で補わない。"
+  ]
+ },
+ "exp2_0170": {
+  "label": "EXP2-0170 版だけを変更する比較",
+  "baseline_reproduction_diff_vs_wave53": {
+   "2023-10": 0.0,
+   "2024-04": 0.0,
+   "2024-10": 0.0,
+   "2025-04": 0.0,
+   "2025-10": 0.0,
+   "2026-04": 0.0,
+   "2026-10": 0.0
+  },
+  "fy_2025annual_vs_2024annual_diff_nep_hme": {
+   "2020": [
+    0,
+    0
+   ],
+   "2021": [
+    0,
+    0
+   ],
+   "2022": [
+    0,
+    0
+   ],
+   "2023": [
+    0,
+    0
+   ],
+   "2024": [
+    0,
+    0
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "arms": {
+   "A_baseline_wave53": {
+    "label": "EXP2-0170-A 第53弾 P2-a 再現",
+    "rel": {
+     "2023-10": 1.040913,
+     "2024-04": 0.990762,
+     "2024-10": 1.012826,
+     "2025-04": 0.945941,
+     "2025-10": 0.907821,
+     "2026-04": 0.946685,
+     "2026-10": 0.863281
+    },
+    "migration": {
+     "plain_L_H": 0.958231,
+     "corrected": 1.040913,
+     "alt_derivation": 1.040913,
+     "agree": true,
+     "r_fy2020": 0.208506,
+     "r_fy2021": 0.147355,
+     "r_fy2022": 0.159412
+    },
+    "re_only": {
+     "label": "EXP2-0170-A 第53弾 P2-a 再現",
+     "rel": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990762,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "monthly_m_pct": {
+      "2023-10": 0.6705,
+      "2024-04": -0.1546,
+      "2024-10": 0.2126,
+      "2025-04": -0.922,
+      "2025-10": -1.5989,
+      "2026-04": -0.909,
+      "2026-10": -2.4205
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 4.0913,
+       "recon_cum_k_pct": 4.0913,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": 0.6705
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": -0.9238,
+       "recon_cum_k_pct": -0.9238,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": -0.1546
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 1.2826,
+       "recon_cum_k_pct": 1.2826,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": 0.2126
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -5.4059,
+       "recon_cum_k_pct": -5.4059,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": -0.922
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": -9.2179,
+       "recon_cum_k_pct": -6.2438,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": -1.5989
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.3315,
+       "recon_cum_k_pct": -5.3315,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": -0.909
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": -13.6719,
+       "recon_cum_k_pct": -2.4205,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": -2.4205
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8464,
+       "rmse_recon": 0.6815,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.5283,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.4409
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月・第50弾と同一月集合)",
+       "n": 29,
+       "corr": 0.7738,
+       "rmse_recon": 0.7166,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.5608,
+       "mean_actual": -0.11,
+       "mean_recon": -0.6708
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": -0.0652,
+       "rmse_recon": 0.7958,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.5734,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.288
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9574,
+       "rmse_recon": 0.5635,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.54,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.2973
+      }
+     }
+    },
+    "full_form_diagnostic": {
+     "label": "EXP2-0165 完全形 (公式式 L_H × 同時点 CPIMEDNS)",
+     "rel_re_only": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990762,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 6.2747,
+       "recon_cum_k_pct": 6.2747,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": [
+        0.9149,
+        1.038,
+        0.9836,
+        1.349,
+        0.6743,
+        1.1581
+       ],
+       "monthly_g_pct": [
+        0.24269233504303767,
+        0.36506706538466105,
+        0.31099971183592423,
+        0.6739116687895841,
+        0.003768742765353217,
+        0.48435492322820295
+       ]
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": 0.1964,
+       "recon_cum_k_pct": 0.1964,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": [
+        0.1445,
+        0.3142,
+        0.0316,
+        -0.3775,
+        -0.0894,
+        0.1743
+       ],
+       "monthly_g_pct": [
+        0.29949904899675417,
+        0.4695412491186213,
+        0.18644251031016967,
+        -0.22324390015231454,
+        0.0652437154168517,
+        0.32937224378859487
+       ]
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 2.798,
+       "recon_cum_k_pct": 2.798,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": [
+        0.4965,
+        0.372,
+        0.2859,
+        0.6898,
+        0.4616,
+        0.4607
+       ],
+       "monthly_g_pct": [
+        0.2832591043785193,
+        0.15901526757884366,
+        0.07313989939745635,
+        0.4761160177023882,
+        0.2484704467047516,
+        0.24750575594780777
+       ]
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -3.7404,
+       "recon_cum_k_pct": -3.7404,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": [
+        -0.5343,
+        -0.7053,
+        -0.4546,
+        -0.4312,
+        -0.9188,
+        -0.7552
+       ],
+       "monthly_g_pct": [
+        0.39130805461262685,
+        0.21872205314494853,
+        0.4717682663207823,
+        0.4953715975476003,
+        0.0032542270696822584,
+        0.1683579533290347
+       ]
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -5.1106,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": [
+        null,
+        null,
+        -1.2742,
+        -1.0919,
+        -1.1947,
+        -1.6499
+       ],
+       "monthly_g_pct": [
+        null,
+        null,
+        0.32996532886317986,
+        0.5152058098183643,
+        0.4107298079024879,
+        -0.051806214383232074
+       ]
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.1133,
+       "recon_cum_k_pct": -5.1133,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": [
+        -1.0135,
+        -0.6447,
+        -0.9907,
+        -0.7366,
+        -1.0388,
+        -0.8007
+       ],
+       "monthly_g_pct": [
+        -0.10552334514069006,
+        0.2667067797269107,
+        -0.08242883559578251,
+        0.173935048502738,
+        -0.13102473807681259,
+        0.10927432070324539
+       ]
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -2.122,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": [
+        -2.122,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_g_pct": [
+        0.3059036369853718,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8924,
+       "rmse_recon": 0.4853,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.2953,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.2079
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月)",
+       "n": 29,
+       "corr": 0.8287,
+       "rmse_recon": 0.5299,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.3518,
+       "mean_actual": -0.11,
+       "mean_recon": -0.4618
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": 0.288,
+       "rmse_recon": 0.5819,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.3319,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.0464
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9536,
+       "rmse_recon": 0.4316,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.3844,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.1416
+      }
+     },
+     "g_source": "sam_firstrel.csv (mom_nsa_cpimedns_fr) + results_p2_wave51.json の ALFRED 取得値 (2023-10〜2024-02)。2025-10・2025-11 は CPI 未公表のため g なし。",
+     "notes": [
+      "m_full(t)=(1+m_RE(t))×(1+g_nsa(t))-1 (第49弾の式と同一)。",
+      "CPIMEDNS は予測対象の医療保険自体を含む医療全体の指数であり、BLS の公式の医療給付因子とは一致しない。",
+      "同時点版は診断専用。origin 時点で入手不可のため予測特徴量としての有効性とは混同しない。"
+     ]
+    },
+    "ttm": {
+     "2023-10": {
+      "endpoints_old_to_new": [
+       "2021-H1",
+       "2021-H2",
+       "2022-H1",
+       "2022-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.170207,
+       0.147355,
+       0.149932,
+       0.159412
+      ],
+      "r_ttm_new_to_old": [
+       0.159412,
+       0.149932,
+       0.147355,
+       0.170207
+      ],
+      "sma4": 0.15672678261926304
+     },
+     "2024-04": {
+      "endpoints_old_to_new": [
+       "2021-H2",
+       "2022-H1",
+       "2022-H2",
+       "2023-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.147355,
+       0.149932,
+       0.159412,
+       0.154001
+      ],
+      "r_ttm_new_to_old": [
+       0.154001,
+       0.159412,
+       0.149932,
+       0.147355
+      ],
+      "sma4": 0.15267518502293095
+     },
+     "2024-10": {
+      "endpoints_old_to_new": [
+       "2022-H1",
+       "2022-H2",
+       "2023-H1",
+       "2023-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.149932,
+       0.159412,
+       0.153836,
+       0.148252
+      ],
+      "r_ttm_new_to_old": [
+       0.148252,
+       0.153836,
+       0.159412,
+       0.149932
+      ],
+      "sma4": 0.15285834122222708
+     },
+     "2025-04": {
+      "endpoints_old_to_new": [
+       "2022-H2",
+       "2023-H1",
+       "2023-H2",
+       "2024-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.159412,
+       0.153836,
+       0.148252,
+       0.137196
+      ],
+      "r_ttm_new_to_old": [
+       0.137196,
+       0.148252,
+       0.153836,
+       0.159412
+      ],
+      "sma4": 0.1496742256754286
+     },
+     "2025-10": {
+      "endpoints_old_to_new": [
+       "2023-H1",
+       "2023-H2",
+       "2024-H1",
+       "2024-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.153836,
+       0.148252,
+       0.137196,
+       0.115953
+      ],
+      "r_ttm_new_to_old": [
+       0.115953,
+       0.137196,
+       0.148252,
+       0.153836
+      ],
+      "sma4": 0.13880936350234993
+     },
+     "2026-04": {
+      "endpoints_old_to_new": [
+       "2023-H2",
+       "2024-H1",
+       "2024-H2",
+       "2025-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.148252,
+       0.137196,
+       0.115953,
+       0.112923
+      ],
+      "r_ttm_new_to_old": [
+       0.112923,
+       0.115953,
+       0.137196,
+       0.148252
+      ],
+      "sma4": 0.12858097010329736
+     },
+     "2026-10": {
+      "endpoints_old_to_new": [
+       "2024-H1",
+       "2024-H2",
+       "2025-H1",
+       "2025-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.137196,
+       0.115953,
+       0.112923,
+       0.09997
+      ],
+      "r_ttm_new_to_old": [
+       0.09997,
+       0.112923,
+       0.115953,
+       0.137196
+      ],
+      "sma4": 0.11651029923346434
+     }
+    }
+   },
+   "B_fy_2025annual": {
+    "label": "EXP2-0170-B FYを2025 annual版に交換",
+    "rel": {
+     "2023-10": 1.040913,
+     "2024-04": 0.990762,
+     "2024-10": 1.012826,
+     "2025-04": 0.945941,
+     "2025-10": 0.907821,
+     "2026-04": 0.946685,
+     "2026-10": 0.863281
+    },
+    "migration": {
+     "plain_L_H": 0.958231,
+     "corrected": 1.040913,
+     "alt_derivation": 1.040913,
+     "agree": true,
+     "r_fy2020": 0.208506,
+     "r_fy2021": 0.147355,
+     "r_fy2022": 0.159412
+    },
+    "re_only": {
+     "label": "EXP2-0170-B FYを2025 annual版に交換",
+     "rel": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990762,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "monthly_m_pct": {
+      "2023-10": 0.6705,
+      "2024-04": -0.1546,
+      "2024-10": 0.2126,
+      "2025-04": -0.922,
+      "2025-10": -1.5989,
+      "2026-04": -0.909,
+      "2026-10": -2.4205
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 4.0913,
+       "recon_cum_k_pct": 4.0913,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": 0.6705
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": -0.9238,
+       "recon_cum_k_pct": -0.9238,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": -0.1546
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 1.2826,
+       "recon_cum_k_pct": 1.2826,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": 0.2126
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -5.4059,
+       "recon_cum_k_pct": -5.4059,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": -0.922
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": -9.2179,
+       "recon_cum_k_pct": -6.2438,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": -1.5989
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.3315,
+       "recon_cum_k_pct": -5.3315,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": -0.909
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": -13.6719,
+       "recon_cum_k_pct": -2.4205,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": -2.4205
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8464,
+       "rmse_recon": 0.6815,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.5283,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.4409
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月・第50弾と同一月集合)",
+       "n": 29,
+       "corr": 0.7738,
+       "rmse_recon": 0.7166,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.5608,
+       "mean_actual": -0.11,
+       "mean_recon": -0.6708
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": -0.0652,
+       "rmse_recon": 0.7958,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.5734,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.288
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9574,
+       "rmse_recon": 0.5635,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.54,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.2973
+      }
+     }
+    },
+    "full_form_diagnostic": {
+     "label": "EXP2-0165 完全形 (公式式 L_H × 同時点 CPIMEDNS)",
+     "rel_re_only": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990762,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 6.2747,
+       "recon_cum_k_pct": 6.2747,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": [
+        0.9149,
+        1.038,
+        0.9836,
+        1.349,
+        0.6743,
+        1.1581
+       ],
+       "monthly_g_pct": [
+        0.24269233504303767,
+        0.36506706538466105,
+        0.31099971183592423,
+        0.6739116687895841,
+        0.003768742765353217,
+        0.48435492322820295
+       ]
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": 0.1964,
+       "recon_cum_k_pct": 0.1964,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": [
+        0.1445,
+        0.3142,
+        0.0316,
+        -0.3775,
+        -0.0894,
+        0.1743
+       ],
+       "monthly_g_pct": [
+        0.29949904899675417,
+        0.4695412491186213,
+        0.18644251031016967,
+        -0.22324390015231454,
+        0.0652437154168517,
+        0.32937224378859487
+       ]
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 2.798,
+       "recon_cum_k_pct": 2.798,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": [
+        0.4965,
+        0.372,
+        0.2859,
+        0.6898,
+        0.4616,
+        0.4607
+       ],
+       "monthly_g_pct": [
+        0.2832591043785193,
+        0.15901526757884366,
+        0.07313989939745635,
+        0.4761160177023882,
+        0.2484704467047516,
+        0.24750575594780777
+       ]
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -3.7404,
+       "recon_cum_k_pct": -3.7404,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": [
+        -0.5343,
+        -0.7053,
+        -0.4546,
+        -0.4312,
+        -0.9188,
+        -0.7552
+       ],
+       "monthly_g_pct": [
+        0.39130805461262685,
+        0.21872205314494853,
+        0.4717682663207823,
+        0.4953715975476003,
+        0.0032542270696822584,
+        0.1683579533290347
+       ]
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -5.1106,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": [
+        null,
+        null,
+        -1.2742,
+        -1.0919,
+        -1.1947,
+        -1.6499
+       ],
+       "monthly_g_pct": [
+        null,
+        null,
+        0.32996532886317986,
+        0.5152058098183643,
+        0.4107298079024879,
+        -0.051806214383232074
+       ]
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.1133,
+       "recon_cum_k_pct": -5.1133,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": [
+        -1.0135,
+        -0.6447,
+        -0.9907,
+        -0.7366,
+        -1.0388,
+        -0.8007
+       ],
+       "monthly_g_pct": [
+        -0.10552334514069006,
+        0.2667067797269107,
+        -0.08242883559578251,
+        0.173935048502738,
+        -0.13102473807681259,
+        0.10927432070324539
+       ]
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -2.122,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": [
+        -2.122,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_g_pct": [
+        0.3059036369853718,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8924,
+       "rmse_recon": 0.4853,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.2953,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.2079
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月)",
+       "n": 29,
+       "corr": 0.8287,
+       "rmse_recon": 0.5299,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.3518,
+       "mean_actual": -0.11,
+       "mean_recon": -0.4618
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": 0.288,
+       "rmse_recon": 0.5819,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.3319,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.0464
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9536,
+       "rmse_recon": 0.4316,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.3844,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.1416
+      }
+     },
+     "g_source": "sam_firstrel.csv (mom_nsa_cpimedns_fr) + results_p2_wave51.json の ALFRED 取得値 (2023-10〜2024-02)。2025-10・2025-11 は CPI 未公表のため g なし。",
+     "notes": [
+      "m_full(t)=(1+m_RE(t))×(1+g_nsa(t))-1 (第49弾の式と同一)。",
+      "CPIMEDNS は予測対象の医療保険自体を含む医療全体の指数であり、BLS の公式の医療給付因子とは一致しない。",
+      "同時点版は診断専用。origin 時点で入手不可のため予測特徴量としての有効性とは混同しない。"
+     ]
+    },
+    "ttm": {
+     "2023-10": {
+      "endpoints_old_to_new": [
+       "2021-H1",
+       "2021-H2",
+       "2022-H1",
+       "2022-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.170207,
+       0.147355,
+       0.149932,
+       0.159412
+      ],
+      "r_ttm_new_to_old": [
+       0.159412,
+       0.149932,
+       0.147355,
+       0.170207
+      ],
+      "sma4": 0.15672678261926304
+     },
+     "2024-04": {
+      "endpoints_old_to_new": [
+       "2021-H2",
+       "2022-H1",
+       "2022-H2",
+       "2023-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.147355,
+       0.149932,
+       0.159412,
+       0.154001
+      ],
+      "r_ttm_new_to_old": [
+       0.154001,
+       0.159412,
+       0.149932,
+       0.147355
+      ],
+      "sma4": 0.15267518502293095
+     },
+     "2024-10": {
+      "endpoints_old_to_new": [
+       "2022-H1",
+       "2022-H2",
+       "2023-H1",
+       "2023-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.149932,
+       0.159412,
+       0.153836,
+       0.148252
+      ],
+      "r_ttm_new_to_old": [
+       0.148252,
+       0.153836,
+       0.159412,
+       0.149932
+      ],
+      "sma4": 0.15285834122222708
+     },
+     "2025-04": {
+      "endpoints_old_to_new": [
+       "2022-H2",
+       "2023-H1",
+       "2023-H2",
+       "2024-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.159412,
+       0.153836,
+       0.148252,
+       0.137196
+      ],
+      "r_ttm_new_to_old": [
+       0.137196,
+       0.148252,
+       0.153836,
+       0.159412
+      ],
+      "sma4": 0.1496742256754286
+     },
+     "2025-10": {
+      "endpoints_old_to_new": [
+       "2023-H1",
+       "2023-H2",
+       "2024-H1",
+       "2024-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.153836,
+       0.148252,
+       0.137196,
+       0.115953
+      ],
+      "r_ttm_new_to_old": [
+       0.115953,
+       0.137196,
+       0.148252,
+       0.153836
+      ],
+      "sma4": 0.13880936350234993
+     },
+     "2026-04": {
+      "endpoints_old_to_new": [
+       "2023-H2",
+       "2024-H1",
+       "2024-H2",
+       "2025-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.148252,
+       0.137196,
+       0.115953,
+       0.112923
+      ],
+      "r_ttm_new_to_old": [
+       0.112923,
+       0.115953,
+       0.137196,
+       0.148252
+      ],
+      "sma4": 0.12858097010329736
+     },
+     "2026-10": {
+      "endpoints_old_to_new": [
+       "2024-H1",
+       "2024-H2",
+       "2025-H1",
+       "2025-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.137196,
+       0.115953,
+       0.112923,
+       0.09997
+      ],
+      "r_ttm_new_to_old": [
+       0.09997,
+       0.112923,
+       0.115953,
+       0.137196
+      ],
+      "sma4": 0.11651029923346434
+     }
+    }
+   },
+   "C_h1_2023_v2024_for_2024_04": {
+    "label": "EXP2-0170-C 2024-04更新にもH1 2023の2024年版を使用",
+    "rel": {
+     "2023-10": 1.040913,
+     "2024-04": 0.990224,
+     "2024-10": 1.012826,
+     "2025-04": 0.945941,
+     "2025-10": 0.907821,
+     "2026-04": 0.946685,
+     "2026-10": 0.863281
+    },
+    "migration": {
+     "plain_L_H": 0.958231,
+     "corrected": 1.040913,
+     "alt_derivation": 1.040913,
+     "agree": true,
+     "r_fy2020": 0.208506,
+     "r_fy2021": 0.147355,
+     "r_fy2022": 0.159412
+    },
+    "re_only": {
+     "label": "EXP2-0170-C 2024-04更新にもH1 2023の2024年版を使用",
+     "rel": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990224,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "monthly_m_pct": {
+      "2023-10": 0.6705,
+      "2024-04": -0.1636,
+      "2024-10": 0.2126,
+      "2025-04": -0.922,
+      "2025-10": -1.5989,
+      "2026-04": -0.909,
+      "2026-10": -2.4205
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 4.0913,
+       "recon_cum_k_pct": 4.0913,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": 0.6705
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": -0.9776,
+       "recon_cum_k_pct": -0.9776,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": -0.1636
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 1.2826,
+       "recon_cum_k_pct": 1.2826,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": 0.2126
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -5.4059,
+       "recon_cum_k_pct": -5.4059,
+       "sign_match_full": false,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": -0.922
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": -9.2179,
+       "recon_cum_k_pct": -6.2438,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": -1.5989
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.3315,
+       "recon_cum_k_pct": -5.3315,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": -0.909
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": -13.6719,
+       "recon_cum_k_pct": -2.4205,
+       "sign_match_full": true,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": -2.4205
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8467,
+       "rmse_recon": 0.6822,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.5298,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.4424
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月・第50弾と同一月集合)",
+       "n": 29,
+       "corr": 0.7742,
+       "rmse_recon": 0.7175,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.5626,
+       "mean_actual": -0.11,
+       "mean_recon": -0.6727
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": -0.0624,
+       "rmse_recon": 0.7971,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.5764,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.291
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9574,
+       "rmse_recon": 0.5635,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.54,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.2973
+      }
+     }
+    },
+    "full_form_diagnostic": {
+     "label": "EXP2-0165 完全形 (公式式 L_H × 同時点 CPIMEDNS)",
+     "rel_re_only": {
+      "2023-10": 1.040913,
+      "2024-04": 0.990224,
+      "2024-10": 1.012826,
+      "2025-04": 0.945941,
+      "2025-10": 0.907821,
+      "2026-04": 0.946685,
+      "2026-10": 0.863281
+     },
+     "windows": [
+      {
+       "update": "2023-10",
+       "months": [
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 6.4137,
+       "recon_cum_full_pct": 6.2747,
+       "recon_cum_k_pct": 6.2747,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        1.0804,
+        1.0904,
+        1.0632,
+        1.4269,
+        0.4339,
+        1.1566
+       ],
+       "monthly_recon_pct": [
+        0.9149,
+        1.038,
+        0.9836,
+        1.349,
+        0.6743,
+        1.1581
+       ],
+       "monthly_g_pct": [
+        0.24269233504303767,
+        0.36506706538466105,
+        0.31099971183592423,
+        0.6739116687895841,
+        0.003768742765353217,
+        0.48435492322820295
+       ]
+      },
+      {
+       "update": "2024-04",
+       "months": [
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 0.9998,
+       "recon_cum_full_pct": 0.142,
+       "recon_cum_k_pct": 0.142,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.2934,
+        0.5353,
+        0.1061,
+        -0.4413,
+        0.1428,
+        0.3622
+       ],
+       "monthly_recon_pct": [
+        0.1354,
+        0.3052,
+        0.0225,
+        -0.3865,
+        -0.0985,
+        0.1652
+       ],
+       "monthly_g_pct": [
+        0.29949904899675417,
+        0.4695412491186213,
+        0.18644251031016967,
+        -0.22324390015231454,
+        0.0652437154168517,
+        0.32937224378859487
+       ]
+      },
+      {
+       "update": "2024-10",
+       "months": [
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0872,
+       "recon_cum_full_pct": 2.798,
+       "recon_cum_k_pct": 2.798,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        0.4849,
+        0.1796,
+        -0.0118,
+        0.7399,
+        0.2892,
+        0.3891
+       ],
+       "monthly_recon_pct": [
+        0.4965,
+        0.372,
+        0.2859,
+        0.6898,
+        0.4616,
+        0.4607
+       ],
+       "monthly_g_pct": [
+        0.2832591043785193,
+        0.15901526757884366,
+        0.07313989939745635,
+        0.4761160177023882,
+        0.2484704467047516,
+        0.24750575594780777
+       ]
+      },
+      {
+       "update": "2025-04",
+       "months": [
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": 2.0861,
+       "recon_cum_full_pct": -3.7404,
+       "recon_cum_k_pct": -3.7404,
+       "sign_match_k": false,
+       "monthly_actual_pct": [
+        0.432,
+        0.2276,
+        0.5912,
+        0.4421,
+        0.1248,
+        0.2513
+       ],
+       "monthly_recon_pct": [
+        -0.5343,
+        -0.7053,
+        -0.4546,
+        -0.4312,
+        -0.9188,
+        -0.7552
+       ],
+       "monthly_g_pct": [
+        0.39130805461262685,
+        0.21872205314494853,
+        0.4717682663207823,
+        0.4953715975476003,
+        0.0032542270696822584,
+        0.1683579533290347
+       ]
+      },
+      {
+       "update": "2025-10",
+       "months": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+       ],
+       "n_observed": 4,
+       "actual_cum_pct": -4.522,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -5.1106,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        null,
+        null,
+        -1.0791,
+        -0.9788,
+        -1.1157,
+        -1.4267
+       ],
+       "monthly_recon_pct": [
+        null,
+        null,
+        -1.2742,
+        -1.0919,
+        -1.1947,
+        -1.6499
+       ],
+       "monthly_g_pct": [
+        null,
+        null,
+        0.32996532886317986,
+        0.5152058098183643,
+        0.4107298079024879,
+        -0.051806214383232074
+       ]
+      },
+      {
+       "update": "2026-04",
+       "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+       ],
+       "n_observed": 6,
+       "actual_cum_pct": -1.8668,
+       "recon_cum_full_pct": -5.1133,
+       "recon_cum_k_pct": -5.1133,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -0.4123,
+        -0.1093,
+        -0.463,
+        -0.1871,
+        -0.4704,
+        -0.2389
+       ],
+       "monthly_recon_pct": [
+        -1.0135,
+        -0.6447,
+        -0.9907,
+        -0.7366,
+        -1.0388,
+        -0.8007
+       ],
+       "monthly_g_pct": [
+        -0.10552334514069006,
+        0.2667067797269107,
+        -0.08242883559578251,
+        0.173935048502738,
+        -0.13102473807681259,
+        0.10927432070324539
+       ]
+      },
+      {
+       "update": "2026-10",
+       "months": [
+        "2026-10",
+        "2026-11",
+        "2026-12",
+        "2027-01",
+        "2027-02",
+        "2027-03"
+       ],
+       "n_observed": 1,
+       "actual_cum_pct": -1.8487,
+       "recon_cum_full_pct": null,
+       "recon_cum_k_pct": -2.122,
+       "sign_match_k": true,
+       "monthly_actual_pct": [
+        -1.8487,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_recon_pct": [
+        -2.122,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "monthly_g_pct": [
+        0.3059036369853718,
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      }
+     ],
+     "monthly_stats": {
+      "all35": {
+       "label": "all (2023-10〜2026-10, 観測35か月)",
+       "n": 35,
+       "corr": 0.8927,
+       "rmse_recon": 0.4858,
+       "rmse_naive0": 0.7411,
+       "rmse_naive_persist": 0.9042,
+       "bias_recon": -0.2968,
+       "mean_actual": 0.0874,
+       "mean_recon": -0.2094
+      },
+      "all29": {
+       "label": "all29 (2024-04〜2026-10, 観測29か月)",
+       "n": 29,
+       "corr": 0.8291,
+       "rmse_recon": 0.5304,
+       "rmse_naive0": 0.6479,
+       "rmse_naive_persist": 0.8623,
+       "bias_recon": -0.3536,
+       "mean_actual": -0.11,
+       "mean_recon": -0.4637
+      },
+      "dev": {
+       "label": "DEV",
+       "n": 18,
+       "corr": 0.2912,
+       "rmse_recon": 0.5826,
+       "rmse_naive0": 0.3831,
+       "rmse_naive_persist": 0.5695,
+       "bias_recon": -0.3349,
+       "mean_actual": 0.2855,
+       "mean_recon": -0.0494
+      },
+      "oos": {
+       "label": "OOS",
+       "n": 11,
+       "corr": 0.9536,
+       "rmse_recon": 0.4316,
+       "rmse_naive0": 0.9308,
+       "rmse_naive_persist": 1.1957,
+       "bias_recon": -0.3844,
+       "mean_actual": -0.7573,
+       "mean_recon": -1.1416
+      }
+     },
+     "g_source": "sam_firstrel.csv (mom_nsa_cpimedns_fr) + results_p2_wave51.json の ALFRED 取得値 (2023-10〜2024-02)。2025-10・2025-11 は CPI 未公表のため g なし。",
+     "notes": [
+      "m_full(t)=(1+m_RE(t))×(1+g_nsa(t))-1 (第49弾の式と同一)。",
+      "CPIMEDNS は予測対象の医療保険自体を含む医療全体の指数であり、BLS の公式の医療給付因子とは一致しない。",
+      "同時点版は診断専用。origin 時点で入手不可のため予測特徴量としての有効性とは混同しない。"
+     ]
+    },
+    "ttm": {
+     "2023-10": {
+      "endpoints_old_to_new": [
+       "2021-H1",
+       "2021-H2",
+       "2022-H1",
+       "2022-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.170207,
+       0.147355,
+       0.149932,
+       0.159412
+      ],
+      "r_ttm_new_to_old": [
+       0.159412,
+       0.149932,
+       0.147355,
+       0.170207
+      ],
+      "sma4": 0.15672678261926304
+     },
+     "2024-04": {
+      "endpoints_old_to_new": [
+       "2021-H2",
+       "2022-H1",
+       "2022-H2",
+       "2023-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.147355,
+       0.149932,
+       0.159412,
+       0.153836
+      ],
+      "r_ttm_new_to_old": [
+       0.153836,
+       0.159412,
+       0.149932,
+       0.147355
+      ],
+      "sma4": 0.15263404084965926
+     },
+     "2024-10": {
+      "endpoints_old_to_new": [
+       "2022-H1",
+       "2022-H2",
+       "2023-H1",
+       "2023-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.149932,
+       0.159412,
+       0.153836,
+       0.148252
+      ],
+      "r_ttm_new_to_old": [
+       0.148252,
+       0.153836,
+       0.159412,
+       0.149932
+      ],
+      "sma4": 0.15285834122222708
+     },
+     "2025-04": {
+      "endpoints_old_to_new": [
+       "2022-H2",
+       "2023-H1",
+       "2023-H2",
+       "2024-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.159412,
+       0.153836,
+       0.148252,
+       0.137196
+      ],
+      "r_ttm_new_to_old": [
+       0.137196,
+       0.148252,
+       0.153836,
+       0.159412
+      ],
+      "sma4": 0.1496742256754286
+     },
+     "2025-10": {
+      "endpoints_old_to_new": [
+       "2023-H1",
+       "2023-H2",
+       "2024-H1",
+       "2024-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.153836,
+       0.148252,
+       0.137196,
+       0.115953
+      ],
+      "r_ttm_new_to_old": [
+       0.115953,
+       0.137196,
+       0.148252,
+       0.153836
+      ],
+      "sma4": 0.13880936350234993
+     },
+     "2026-04": {
+      "endpoints_old_to_new": [
+       "2023-H2",
+       "2024-H1",
+       "2024-H2",
+       "2025-H1"
+      ],
+      "r_ttm_old_to_new": [
+       0.148252,
+       0.137196,
+       0.115953,
+       0.112923
+      ],
+      "r_ttm_new_to_old": [
+       0.112923,
+       0.115953,
+       0.137196,
+       0.148252
+      ],
+      "sma4": 0.12858097010329736
+     },
+     "2026-10": {
+      "endpoints_old_to_new": [
+       "2024-H1",
+       "2024-H2",
+       "2025-H1",
+       "2025-H2"
+      ],
+      "r_ttm_old_to_new": [
+       0.137196,
+       0.115953,
+       0.112923,
+       0.09997
+      ],
+      "r_ttm_new_to_old": [
+       0.09997,
+       0.112923,
+       0.115953,
+       0.137196
+      ],
+      "sma4": 0.11651029923346434
+     }
+    }
+   }
+  },
+  "arm_D": null,
+  "diff_vs_A": {
+   "B_fy_2025annual": {
+    "re_only": {
+     "2023-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 4.0913,
+      "actual_cum_pct": 6.4137,
+      "sign_match": true,
+      "base_recon_cum_full_pct": 4.0913
+     },
+     "2024-04": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -0.9238,
+      "actual_cum_pct": 0.9998,
+      "sign_match": false,
+      "base_recon_cum_full_pct": -0.9238
+     },
+     "2024-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 1.2826,
+      "actual_cum_pct": 2.0872,
+      "sign_match": true,
+      "base_recon_cum_full_pct": 1.2826
+     },
+     "2025-04": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.4059,
+      "actual_cum_pct": 2.0861,
+      "sign_match": false,
+      "base_recon_cum_full_pct": -5.4059
+     },
+     "2025-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -9.2179,
+      "actual_cum_pct": -4.522,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -9.2179
+     },
+     "2026-04": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.3315,
+      "actual_cum_pct": -1.8668,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -5.3315
+     },
+     "2026-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -13.6719,
+      "actual_cum_pct": -1.8487,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -13.6719
+     }
+    },
+    "full_form": {
+     "2023-10": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 6.2747,
+      "actual_cum_pct": 6.4137,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 6.2747
+     },
+     "2024-04": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 0.1964,
+      "actual_cum_pct": 0.9998,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 0.1964
+     },
+     "2024-10": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 2.798,
+      "actual_cum_pct": 2.0872,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 2.798
+     },
+     "2025-04": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -3.7404,
+      "actual_cum_pct": 2.0861,
+      "sign_match_k": false,
+      "base_recon_cum_full_pct": -3.7404
+     },
+     "2025-10": {
+      "cum_diff_pp": null,
+      "recon_cum_full_pct": null,
+      "actual_cum_pct": -4.522,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": null
+     },
+     "2026-04": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.1133,
+      "actual_cum_pct": -1.8668,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": -5.1133
+     },
+     "2026-10": {
+      "cum_diff_pp": null,
+      "recon_cum_full_pct": null,
+      "actual_cum_pct": -1.8487,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": null
+     }
+    }
+   },
+   "C_h1_2023_v2024_for_2024_04": {
+    "re_only": {
+     "2023-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 4.0913,
+      "actual_cum_pct": 6.4137,
+      "sign_match": true,
+      "base_recon_cum_full_pct": 4.0913
+     },
+     "2024-04": {
+      "rel_diff": -0.000538,
+      "cum_diff_pp": -0.0538,
+      "recon_cum_full_pct": -0.9776,
+      "actual_cum_pct": 0.9998,
+      "sign_match": false,
+      "base_recon_cum_full_pct": -0.9238
+     },
+     "2024-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 1.2826,
+      "actual_cum_pct": 2.0872,
+      "sign_match": true,
+      "base_recon_cum_full_pct": 1.2826
+     },
+     "2025-04": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.4059,
+      "actual_cum_pct": 2.0861,
+      "sign_match": false,
+      "base_recon_cum_full_pct": -5.4059
+     },
+     "2025-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -9.2179,
+      "actual_cum_pct": -4.522,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -9.2179
+     },
+     "2026-04": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.3315,
+      "actual_cum_pct": -1.8668,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -5.3315
+     },
+     "2026-10": {
+      "rel_diff": 0.0,
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -13.6719,
+      "actual_cum_pct": -1.8487,
+      "sign_match": true,
+      "base_recon_cum_full_pct": -13.6719
+     }
+    },
+    "full_form": {
+     "2023-10": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 6.2747,
+      "actual_cum_pct": 6.4137,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 6.2747
+     },
+     "2024-04": {
+      "cum_diff_pp": -0.0544,
+      "recon_cum_full_pct": 0.142,
+      "actual_cum_pct": 0.9998,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 0.1964
+     },
+     "2024-10": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": 2.798,
+      "actual_cum_pct": 2.0872,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": 2.798
+     },
+     "2025-04": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -3.7404,
+      "actual_cum_pct": 2.0861,
+      "sign_match_k": false,
+      "base_recon_cum_full_pct": -3.7404
+     },
+     "2025-10": {
+      "cum_diff_pp": null,
+      "recon_cum_full_pct": null,
+      "actual_cum_pct": -4.522,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": null
+     },
+     "2026-04": {
+      "cum_diff_pp": 0.0,
+      "recon_cum_full_pct": -5.1133,
+      "actual_cum_pct": -1.8668,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": -5.1133
+     },
+     "2026-10": {
+      "cum_diff_pp": null,
+      "recon_cum_full_pct": null,
+      "actual_cum_pct": -1.8487,
+      "sign_match_k": true,
+      "base_recon_cum_full_pct": null
+     }
+    }
+   }
+  },
+  "notes": [
+   "式 (公式式 L_H)・対象範囲・医療価格因子・評価月は全腕で同一。変えたのは財務入力の版だけ。",
+   "完全形 (同時点 CPIMEDNS 併用) は診断扱い。NAIC を締切前版にしても予測全体が締切前情報だけになるわけではない。",
+   "腕 D は EXP2-0172 で 2025-2Q スナップショットから締切前の H1 2025 が得られた場合のみ計算する。"
+  ]
+ },
+ "exp2_0171": {
+  "label": "EXP2-0171 2025-04・2026-04 の重点照合",
+  "windows": {
+   "2025-04": {
+    "halves": {
+     "H12024": {
+      "key": "H1 2024 (版 2024)",
+      "nep": 577368,
+      "hme": 508201,
+      "re_pct": 13.6102,
+      "source": "2024 mid-year report (PDF はローカルに無し)",
+      "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
+      "csv_match": true,
+      "pdf_text_match": null,
+      "snapshot_2026q2_match": true
+     },
+     "FY2023": {
+      "key": "FY 2023 (版 2024)",
+      "nep": 1096140,
+      "hme": 954616,
+      "re_pct": 14.8252,
+      "source": "p2_naic/naic_2024_annual.pdf",
+      "creation": "2025-05-28 (pdfinfo 実測)",
+      "csv_match": true,
+      "pdf_text_match": {
+       "nep_in_text": false,
+       "hme_in_text": false
+      },
+      "snapshot_2026q2_match": null
+     },
+     "H12023": {
+      "key": "H1 2023 (版 2024)",
+      "nep": 548107,
+      "hme": 473189,
+      "re_pct": 15.8326,
+      "source": "2024 mid-year report (PDF はローカルに無し)",
+      "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
+      "csv_match": true,
+      "pdf_text_match": null,
+      "snapshot_2026q2_match": true
+     },
+     "H12022": {
+      "key": "H1 2022 (版 2024)",
+      "nep": 502910,
+      "hme": 429818,
+      "re_pct": 17.0053,
+      "source": "2024 mid-year report (PDF はローカルに無し)",
+      "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
+      "csv_match": true,
+      "pdf_text_match": null,
+      "snapshot_2026q2_match": true
+     },
+     "FY2022": {
+      "key": "FY 2022 (版 2024)",
+      "nep": 1007592,
+      "hme": 869054,
+      "re_pct": 15.9412,
+      "source": "p2_naic/naic_2024_annual.pdf",
+      "creation": "2025-05-28 (pdfinfo 実測)",
+      "csv_match": true,
+      "pdf_text_match": {
+       "nep_in_text": false,
+       "hme_in_text": false
+      },
+      "snapshot_2026q2_match": null
+     }
+    },
+    "endpoints_old_to_new": [
+     "2024-H1",
+     "2023-H2",
+     "2023-H1",
+     "2022-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.137196,
+     0.148252,
+     0.153836,
+     0.159412
+    ],
+    "rel_independent": 1.05715,
+    "rel_json_wave53": 0.945941,
+    "rel_diff": 0.111209025,
+    "monthly_m_independent_pct": 0.9306,
+    "monthly_m_json_pct": -0.922,
+    "cum6_independent_pct": 5.715,
+    "cum6_json_pct": -5.4059,
+    "actual_cum_pct": 2.0861,
+    "sign_match": false,
+    "monthly_actual_pct": [
+     0.432,
+     0.2276,
+     0.5912,
+     0.4421,
+     0.1248,
+     0.2513
+    ],
+    "monthly_actual_json_pct": [
+     0.432,
+     0.2276,
+     0.5912,
+     0.4421,
+     0.1248,
+     0.2513
+    ],
+    "monthly_actual_match": true
+   },
+   "2026-04": {
+    "halves": {
+     "H12025": {
+      "key": "H1 2025 (版 2026)",
+      "nep": 665668,
+      "hme": 590373,
+      "re_pct": 12.7538,
+      "source": "p2_naic/naic_2026_midyear.pdf",
+      "creation": "2026-10-14 (pdfinfo 実測)",
+      "csv_match": true,
+      "pdf_text_match": {
+       "nep_in_text": false,
+       "hme_in_text": false
+      },
+      "snapshot_2026q2_match": true
+     },
+     "FY2024": {
+      "key": "FY 2024 (版 2024)",
+      "nep": 1160417,
+      "hme": 1039844,
+      "re_pct": 11.5953,
+      "source": "p2_naic/naic_2024_annual.pdf",
+      "creation": "2025-05-28 (pdfinfo 実測)",
+      "csv_match": true,
+      "pdf_text_match": {
+       "nep_in_text": false,
+       "hme_in_text": false
+      },
+      "snapshot_2026q2_match": null
+     },
+     "H12024": {
+      "key": "H1 2024 (版 2024)",
+      "nep": 577368,
+      "hme": 508201,
+      "re_pct": 13.6102,
+      "source": "2024 mid-year report (PDF はローカルに無し)",
+      "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
+      "csv_match": true,
+      "pdf_text_match": null,
+      "snapshot_2026q2_match": true
+     },
+     "FY2023": {
+      "key": "FY 2023 (版 2024)",
+      "nep": 1096140,
+      "hme": 954616,
+      "re_pct": 14.8252,
+      "source": "p2_naic/naic_2024_annual.pdf",
+      "creation": "2025-05-28 (pdfinfo 実測)",
+      "csv_match": true,
+      "pdf_text_match": {
+       "nep_in_text": false,
+       "hme_in_text": false
+      },
+      "snapshot_2026q2_match": null
+     },
+     "H12023": {
+      "key": "H1 2023 (版 2024)",
+      "nep": 548107,
+      "hme": 473189,
+      "re_pct": 15.8326,
+      "source": "2024 mid-year report (PDF はローカルに無し)",
+      "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
+      "csv_match": true,
+      "pdf_text_match": null,
+      "snapshot_2026q2_match": true
+     }
+    },
+    "endpoints_old_to_new": [
+     "2025-H1",
+     "2024-H2",
+     "2024-H1",
+     "2023-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.112923,
+     0.115953,
+     0.137196,
+     0.148252
+    ],
+    "rel_independent": 1.05632,
+    "rel_json_wave53": 0.946685,
+    "rel_diff": 0.109634765,
+    "monthly_m_independent_pct": 0.9174,
+    "monthly_m_json_pct": -0.909,
+    "cum6_independent_pct": 5.632,
+    "cum6_json_pct": -5.3315,
+    "actual_cum_pct": -1.8668,
+    "sign_match": true,
+    "monthly_actual_pct": [
+     -0.4123,
+     -0.1093,
+     -0.463,
+     -0.1871,
+     -0.4704,
+     -0.2389
+    ],
+    "monthly_actual_json_pct": [
+     -0.4123,
+     -0.1093,
+     -0.463,
+     -0.1871,
+     -0.4704,
+     -0.2389
+    ],
+    "monthly_actual_match": true
+   }
+  },
+  "snapshot_2026q2_parsed": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022
+   ],
+   "values": {
+    "2022": {
+     "nep": 502910,
+     "hme": 429818
+    },
+    "2023": {
+     "nep": 548107,
+     "hme": 473189
+    },
+    "2024": {
+     "nep": 577368,
+     "hme": 508201
+    },
+    "2025": {
+     "nep": 665668,
+     "hme": 590373
+    },
+    "2026": {
+     "nep": 671899,
+     "hme": 580656
+    }
+   },
+   "data_filed_as_of": null,
+   "creation_date": "Wed Aug 19 13:07:27 2026 UTC"
+  },
+  "fr_health_bls_level_checks": {
+   "2025-04": {
+    "level": 147.173,
+    "level_prev": 146.54,
+    "mom_from_bls_levels_pct": 0.432,
+    "fr_health_pct": 0.432,
+    "match": true
+   },
+   "2025-09": {
+    "level": 149.597,
+    "level_prev": 149.222,
+    "mom_from_bls_levels_pct": 0.2513,
+    "fr_health_pct": 0.2513,
+    "match": true
+   },
+   "2026-04": {
+    "level": 138.169,
+    "level_prev": 138.741,
+    "mom_from_bls_levels_pct": -0.4123,
+    "fr_health_pct": -0.4123,
+    "match": true
+   },
+   "2026-09": {
+    "level": 136.151,
+    "level_prev": 136.477,
+    "mom_from_bls_levels_pct": -0.2389,
+    "fr_health_pct": -0.2389,
+    "match": true
+   }
+  },
+  "phase2_text_checks_wave53": {
+   "2025-04 REL 0.945941": false,
+   "2026-04 REL 0.946685": false,
+   "2025-04 再構成6か月 -5.4059": false,
+   "2026-04 再構成6か月 -5.3315": false,
+   "2025-04 実績6か月 2.0861": false,
+   "2026-04 実績6か月 -1.8668": false,
+   "2025-04 月次 -0.922": false,
+   "2026-04 月次 -0.909": false
+  },
+  "notes": [
+   "原資料→抽出値→ naic_health_aggregates.csv → results_p2_wave53.json の対応を確認した。",
+   "REL は TRACE_HALVES から独立に再計算し (w50/w53 を使わない)、JSON と突き合わせた。",
+   "実績側は firstrel_items.csv の fr_health を使い、4か月をローカル BLS API 水準から照合した。",
+   "2024 mid-year レポートの PDF はローカルに無く、H1 2024・H1 2023 (2024年版)・H1 2022 の原資料確認は集計 CSV と 2026-2Q スナップショット列による。"
+  ]
+ }
+}
