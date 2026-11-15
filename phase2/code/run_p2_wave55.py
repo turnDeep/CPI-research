@@ -572,7 +572,10 @@ def exp0171():
         trace[upd] = {
             "halves": halves_check,
             "endpoints_old_to_new": [f"{y}-H{h}" for (y, h) in spec["endpoints"][::-1]],
-            "r_ttm_old_to_new": [round(v, 6) for v in t4],
+            "r_ttm_old_to_new": [round(v, 6) for v in t4[::-1]],
+            "ttm_pairs_old_to_new": [
+                {"endpoint": f"{y}-H{h}", "r_ttm": round(v, 6)}
+                for (y, h), v in zip(spec["endpoints"][::-1], t4[::-1])],
             "rel_independent": round(rel_ind, 6),
             "rel_json_wave53": rel_json,
             "rel_diff": round(rel_ind - rel_json, 9),
