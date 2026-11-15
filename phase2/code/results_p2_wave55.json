@@ -14,7 +14,7 @@
     "file": "2025-2Q snapshot",
     "url": "https://content.naic.org/sites/default/files/2025-2q-snapshots.pdf",
     "direct_curl_http": "403",
-    "direct_curl_size": 1905,
+    "direct_curl_size": 3274,
     "direct_curl_is_pdf": false,
     "availability_status": 200,
     "n_snapshots": 0,
@@ -40,8 +40,8 @@
    {
     "file": "2024-ye",
     "url": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
-    "direct_curl_http": "403",
-    "direct_curl_size": 3275,
+    "direct_curl_http": "000",
+    "direct_curl_size": 0,
     "direct_curl_is_pdf": false,
     "availability_status": 200,
     "n_snapshots": 0,
@@ -85,10 +85,10 @@
       },
       {
        "try": 3,
-       "cdx_status": 503
+       "cdx_status": "TimeoutError: timed out"
       }
      ],
-     "cdx_status": 503
+     "cdx_status": "TimeoutError: timed out"
     }
    }
   ],
@@ -97,12 +97,12 @@
    "date": "2026-11-15",
    "items": [
     "2025-ye-snapshot.pdf は browser.open でテキスト取得できた (crawl 2026-11-15 06:18 UTC)。Health Entities 表: NEP 2025 $1,313,367 / 2024 $1,160,417 / 2023 $1,096,140 / 2022 $1,007,592 / 2021 $898,044。Total Hospital & Medical Exp: 2025 $1,194,003 / 2024 $1,039,844 / 2023 $954,616 / 2022 $869,054 / 2021 $782,708。Health セクションの注記: Figures reflect filings received as of April 6, 2026。FY 値は 2024/2025 annual 版と一致。",
-    "2025-2q-snapshots.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (task browser-task:c43d3668-970f-53cc-8e3e-baf2588fcbbe)。",
-    "2024-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (同上)。",
-    "2023-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認を依頼中 (同上)。"
+    "2025-2q-snapshots.pdf は browser.open で HTTP 404 (2026-11-15)。browser.browse による回復確認でも NAIC の 404 ページ (タイトル Oops! Sorry, we can't find what you're looking for | NAIC、見出し 404 Page Not Found) が表示され、当該 URL にファイルが存在しないことが確認された (2026-11-15 15:18-15:27 JST)。",
+    "2024-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15) だったが、browser.browse では Cloudflare Turnstile (Verify you are human) が解除できず未確認 (2026-11-15 15:18-15:27 JST、5回の試行はいずれも Verifying... の後に未チェックへリセット。環境移動は当該タスクで1回のみ可能で既に使用済みのため拒否された)。",
+    "2023-ye-snapshot.pdf は browser.open で HTTP 404 (2026-11-15) だったが、browser.browse では 2024-ye と同じく Cloudflare Turnstile が解除できず未確認 (2026-11-15 15:18-15:27 JST、複数回の試行はいずれもリセット。環境移動は拒否された)。"
    ],
-   "method": "browser.open text fetch (search-backend crawl) + browser.browse recovery pending",
-   "summary": "2025-ye-snapshot.pdf のテキストは取得でき、FY 値は年次版と一致。2025-2Q・2024-ye・2023-ye は browser.open で 404 で、browser.browse による回復確認を依頼中。年末スナップショットの FY 値は本波では代替源として使わない (事前固定どおり)。取得した PDF ファイル自体はローカルに保存されていないため、値の出所は browser.open のテキスト取得である。",
+   "method": "browser.open text fetch (search-backend crawl) + browser.browse recovery (task browser-task:c43d3668-970f-53cc-8e3e-baf2588fcbbe, 2026-11-15 15:18-15:27 JST, outcome failed/captcha)",
+   "summary": "2025-ye-snapshot.pdf のテキストは取得でき、FY 値は年次版と一致。2025-2Q は browser.browse でも NAIC の 404 ページが表示され、当該 URL にファイルが存在しないことが確認された。2024-ye・2023-ye は browser.browse では Cloudflare Turnstile が解除できず未確認 (browser.open では 404 だったが、Cloudflare の先で 404 かは判定できない)。年末スナップショットの FY 値は本波では代替源として使わない (事前固定どおり)。取得した PDF ファイル自体はローカルに保存されていないため、値の出所は browser.open のテキスト取得である。",
    "urls": {
     "2023-ye": "https://content.naic.org/sites/default/files/2023-ye-snapshot.pdf",
     "2024-ye": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
