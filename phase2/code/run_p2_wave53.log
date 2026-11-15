@@ -1,0 +1,1021 @@
+{
+ "wave": 53,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "wave50_reproduction_check": {
+  "2024-04": {
+   "recomputed_sma4": 0.152675,
+   "json_sma4": 0.152675,
+   "sma_match": true
+  },
+  "2024-10": {
+   "recomputed_sma4": 0.152858,
+   "json_sma4": 0.152858,
+   "sma_match": true
+  },
+  "2025-04": {
+   "recomputed_sma4": 0.149674,
+   "json_sma4": 0.149674,
+   "sma_match": true
+  },
+  "2025-10": {
+   "recomputed_sma4": 0.138809,
+   "json_sma4": 0.138809,
+   "sma_match": true
+  },
+  "2026-04": {
+   "recomputed_sma4": 0.128581,
+   "json_sma4": 0.128581,
+   "sma_match": true
+  },
+  "2026-10": {
+   "recomputed_sma4": 0.116511,
+   "json_sma4": 0.11651,
+   "sma_match": true
+  }
+ },
+ "exp2_0164": {
+  "label": "EXP2-0164 公式式 L_H (留保利益のみ)",
+  "rel": {
+   "2023-10": 1.040913,
+   "2024-04": 0.990762,
+   "2024-10": 1.012826,
+   "2025-04": 0.945941,
+   "2025-10": 0.907821,
+   "2026-04": 0.946685,
+   "2026-10": 0.863281
+  },
+  "monthly_m_pct": {
+   "2023-10": 0.6705,
+   "2024-04": -0.1546,
+   "2024-10": 0.2126,
+   "2025-04": -0.922,
+   "2025-10": -1.5989,
+   "2026-04": -0.909,
+   "2026-10": -2.4205
+  },
+  "windows": [
+   {
+    "update": "2023-10",
+    "months": [
+     "2023-10",
+     "2023-11",
+     "2023-12",
+     "2024-01",
+     "2024-02",
+     "2024-03"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 6.4137,
+    "recon_cum_full_pct": 4.0913,
+    "recon_cum_k_pct": 4.0913,
+    "sign_match_full": true,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     1.0804,
+     1.0904,
+     1.0632,
+     1.4269,
+     0.4339,
+     1.1566
+    ],
+    "monthly_recon_pct": 0.6705
+   },
+   {
+    "update": "2024-04",
+    "months": [
+     "2024-04",
+     "2024-05",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 0.9998,
+    "recon_cum_full_pct": -0.9238,
+    "recon_cum_k_pct": -0.9238,
+    "sign_match_full": false,
+    "sign_match_k": false,
+    "monthly_actual_pct": [
+     0.2934,
+     0.5353,
+     0.1061,
+     -0.4413,
+     0.1428,
+     0.3622
+    ],
+    "monthly_recon_pct": -0.1546
+   },
+   {
+    "update": "2024-10",
+    "months": [
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0872,
+    "recon_cum_full_pct": 1.2826,
+    "recon_cum_k_pct": 1.2826,
+    "sign_match_full": true,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     0.4849,
+     0.1796,
+     -0.0118,
+     0.7399,
+     0.2892,
+     0.3891
+    ],
+    "monthly_recon_pct": 0.2126
+   },
+   {
+    "update": "2025-04",
+    "months": [
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0861,
+    "recon_cum_full_pct": -5.4059,
+    "recon_cum_k_pct": -5.4059,
+    "sign_match_full": false,
+    "sign_match_k": false,
+    "monthly_actual_pct": [
+     0.432,
+     0.2276,
+     0.5912,
+     0.4421,
+     0.1248,
+     0.2513
+    ],
+    "monthly_recon_pct": -0.922
+   },
+   {
+    "update": "2025-10",
+    "months": [
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03"
+    ],
+    "n_observed": 4,
+    "actual_cum_pct": -4.522,
+    "recon_cum_full_pct": -9.2179,
+    "recon_cum_k_pct": -6.2438,
+    "sign_match_full": true,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     null,
+     null,
+     -1.0791,
+     -0.9788,
+     -1.1157,
+     -1.4267
+    ],
+    "monthly_recon_pct": -1.5989
+   },
+   {
+    "update": "2026-04",
+    "months": [
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": -1.8668,
+    "recon_cum_full_pct": -5.3315,
+    "recon_cum_k_pct": -5.3315,
+    "sign_match_full": true,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     -0.4123,
+     -0.1093,
+     -0.463,
+     -0.1871,
+     -0.4704,
+     -0.2389
+    ],
+    "monthly_recon_pct": -0.909
+   },
+   {
+    "update": "2026-10",
+    "months": [
+     "2026-10",
+     "2026-11",
+     "2026-12",
+     "2027-01",
+     "2027-02",
+     "2027-03"
+    ],
+    "n_observed": 1,
+    "actual_cum_pct": -1.8487,
+    "recon_cum_full_pct": -13.6719,
+    "recon_cum_k_pct": -2.4205,
+    "sign_match_full": true,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     -1.8487,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "monthly_recon_pct": -2.4205
+   }
+  ],
+  "monthly_stats": {
+   "all35": {
+    "label": "all (2023-10〜2026-10, 観測35か月)",
+    "n": 35,
+    "corr": 0.8464,
+    "rmse_recon": 0.6815,
+    "rmse_naive0": 0.7411,
+    "rmse_naive_persist": 0.9042,
+    "bias_recon": -0.5283,
+    "mean_actual": 0.0874,
+    "mean_recon": -0.4409
+   },
+   "all29": {
+    "label": "all29 (2024-04〜2026-10, 観測29か月・第50弾と同一月集合)",
+    "n": 29,
+    "corr": 0.7738,
+    "rmse_recon": 0.7166,
+    "rmse_naive0": 0.6479,
+    "rmse_naive_persist": 0.8623,
+    "bias_recon": -0.5608,
+    "mean_actual": -0.11,
+    "mean_recon": -0.6708
+   },
+   "dev": {
+    "label": "DEV",
+    "n": 18,
+    "corr": -0.0652,
+    "rmse_recon": 0.7958,
+    "rmse_naive0": 0.3831,
+    "rmse_naive_persist": 0.5695,
+    "bias_recon": -0.5734,
+    "mean_actual": 0.2855,
+    "mean_recon": -0.288
+   },
+   "oos": {
+    "label": "OOS",
+    "n": 11,
+    "corr": 0.9574,
+    "rmse_recon": 0.5635,
+    "rmse_naive0": 0.9308,
+    "rmse_naive_persist": 1.1957,
+    "bias_recon": -0.54,
+    "mean_actual": -0.7573,
+    "mean_recon": -1.2973
+   }
+  },
+  "ttm_table": {
+   "2023-10": {
+    "endpoints_old_to_new": [
+     "2021-H1",
+     "2021-H2",
+     "2022-H1",
+     "2022-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.170207,
+     0.147355,
+     0.149932,
+     0.159412
+    ],
+    "r_ttm_new_to_old": [
+     0.159412,
+     0.149932,
+     0.147355,
+     0.170207
+    ],
+    "sma4": 0.15672678261926304
+   },
+   "2024-04": {
+    "endpoints_old_to_new": [
+     "2021-H2",
+     "2022-H1",
+     "2022-H2",
+     "2023-H1"
+    ],
+    "r_ttm_old_to_new": [
+     0.147355,
+     0.149932,
+     0.159412,
+     0.154001
+    ],
+    "r_ttm_new_to_old": [
+     0.154001,
+     0.159412,
+     0.149932,
+     0.147355
+    ],
+    "sma4": 0.15267518502293095
+   },
+   "2024-10": {
+    "endpoints_old_to_new": [
+     "2022-H1",
+     "2022-H2",
+     "2023-H1",
+     "2023-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.149932,
+     0.159412,
+     0.153836,
+     0.148252
+    ],
+    "r_ttm_new_to_old": [
+     0.148252,
+     0.153836,
+     0.159412,
+     0.149932
+    ],
+    "sma4": 0.15285834122222708
+   },
+   "2025-04": {
+    "endpoints_old_to_new": [
+     "2022-H2",
+     "2023-H1",
+     "2023-H2",
+     "2024-H1"
+    ],
+    "r_ttm_old_to_new": [
+     0.159412,
+     0.153836,
+     0.148252,
+     0.137196
+    ],
+    "r_ttm_new_to_old": [
+     0.137196,
+     0.148252,
+     0.153836,
+     0.159412
+    ],
+    "sma4": 0.1496742256754286
+   },
+   "2025-10": {
+    "endpoints_old_to_new": [
+     "2023-H1",
+     "2023-H2",
+     "2024-H1",
+     "2024-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.153836,
+     0.148252,
+     0.137196,
+     0.115953
+    ],
+    "r_ttm_new_to_old": [
+     0.115953,
+     0.137196,
+     0.148252,
+     0.153836
+    ],
+    "sma4": 0.13880936350234993
+   },
+   "2026-04": {
+    "endpoints_old_to_new": [
+     "2023-H2",
+     "2024-H1",
+     "2024-H2",
+     "2025-H1"
+    ],
+    "r_ttm_old_to_new": [
+     0.148252,
+     0.137196,
+     0.115953,
+     0.112923
+    ],
+    "r_ttm_new_to_old": [
+     0.112923,
+     0.115953,
+     0.137196,
+     0.148252
+    ],
+    "sma4": 0.12858097010329736
+   },
+   "2026-10": {
+    "endpoints_old_to_new": [
+     "2024-H1",
+     "2024-H2",
+     "2025-H1",
+     "2025-H2"
+    ],
+    "r_ttm_old_to_new": [
+     0.137196,
+     0.115953,
+     0.112923,
+     0.09997
+    ],
+    "r_ttm_new_to_old": [
+     0.09997,
+     0.112923,
+     0.115953,
+     0.137196
+    ],
+    "sma4": 0.11651029923346434
+   }
+  },
+  "formula_details": {
+   "2023-10": {
+    "t4_new_to_old": [
+     0.159412,
+     0.149932,
+     0.147355,
+     0.170207
+    ],
+    "numerator_T_H_plus_T_H-2": 0.306767,
+    "denominator_T_H-1_plus_T_H-3": 0.320139,
+    "rel_official": 0.958231
+   },
+   "2024-04": {
+    "t4_new_to_old": [
+     0.154001,
+     0.159412,
+     0.149932,
+     0.147355
+    ],
+    "numerator_T_H_plus_T_H-2": 0.303933,
+    "denominator_T_H-1_plus_T_H-3": 0.306767,
+    "rel_official": 0.990762
+   },
+   "2024-10": {
+    "t4_new_to_old": [
+     0.148252,
+     0.153836,
+     0.159412,
+     0.149932
+    ],
+    "numerator_T_H_plus_T_H-2": 0.307664,
+    "denominator_T_H-1_plus_T_H-3": 0.303768,
+    "rel_official": 1.012826
+   },
+   "2025-04": {
+    "t4_new_to_old": [
+     0.137196,
+     0.148252,
+     0.153836,
+     0.159412
+    ],
+    "numerator_T_H_plus_T_H-2": 0.291032,
+    "denominator_T_H-1_plus_T_H-3": 0.307664,
+    "rel_official": 0.945941
+   },
+   "2025-10": {
+    "t4_new_to_old": [
+     0.115953,
+     0.137196,
+     0.148252,
+     0.153836
+    ],
+    "numerator_T_H_plus_T_H-2": 0.264205,
+    "denominator_T_H-1_plus_T_H-3": 0.291032,
+    "rel_official": 0.907821
+   },
+   "2026-04": {
+    "t4_new_to_old": [
+     0.112923,
+     0.115953,
+     0.137196,
+     0.148252
+    ],
+    "numerator_T_H_plus_T_H-2": 0.250119,
+    "denominator_T_H-1_plus_T_H-3": 0.264205,
+    "rel_official": 0.946685
+   },
+   "2026-10": {
+    "t4_new_to_old": [
+     0.09997,
+     0.112923,
+     0.115953,
+     0.137196
+    ],
+    "numerator_T_H_plus_T_H-2": 0.215923,
+    "denominator_T_H-1_plus_T_H-3": 0.250119,
+    "rel_official": 0.863281
+   }
+  },
+  "migration_window": {
+   "plain_L_H": 0.958231,
+   "plain_L_H_cum_pct": -4.1769,
+   "r_fy2020": 0.208506,
+   "r_fy2021": 0.147355,
+   "r_fy2022": 0.159412,
+   "corrected_relative": 1.040913,
+   "corrected_relative_alt_derivation": 1.040913,
+   "two_derivations_agree": true,
+   "corrected_cum_pct": 4.0913
+  },
+  "formula_effect_vs_wave50": {
+   "2024-04": {
+    "rel_official": 0.990762,
+    "rel_wave50_simple_avg": 0.974149,
+    "rel_diff": 0.016613,
+    "cum_official_pct": -0.9238,
+    "cum_wave50_pct": -2.5851,
+    "cum_diff_pp": 1.6613,
+    "sma4_recomputed": 0.152675,
+    "sma4_wave50_json": 0.152675,
+    "sma4_match": true
+   },
+   "2024-10": {
+    "rel_official": 1.012826,
+    "rel_wave50_simple_avg": 1.0012,
+    "rel_diff": 0.011626,
+    "cum_official_pct": 1.2826,
+    "cum_wave50_pct": 0.12,
+    "cum_diff_pp": 1.1626,
+    "sma4_recomputed": 0.152858,
+    "sma4_wave50_json": 0.152858,
+    "sma4_match": true
+   },
+   "2025-04": {
+    "rel_official": 0.945941,
+    "rel_wave50_simple_avg": 0.97917,
+    "rel_diff": -0.033229,
+    "cum_official_pct": -5.4059,
+    "cum_wave50_pct": -2.083,
+    "cum_diff_pp": -3.3229,
+    "sma4_recomputed": 0.149674,
+    "sma4_wave50_json": 0.149674,
+    "sma4_match": true
+   },
+   "2025-10": {
+    "rel_official": 0.907821,
+    "rel_wave50_simple_avg": 0.92741,
+    "rel_diff": -0.019589,
+    "cum_official_pct": -9.2179,
+    "cum_wave50_pct": -7.259,
+    "cum_diff_pp": -1.9589,
+    "sma4_recomputed": 0.138809,
+    "sma4_wave50_json": 0.138809,
+    "sma4_match": true
+   },
+   "2026-04": {
+    "rel_official": 0.946685,
+    "rel_wave50_simple_avg": 0.926313,
+    "rel_diff": 0.020372,
+    "cum_official_pct": -5.3315,
+    "cum_wave50_pct": -7.3687,
+    "cum_diff_pp": 2.0372,
+    "sma4_recomputed": 0.128581,
+    "sma4_wave50_json": 0.128581,
+    "sma4_match": true
+   },
+   "2026-10": {
+    "rel_official": 0.863281,
+    "rel_wave50_simple_avg": 0.906124,
+    "rel_diff": -0.042843,
+    "cum_official_pct": -13.6719,
+    "cum_wave50_pct": -9.3876,
+    "cum_diff_pp": -4.2843,
+    "sma4_recomputed": 0.11651,
+    "sma4_wave50_json": 0.11651,
+    "sma4_match": true
+   }
+  },
+  "notes": [
+   "公式式 L_H=(T_H+T_{H-2})/(T_{H-1}+T_{H-3}) を定義として固定。第50弾と同一の入力で式だけを変更。",
+   "移行窓 (2023-10) の主表の relative は移行補正込み ((R_FY2022+R_FY2021)/2)/R_FY2021。素の L_H は参照として併記。",
+   "主表は更新別の6か月累積。月次相関・RMSE は補助。診断であり締切前の予測性能ではない。"
+  ]
+ },
+ "exp2_0165": {
+  "label": "EXP2-0165 完全形 (公式式 L_H × 同時点 CPIMEDNS)",
+  "rel_re_only": {
+   "2023-10": 1.040913,
+   "2024-04": 0.990762,
+   "2024-10": 1.012826,
+   "2025-04": 0.945941,
+   "2025-10": 0.907821,
+   "2026-04": 0.946685,
+   "2026-10": 0.863281
+  },
+  "windows": [
+   {
+    "update": "2023-10",
+    "months": [
+     "2023-10",
+     "2023-11",
+     "2023-12",
+     "2024-01",
+     "2024-02",
+     "2024-03"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 6.4137,
+    "recon_cum_full_pct": 6.2747,
+    "recon_cum_k_pct": 6.2747,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     1.0804,
+     1.0904,
+     1.0632,
+     1.4269,
+     0.4339,
+     1.1566
+    ],
+    "monthly_recon_pct": [
+     0.9149,
+     1.0381,
+     0.9836,
+     1.349,
+     0.6743,
+     1.1581
+    ],
+    "monthly_g_pct": [
+     0.24269233504303767,
+     0.36506706538466105,
+     0.31099971183592423,
+     0.6739116687895841,
+     0.003768742765353217,
+     0.48435492322820295
+    ]
+   },
+   {
+    "update": "2024-04",
+    "months": [
+     "2024-04",
+     "2024-05",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 0.9998,
+    "recon_cum_full_pct": 0.1964,
+    "recon_cum_k_pct": 0.1964,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     0.2934,
+     0.5353,
+     0.1061,
+     -0.4413,
+     0.1428,
+     0.3622
+    ],
+    "monthly_recon_pct": [
+     0.1445,
+     0.3143,
+     0.0316,
+     -0.3775,
+     -0.0894,
+     0.1743
+    ],
+    "monthly_g_pct": [
+     0.29949904899675417,
+     0.4695412491186213,
+     0.18644251031016967,
+     -0.22324390015231454,
+     0.0652437154168517,
+     0.32937224378859487
+    ]
+   },
+   {
+    "update": "2024-10",
+    "months": [
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0872,
+    "recon_cum_full_pct": 2.7981,
+    "recon_cum_k_pct": 2.7981,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     0.4849,
+     0.1796,
+     -0.0118,
+     0.7399,
+     0.2892,
+     0.3891
+    ],
+    "monthly_recon_pct": [
+     0.4965,
+     0.372,
+     0.2859,
+     0.6898,
+     0.4616,
+     0.4607
+    ],
+    "monthly_g_pct": [
+     0.2832591043785193,
+     0.15901526757884366,
+     0.07313989939745635,
+     0.4761160177023882,
+     0.2484704467047516,
+     0.24750575594780777
+    ]
+   },
+   {
+    "update": "2025-04",
+    "months": [
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0861,
+    "recon_cum_full_pct": -3.7405,
+    "recon_cum_k_pct": -3.7405,
+    "sign_match_k": false,
+    "monthly_actual_pct": [
+     0.432,
+     0.2276,
+     0.5912,
+     0.4421,
+     0.1248,
+     0.2513
+    ],
+    "monthly_recon_pct": [
+     -0.5343,
+     -0.7053,
+     -0.4546,
+     -0.4312,
+     -0.9188,
+     -0.7552
+    ],
+    "monthly_g_pct": [
+     0.39130805461262685,
+     0.21872205314494853,
+     0.4717682663207823,
+     0.4953715975476003,
+     0.0032542270696822584,
+     0.1683579533290347
+    ]
+   },
+   {
+    "update": "2025-10",
+    "months": [
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03"
+    ],
+    "n_observed": 4,
+    "actual_cum_pct": -4.522,
+    "recon_cum_full_pct": null,
+    "recon_cum_k_pct": -5.1106,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     null,
+     null,
+     -1.0791,
+     -0.9788,
+     -1.1157,
+     -1.4267
+    ],
+    "monthly_recon_pct": [
+     null,
+     null,
+     -1.2742,
+     -1.0919,
+     -1.1947,
+     -1.6499
+    ],
+    "monthly_g_pct": [
+     null,
+     null,
+     0.32996532886317986,
+     0.5152058098183643,
+     0.4107298079024879,
+     -0.051806214383232074
+    ]
+   },
+   {
+    "update": "2026-04",
+    "months": [
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": -1.8668,
+    "recon_cum_full_pct": -5.1133,
+    "recon_cum_k_pct": -5.1133,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     -0.4123,
+     -0.1093,
+     -0.463,
+     -0.1871,
+     -0.4704,
+     -0.2389
+    ],
+    "monthly_recon_pct": [
+     -1.0136,
+     -0.6447,
+     -0.9907,
+     -0.7366,
+     -1.0388,
+     -0.8007
+    ],
+    "monthly_g_pct": [
+     -0.10552334514069006,
+     0.2667067797269107,
+     -0.08242883559578251,
+     0.173935048502738,
+     -0.13102473807681259,
+     0.10927432070324539
+    ]
+   },
+   {
+    "update": "2026-10",
+    "months": [
+     "2026-10",
+     "2026-11",
+     "2026-12",
+     "2027-01",
+     "2027-02",
+     "2027-03"
+    ],
+    "n_observed": 1,
+    "actual_cum_pct": -1.8487,
+    "recon_cum_full_pct": null,
+    "recon_cum_k_pct": -2.122,
+    "sign_match_k": true,
+    "monthly_actual_pct": [
+     -1.8487,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "monthly_recon_pct": [
+     -2.122,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "monthly_g_pct": [
+     0.3059036369853718,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  ],
+  "monthly_stats": {
+   "all35": {
+    "label": "all (2023-10〜2026-10, 観測35か月)",
+    "n": 35,
+    "corr": 0.8924,
+    "rmse_recon": 0.4853,
+    "rmse_naive0": 0.7411,
+    "rmse_naive_persist": 0.9042,
+    "bias_recon": -0.2953,
+    "mean_actual": 0.0874,
+    "mean_recon": -0.2079
+   },
+   "all29": {
+    "label": "all29 (2024-04〜2026-10, 観測29か月)",
+    "n": 29,
+    "corr": 0.8287,
+    "rmse_recon": 0.5299,
+    "rmse_naive0": 0.6479,
+    "rmse_naive_persist": 0.8623,
+    "bias_recon": -0.3518,
+    "mean_actual": -0.11,
+    "mean_recon": -0.4618
+   },
+   "dev": {
+    "label": "DEV",
+    "n": 18,
+    "corr": 0.288,
+    "rmse_recon": 0.5819,
+    "rmse_naive0": 0.3831,
+    "rmse_naive_persist": 0.5695,
+    "bias_recon": -0.3319,
+    "mean_actual": 0.2855,
+    "mean_recon": -0.0464
+   },
+   "oos": {
+    "label": "OOS",
+    "n": 11,
+    "corr": 0.9536,
+    "rmse_recon": 0.4316,
+    "rmse_naive0": 0.9308,
+    "rmse_naive_persist": 1.1957,
+    "bias_recon": -0.3844,
+    "mean_actual": -0.7573,
+    "mean_recon": -1.1416
+   }
+  },
+  "g_source": "sam_firstrel.csv (mom_nsa_cpimedns_fr) + results_p2_wave51.json の ALFRED 取得値 (2023-10〜2024-02)。2025-10・2025-11 は CPI 未公表のため g なし。",
+  "notes": [
+   "m_full(t)=(1+m_RE(t))×(1+g_nsa(t))-1 (第49弾の式と同一)。",
+   "CPIMEDNS は予測対象の医療保険自体を含む医療全体の指数であり、BLS の公式の医療給付因子とは一致しない。",
+   "同時点版は診断専用。origin 時点で入手不可のため予測特徴量としての有効性とは混同しない。"
+  ]
+ },
+ "exp2_0166": {
+  "label": "EXP2-0166 照合目標の独立検証",
+  "unit_checks": {
+   "bls_worked_example_relative": 1.103457055427,
+   "bls_worked_example_expected": 1.10345705542746,
+   "bls_example_match": true,
+   "transition_appendix_example": 0.8125,
+   "transition_appendix_expected": 0.8125,
+   "transition_example_match": true
+  },
+  "target_a_apr2024": {
+   "published_rounded_inputs": {
+    "R21": 0.147355,
+    "R22": 0.159412,
+    "avg4_text_PHASE2md": 0.155376
+   },
+   "from_text_inputs_relative": 1.025981,
+   "from_text_inputs_sixmonth_pct": 2.5981,
+   "rounding_bound_sixmonth_pct": [
+    2.5968,
+    2.5994
+   ],
+   "user_target_sixmonth_pct": 2.6,
+   "user_arithmetic_results_value": 2.5980630250320047,
+   "text_inputs_reproduce_user_target": true,
+   "own_ttm_table": {
+    "t4_new_to_old": [
+     0.154001,
+     0.159412,
+     0.149932,
+     0.147355
+    ],
+    "avg4_own": 0.152675
+   },
+   "from_own_inputs_relative": 0.990762,
+   "from_own_inputs_sixmonth_pct": -0.9238,
+   "from_own_inputs_via_avg_relative": 0.990764,
+   "own_vs_text_avg4_diff": -0.002701,
+   "text_avg4_matches_own": false,
+   "actual_sixmonth_pct_fr_health": 0.9998,
+   "actual_sixmonth_pct_levels": 0.9998,
+   "wave50_simple_avg_sixmonth_pct": -2.5851
+  },
+  "target_b_migration": {
+   "corrected_relative": 1.040911,
+   "corrected_re_only_sixmonth_pct": 4.0911,
+   "medical_proxy_monthly_pct": [
+    0.2427,
+    0.3651,
+    0.311,
+    0.6739,
+    0.0038,
+    0.4844
+   ],
+   "medical_proxy_factor": 1.020976,
+   "corrected_plus_proxy_sixmonth_pct": 6.2746,
+   "user_target_sixmonth_pct": 6.2747,
+   "user_arithmetic_results_value": 6.2746892168131785,
+   "reproduces_user_target": true,
+   "actual_sixmonth_pct_fr_health": 6.4137,
+   "actual_sixmonth_pct_levels": 6.4137,
+   "gap_to_actual_pp": -0.1392,
+   "wave51_annual_plus_proxy_sixmonth_pct": 10.4518
+  },
+  "notes": [
+   "(i) 公表された丸め済み入力からの再計算はユーザーの算術を再現する。",
+   "(ii) 自前の TTM 表からの組み直しは一次データ (NAIC 集計・run_p2_wave50.py) に基づく。",
+   "(i) と (ii) が一致しない場合、一次データに整合する (ii) を正とする。"
+  ]
+ }
+}
