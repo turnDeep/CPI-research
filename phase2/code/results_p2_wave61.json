@@ -7,7 +7,7 @@
   "core": "EXP2-0027",
   "core_oos": 0.1497
  },
- "note": "All diagnostic (stage 4 of revision 6). Regime rule |sx|>=2.0pp fixed before running; not tuned to the 9 sharp months. sx = mh0__mom_l1 surprise, same definition as waves 59/60. alpha 0.02 is a structural scale (used cars ~2% of core, approximate); 0.01 is a pre-fixed sensitivity. No adoption decision in this wave.",
+ "note": "All diagnostic (stage 4 of revision 6). Regime rule |sx|>=2.0pp fixed before running; not tuned to the 9 sharp months. sx = mh0__mom_l1 surprise, same definition as waves 59/60. alpha 0.02 is an assumed correction scale (a fixed diagnostic coefficient; explanation corrected by revision 8: it is not derived from the used-car share, whose within-core relative importance is about 3.45% per BLS Dec 2025 relative importance, 2.759/79.919); 0.01 is a pre-fixed sensitivity. No adoption decision in this wave.",
  "regime_rule": {
   "threshold_pp": 2.0,
   "n_fired_oos": 34,

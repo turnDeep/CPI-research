@@ -107,7 +107,9 @@ out = {"wave": 61, "date": "2026-11-15",
        "note": ("All diagnostic (stage 4 of revision 6). Regime rule |sx|>=2.0pp "
                 "fixed before running; not tuned to the 9 sharp months. "
                 "sx = mh0__mom_l1 surprise, same definition as waves 59/60. "
-                "alpha 0.02 is a structural scale (used cars ~2% of core, approximate); "
+                "alpha 0.02 is an assumed correction scale (fixed diagnostic coefficient; "
+                "explanation corrected by revision 8: not derived from the used-car share, "
+                "whose within-core relative importance is about 3.45% per BLS Dec 2025); "
                 "0.01 is a pre-fixed sensitivity. No adoption decision in this wave."),
        "regime_rule": {"threshold_pp": THRESH,
                        "n_fired_oos": int(base["regime"].sum()),
