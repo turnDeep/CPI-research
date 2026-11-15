@@ -1,0 +1,79 @@
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave68.py:103: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  j = pd.concat([df[f"{name}_mom_l1_recomputed"].rename("re"),
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave68.py:103: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  j = pd.concat([df[f"{name}_mom_l1_recomputed"].rename("re"),
+{
+ "checks": {
+  "gate_oos_air_matches_15": true,
+  "gate_oos_air_months": [
+   "2020-03",
+   "2020-06",
+   "2020-07",
+   "2020-08",
+   "2021-03",
+   "2021-08",
+   "2021-10",
+   "2022-09",
+   "2022-11",
+   "2023-09",
+   "2024-04",
+   "2024-07",
+   "2024-12",
+   "2025-08",
+   "2026-08"
+  ],
+  "gate_oos_hotel_matches_15": true,
+  "gate_all_air_vs_r2": {
+   "r2_n": 52,
+   "ours_n": 52,
+   "equal": true
+  },
+  "gate_all_hotel_vs_r2_equal": true,
+  "mom_l1_maxdiff_air": 0.0,
+  "mom_l1_n_air": 127,
+  "mom_l1_maxdiff_hotel": 0.0,
+  "mom_l1_n_hotel": 127,
+  "pass": true
+ },
+ "n_months": 130,
+ "gate_on_total_air": 52,
+ "gate_on_total_hotel": 52
+}
+{
+ "b0_repro_maxdiff_vs_wave43": 0.0,
+ "b0_repro_n": 78,
+ "n_eval": 78,
+ "item_rmse_all": {
+  "b0": 4.392586627643021,
+  "b1": 4.500305557863574
+ },
+ "n_on": 15,
+ "item_rmse_on15": {
+  "b0": 5.336792981642071,
+  "b1": 5.784687550716063
+ },
+ "item_paired_t_on15": -0.5990829983321811,
+ "b1_differs_months": 15,
+ "pass": true
+}
+{
+ "n_months": 78,
+ "on15": {
+  "n": 15,
+  "base_rmse": 0.14609706348496954,
+  "corrected_rmse": 0.16568462497622413,
+  "delta_mse": 0.006107042994580803,
+  "paired_t": -0.8906796612073101
+ },
+ "all": {
+  "n": 78,
+  "base_rmse": 0.1497227502092502,
+  "corrected_rmse": 0.15359470458102786,
+  "delta_mse": 0.0011744313451116932,
+  "paired_t": -0.8957432719289271
+ },
+ "beta_nonzero_months": 58,
+ "beta_last": -0.01539320433609953,
+ "z_nonzero_months": 9
+}
+WAVE68 DONE
