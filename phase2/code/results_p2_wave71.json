@@ -1,0 +1,41 @@
+{
+ "wave": 71,
+ "experiment": "EXP2-0216",
+ "diagnostic": true,
+ "task_window_jst": "2026-11-16 08:05-08:31",
+ "routes": {
+  "serff": "SERFF Filing Access state portals (filingaccess.serff.com/sfa/home/<state>); Filing Summary screens carry NO effective dates or rate fields; values live in attachment PDFs (Change Sheet = dates, Filing Memo / Cover Letter = rate %). Download Zip available.",
+  "warff_ca": "CA WARFF package PDF (full SERFF PDF Pipeline) carries Filing at a Glance / Disposition / Company Rate Information with structured effective dates (new/renewal), indicated/impact %, premium change, policyholders, max/min."
+ },
+ "sample": {
+  "filings_listed": 17,
+  "states": [
+   "TX",
+   "OH",
+   "CA"
+  ],
+  "insurers": [
+   "State Farm",
+   "GEICO",
+   "Progressive",
+   "Allstate"
+  ],
+  "pdfs_read": 9,
+  "with_effective_dates": 7,
+  "with_rate_pct": 5,
+  "with_both_dates_and_rate": 3,
+  "ca_rate_filing_with_all_structured_fields": 1
+ },
+ "success_bar_prefixed": "no login/payment, >=2 states, >=3 insurers, >=15 filings with new/renewal effective dates AND rate % in structured form",
+ "success_bar_assessment": "NOT met as literally stated for the combined item (only 3 of 17 listed filings had both dates and rate % actually read, because only 9 attachment PDFs were opened). Feasibility of extraction itself is confirmed: the location of each field is now known per route, and CA WARFF yields all fields structured from a single package. SERFF states require reading 1-3 attachment PDFs per filing.",
+ "history_depth": "Same extractable format confirmed back to 2019 on both routes (OH GEICO 2019-02 filing; WARFF GEICO list includes 2019 filings; prior revision reference to 2018). TX portal states filings submitted after 2014-04-13 only.",
+ "effort": "SERFF: search -> summary -> open 1-3 PDFs per filing (Change Sheet for dates, Memo/Cover Letter for %); formats vary (full 'New Business/Renewals', abbreviated 'NB/RNLS', single date). WARFF: company-name search (Line Code filter unreliable), package generation takes ~2 min per filing, one retrieval error observed (23-1820-B). No login, payment, CAPTCHA or session timeout encountered.",
+ "cautions": [
+  "Withdrawn filings: requested effective dates must never be treated as effective dates; ledger must always carry disposition Status (CA 22-1871).",
+  "WARFF list row and downloaded package can disagree on company / SERFF number (22-1871); trust the package header and record the discrepancy.",
+  "0.0% overall filings can be factor reallocations (Allstate ALSE-134289559); distinguish from base-rate changes.",
+  "Some SERFF exhibits are REDACTED (trade secret); one TX filing was not viewable (unauthorized).",
+  "Allstate Filing Memo contained no effective dates: document hit/miss is company-dependent."
+ ],
+ "verdict": "Extraction is feasible without login/payment. CA WARFF is the strongest route (all fields structured in the package header pages). SERFF states are feasible but need per-filing PDF reading. The pre-fixed combined bar (15 filings with both dates and rate %) was not demonstrated within this sample; ledger construction at scale is possible but is a document-processing task, not a screen scrape. Diagnostic only; benchmarks unchanged. Whether to build the full ledger (which states/insurers/years) is a separate pre-registration and awaits the user's instruction."
+}
