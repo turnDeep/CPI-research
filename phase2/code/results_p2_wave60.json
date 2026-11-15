@@ -7,7 +7,7 @@
   "core": "EXP2-0027",
   "core_oos": 0.1497
  },
- "note": "All diagnostic (stage 3 of revision 6). Proxy values are pre-deadline only (deadline-vintage PPI lags, release-gated Manheim, lagged ZORI). Surprise = value - trailing 12m mean (past only), same definition as wave 59.",
+ "note": "All diagnostic (stage 3 of revision 6; wording corrected by revision 7). Vintage positions differ by proxy: PPI = deadline-vintage lag1 (values as published by each origin). Manheim and ZORI = current-vintage values with release-timing gating only; later revisions of the values are not managed, so as-of-value predictability for Manheim/ZORI is untested by this wave. Surprise = value - trailing 12m mean (past only), same definition as wave 59.",
  "reference_wave59_realised_corr": {
   "air": 0.448,
   "lodg": 0.33,
