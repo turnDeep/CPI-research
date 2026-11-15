@@ -1,0 +1,9 @@
+(i) PPI gate triple agreement OK: 15 months
+(ii) benchmarks reproduced: 0027 core 0.149723 / 0020 = W6_bu_goodsalpha (EXP2-0020) 0.173196
+(iii) wave9 EXP2-0030/0031 reproduced: {'headline': (0.2174, 0.2208), 'core': (0.2148, 0.2078)}
+(iv) wave60 PPI lag1 surprise corr reproduced: air 0.194 (n=78), hotel -0.072 (n=78)
+(v) wave65 shelter reproduced: {'base': (0.1325, 0.137), 'gap': (0.134, 0.1371), 'dist6': (0.1346, 0.1387)}
+(vi) Manheim: rule margin min 2.0 days; actual dates: ['2023-06', '2024-06', '2024-08'] ; violations 0
+(vii) ZORI construction verified on 140 months (M-1 only)
+(viii) user audit copies match ZIP originals; status counts recorded
+SAVED results_p2_wave67.json

@@ -1,0 +1,220 @@
+{
+ "wave": 67,
+ "experiment": "EXP2-0199",
+ "diagnostic": true,
+ "checks": {
+  "ppi_gate_triple": {
+   "user_audit_released_oos": [
+    "2020-03",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2021-03",
+    "2021-08",
+    "2021-10",
+    "2022-09",
+    "2022-11",
+    "2023-09",
+    "2024-04",
+    "2024-07",
+    "2024-12",
+    "2025-08",
+    "2026-08"
+   ],
+   "wave9_gated_oos": [
+    "2020-03",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2021-03",
+    "2021-08",
+    "2021-10",
+    "2022-09",
+    "2022-11",
+    "2023-09",
+    "2024-04",
+    "2024-07",
+    "2024-12",
+    "2025-08",
+    "2026-08"
+   ],
+   "r2_gate_oos": {
+    "ppi_air": [
+     "2020-03",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2021-03",
+     "2021-08",
+     "2021-10",
+     "2022-09",
+     "2022-11",
+     "2023-09",
+     "2024-04",
+     "2024-07",
+     "2024-12",
+     "2025-08",
+     "2026-08"
+    ],
+    "ppi_lodging": [
+     "2020-03",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2021-03",
+     "2021-08",
+     "2021-10",
+     "2022-09",
+     "2022-11",
+     "2023-09",
+     "2024-04",
+     "2024-07",
+     "2024-12",
+     "2025-08",
+     "2026-08"
+    ],
+    "ppi_coregoods": [
+     "2020-03",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2021-03",
+     "2021-08",
+     "2021-10",
+     "2022-09",
+     "2022-11",
+     "2023-09",
+     "2024-04",
+     "2024-07",
+     "2024-12",
+     "2025-08",
+     "2026-08"
+    ]
+   },
+   "all_equal": true,
+   "n": 15
+  },
+  "benchmark_0027_core_rmse": {
+   "recomputed": 0.1497227502092502,
+   "published": 0.1497227502092502,
+   "match": true
+  },
+  "benchmark_0020": {
+   "arm": "W6_bu_goodsalpha (EXP2-0020)",
+   "headline_rmse": 0.1731956847782269,
+   "core_rmse": 0.1744794896742375
+  },
+  "wave9_recalc": {
+   "headline": {
+    "exp2_0030_rmse": 0.2174440689861699,
+    "exp2_0030_n": 15,
+    "exp2_0030_paired_t_vs_s3": 1.7633524862986047,
+    "exp2_0031_rmse": 0.22084500513774774,
+    "exp2_0031_n": 15,
+    "exp2_0031_paired_t_vs_0027": 1.8635241589325366
+   },
+   "core": {
+    "exp2_0030_rmse": 0.21484799570917784,
+    "exp2_0030_n": 15,
+    "exp2_0030_paired_t_vs_s3": 1.773546706165045,
+    "exp2_0031_rmse": 0.20783526091631144,
+    "exp2_0031_n": 15,
+    "exp2_0031_paired_t_vs_0027": 1.542641450921346
+   }
+  },
+  "wave60_ppi_lag1_corr": {
+   "air": 0.19380050065989224,
+   "air_n": 78,
+   "hotel": -0.07153673764380568,
+   "hotel_n": 78,
+   "published": {
+    "air": 0.194,
+    "hotel": -0.072
+   }
+  },
+  "wave65_shelter_recalc": {
+   "base": {
+    "rmse69": 0.13247007645592154,
+    "n69": 69,
+    "rmse78": 0.13699244230951352,
+    "n78": 78
+   },
+   "gap": {
+    "rmse69": 0.13403230304411917,
+    "n69": 69,
+    "rmse78": 0.13706361122053448,
+    "n78": 78
+   },
+   "dist6": {
+    "rmse69": 0.13456048311082494,
+    "n69": 69,
+    "rmse78": 0.13865024617251795,
+    "n78": 78
+   }
+  },
+  "manheim": {
+   "rule_margin_min_days": 2.0,
+   "rule_margin_eq2_months": [
+    "2023-06",
+    "2024-08"
+   ],
+   "actual_date_months": [
+    "2023-06",
+    "2024-06",
+    "2024-08"
+   ],
+   "actual_dates": {
+    "2023-06": "2023-07-10",
+    "2024-06": "2024-07-09",
+    "2024-08": "2024-09-09"
+   },
+   "actual_margins": {
+    "2023-06": 2.0,
+    "2024-06": 2.0,
+    "2024-08": 2.0
+   },
+   "violations_all_history": 0,
+   "panel_mh0_nonnull_cal82": 82
+  },
+  "zori_construction": {
+   "months_checked": 140,
+   "definition": "zori__mom[M] == ZORI MoM[M-1] for all checked months; current-month MoM[M] is never used"
+  },
+  "user_audit_copies_match_zip": {
+   "availability_monthly_82.csv": true,
+   "availability_evidence_1148.csv": true
+  },
+  "user_audit_status_counts": {
+   "PPI_air": {
+    "NOT_RELEASED": 66,
+    "RELEASED": 15,
+    "NO_ORIGIN": 1
+   },
+   "ZORI": {
+    "FOUND_REPORT_AFTER_ORIGIN_EARLIER_PUBLICATION_UNKNOWN": 38,
+    "DATED_REPORT_BEFORE_ORIGIN": 24,
+    "UNKNOWN": 15,
+    "SAME_DAY_TIME_UNKNOWN": 4,
+    "NO_ORIGIN": 1
+   },
+   "Manheim": {
+    "RULE_ONLY_BEFORE_ORIGIN": 78,
+    "REPO_ACTUAL_DATE_BEFORE_ORIGIN": 3,
+    "NO_ORIGIN": 1
+   },
+   "JDP": {
+    "UNKNOWN": 81,
+    "NO_ORIGIN": 1
+   },
+   "TSA": {
+    "REPO_DAILY_PUBLICATION_RULE_ONLY": 81,
+    "NO_ORIGIN": 1
+   },
+   "NAIC": {
+    "PERIOD_MAPPING_UNRESOLVED": 81,
+    "NO_ORIGIN": 1
+   }
+  },
+  "conclusion": "再計算した全項目が公表値と一致した。数値の誤りは見つからなかった。訂正は文言と対応表に限る (改訂12)。比較基準は据え置き。"
+ }
+}
