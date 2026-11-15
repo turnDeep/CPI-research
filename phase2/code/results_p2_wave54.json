@@ -1,0 +1,500 @@
+{
+ "wave": 54,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0167": {
+  "origins": {
+   "2023-10": "2023-11-13",
+   "2024-04": "2024-05-14",
+   "2024-10": "2024-11-12",
+   "2025-04": "2025-05-12",
+   "2025-10": "2025-11-12",
+   "2026-04": "2026-05-11",
+   "2026-10": "2026-11-09"
+  },
+  "pdf_creation_dates": {
+   "2023 mid-year": "Tue Oct 17 10:19:54 2023 UTC",
+   "2024 annual": "Wed May 28 14:08:25 2025 UTC",
+   "2025 annual": "Thu May 21 20:05:13 2026 UTC",
+   "2026 mid-year": "Wed Oct 14 15:35:01 2026 UTC"
+  },
+  "fetch_attempts": [
+   {
+    "file": "2022 annual",
+    "url": "content.naic.org/sites/default/files/2022-annual-health-industry-commentary.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "fetched": false
+   },
+   {
+    "file": "2023 annual",
+    "url": "content.naic.org/sites/default/files/2023-annual-health-industry-commentary.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "fetched": false
+   },
+   {
+    "file": "2025 mid-year (hyphen)",
+    "url": "content.naic.org/sites/default/files/health-2025-mid-year-industry-report.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "fetched": false
+   },
+   {
+    "file": "2025 mid-year (no hyphen)",
+    "url": "content.naic.org/sites/default/files/health-2025mid-year-industry-report.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "fetched": false
+   },
+   {
+    "file": "2025 mid-year (inline-files)",
+    "url": "content.naic.org/sites/default/files/inline-files/Health%202025%20Mid-Year%20Industry%20Report.pdf",
+    "availability_status": 200,
+    "n_snapshots": 0,
+    "cdx_status": 200,
+    "n_cdx_rows": 0,
+    "fetched": false
+   }
+  ],
+  "direct_head_2025my": [
+   {
+    "url": "https://content.naic.org/sites/default/files/health-2025-mid-year-industry-report.pdf",
+    "status": 403
+   },
+   {
+    "url": "https://content.naic.org/sites/default/files/health-2025mid-year-industry-report.pdf",
+    "status": 403
+   }
+  ],
+  "version_audit": {
+   "2023-10": {
+    "FY2021": [
+     "2022 annual (pattern ~2023-05)",
+     2024,
+     "後年版使用"
+    ],
+    "FY2022": [
+     "2022 annual (pattern ~2023-05)",
+     2024,
+     "後年版使用"
+    ]
+   },
+   "2024-04": {
+    "H1 2021": [
+     "2023 mid-year (2023-10-17)",
+     2023,
+     "一致"
+    ],
+    "H1 2022": [
+     "2023 mid-year (2023-10-17)",
+     2023,
+     "一致"
+    ],
+    "H1 2023": [
+     "2023 mid-year (2023-10-17)",
+     2023,
+     "一致"
+    ],
+    "FY2021": [
+     "2022 annual (pattern ~2023-05)",
+     2024,
+     "後年版使用"
+    ],
+    "FY2022": [
+     "2022 annual (pattern ~2023-05)",
+     2024,
+     "後年版使用"
+    ]
+   },
+   "2024-10": {
+    "H1 2023 v2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2022": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2021": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2023,
+     "一致 (値は全版同一)"
+    ],
+    "FY2022": [
+     "2023 annual (pattern ~2024-05-28)",
+     2024,
+     "後年版使用"
+    ],
+    "FY2023": [
+     "2023 annual (pattern ~2024-05-28)",
+     2024,
+     "後年版使用"
+    ]
+   },
+   "2025-04": {
+    "H1 2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2023 v2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2022": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "FY2023": [
+     "2023 annual (pattern ~2024-05-28)",
+     2024,
+     "後年版使用"
+    ],
+    "FY2022": [
+     "2023 annual (pattern ~2024-05-28)",
+     2024,
+     "後年版使用"
+    ]
+   },
+   "2025-10": {
+    "FY2024": [
+     "2024 annual (2025-05-28)",
+     2024,
+     "一致"
+    ],
+    "FY2023": [
+     "2024 annual (2025-05-28)",
+     2024,
+     "一致"
+    ],
+    "FY2022": [
+     "2024 annual (2025-05-28)",
+     2024,
+     "一致"
+    ],
+    "H1 2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2023 v2024": [
+     "2024 mid-year (2024-10-23, 検索) ※2025 MY 版値は未取得だが 2024/2026 MY 版で同一",
+     2024,
+     "一致 (条件付き)"
+    ],
+    "H1 2022": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致 (値は全版同一)"
+    ]
+   },
+   "2026-04": {
+    "H1 2025": [
+     "2025 mid-year (pattern ~2025-10-17)",
+     2026,
+     "後年版使用"
+    ],
+    "FY2024": [
+     "2024 annual (2025-05-28)",
+     2024,
+     "一致"
+    ],
+    "FY2023": [
+     "2024 annual (2025-05-28)",
+     2024,
+     "一致"
+    ],
+    "H1 2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ],
+    "H1 2023 v2024": [
+     "2024 mid-year (2024-10-23, 検索)",
+     2024,
+     "一致"
+    ]
+   },
+   "2026-10": {
+    "FY2025": [
+     "2025 annual (2026-05-21)",
+     2025,
+     "一致"
+    ],
+    "FY2024": [
+     "2025 annual (2026-05-21)",
+     2025,
+     "一致"
+    ],
+    "H1 2026": [
+     "2026 mid-year (2026-10-14)",
+     2026,
+     "一致"
+    ],
+    "H1 2025": [
+     "2026 mid-year (2026-10-14)",
+     2026,
+     "一致"
+    ],
+    "H1 2024": [
+     "2026 mid-year (2026-10-14)",
+     2026,
+     "一致 (値は全版同一)"
+    ]
+   }
+  },
+  "missing_versions": [
+   "2022 annual (FY2021/FY2022)",
+   "2023 annual (FY2021/FY2022/FY2023)",
+   "2025 mid-year (H1 2025)"
+  ],
+  "evidence_note": "否定の判定 (P2-a の 2024 annual 版は 2025-05-28 公表のため 2024-04/2024-10/2025-04 の origin より後) は CreationDate の一次証拠。当時版の特定 (2022/2023 annual・2025 mid-year の公表日) はパターン推定。"
+ },
+ "exp2_0168": {
+  "csv_crosscheck": [
+   {
+    "H1": 2020,
+    "vintage": 2023,
+    "match_csv": true
+   },
+   {
+    "H1": 2021,
+    "vintage": 2023,
+    "match_csv": true
+   },
+   {
+    "H1": 2022,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "H1": 2023,
+    "vintage": 2023,
+    "match_csv": true
+   },
+   {
+    "H1": 2024,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "H1": 2025,
+    "vintage": 2026,
+    "match_csv": true
+   },
+   {
+    "FY": 2020,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "FY": 2021,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "FY": 2022,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "FY": 2023,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "FY": 2024,
+    "vintage": 2024,
+    "match_csv": true
+   },
+   {
+    "FY": 2025,
+    "vintage": 2025,
+    "match_csv": true
+   }
+  ],
+  "rel_p2b": {
+   "2025-10": {
+    "rel_p2b": 0.907821,
+    "rel_p2a": 0.907821,
+    "diff": 0.0,
+    "ttm_new_to_old": [
+     0.115953,
+     0.137196,
+     0.148252,
+     0.153836
+    ]
+   },
+   "2026-10": {
+    "rel_p2b": 0.863281,
+    "rel_p2a": 0.863281,
+    "diff": -0.0,
+    "ttm_new_to_old": [
+     0.09997,
+     0.112923,
+     0.115953,
+     0.137196
+    ]
+   }
+  },
+  "windows_verified": [
+   {
+    "update": "2025-10",
+    "status": "検証済み",
+    "rel_p2b": 0.907821,
+    "rel_p2a": 0.907821,
+    "n_observed": 4,
+    "actual_cum_pct": -4.522,
+    "recon_cum_full_pct": -9.2179,
+    "recon_cum_k_pct": -6.2438,
+    "sign_match_full": true,
+    "monthly_recon_pct": -1.5989
+   },
+   {
+    "update": "2026-10",
+    "status": "検証済み",
+    "rel_p2b": 0.863281,
+    "rel_p2a": 0.863281,
+    "n_observed": 1,
+    "actual_cum_pct": -1.8487,
+    "recon_cum_full_pct": -13.6719,
+    "recon_cum_k_pct": -2.4205,
+    "sign_match_full": true,
+    "monthly_recon_pct": -2.4205
+   }
+  ],
+  "windows_unverified": [
+   {
+    "update": "2023-10",
+    "status": "未検証",
+    "reason": "FY2021/FY2022 は 2022 annual 版の値が必要だが未取得 (P2-a は 2024 annual 版を使用)"
+   },
+   {
+    "update": "2024-04",
+    "status": "未検証",
+    "reason": "FY2021/FY2022 は 2022 annual 版の値が必要だが未取得 (P2-a は 2024 annual 版を使用)"
+   },
+   {
+    "update": "2024-10",
+    "status": "未検証",
+    "reason": "FY2022/FY2023 は 2023 annual 版の値が必要だが未取得 (P2-a は 2024 annual 版を使用)"
+   },
+   {
+    "update": "2025-04",
+    "status": "未検証",
+    "reason": "FY2022/FY2023 は 2023 annual 版の値が必要だが未取得 (P2-a は 2024 annual 版を使用)"
+   },
+   {
+    "update": "2026-04",
+    "status": "未検証",
+    "reason": "H1 2025 は 2025 mid-year 版の値が必要だが未取得 (P2-a は 2026 mid-year 版を使用)"
+   }
+  ],
+  "monthly_verified_only": {
+   "n": 5,
+   "corr": 0.8815,
+   "rmse_recon": 0.499,
+   "rmse_naive0": 1.3282,
+   "bias_recon": -0.4734
+  }
+ },
+ "exp2_0169": {
+  "base_reproduction_diff_vs_wave53": {
+   "2023-10": -0.0,
+   "2024-04": -1e-06,
+   "2024-10": -0.0,
+   "2025-04": -1e-06,
+   "2025-10": 0.0,
+   "2026-04": -2e-06,
+   "2026-10": -0.0
+  },
+  "sensitivity": [
+   {
+    "update": "2023-10",
+    "missing_input": "FY2022",
+    "base_cum_pct": 4.0913,
+    "sign_flip_delta_pp": -1.21,
+    "move_1pp_delta_pp": 0.3
+   },
+   {
+    "update": "2023-10",
+    "missing_input": "FY2021",
+    "base_cum_pct": 4.0913,
+    "sign_flip_delta_pp": 1.21,
+    "move_1pp_delta_pp": -0.27
+   },
+   {
+    "update": "2024-04",
+    "missing_input": "FY2022",
+    "base_cum_pct": -0.9238,
+    "sign_flip_delta_pp": null,
+    "move_1pp_delta_pp": null
+   },
+   {
+    "update": "2024-04",
+    "missing_input": "FY2021",
+    "base_cum_pct": -0.9238,
+    "sign_flip_delta_pp": -4.78,
+    "move_1pp_delta_pp": null
+   },
+   {
+    "update": "2024-10",
+    "missing_input": "FY2023",
+    "base_cum_pct": 1.2826,
+    "sign_flip_delta_pp": -0.39,
+    "move_1pp_delta_pp": 0.31
+   },
+   {
+    "update": "2024-10",
+    "missing_input": "FY2022",
+    "base_cum_pct": 1.2826,
+    "sign_flip_delta_pp": null,
+    "move_1pp_delta_pp": null
+   },
+   {
+    "update": "2025-04",
+    "missing_input": "FY2023",
+    "base_cum_pct": -5.4059,
+    "sign_flip_delta_pp": null,
+    "move_1pp_delta_pp": null
+   },
+   {
+    "update": "2025-04",
+    "missing_input": "FY2022",
+    "base_cum_pct": -5.4059,
+    "sign_flip_delta_pp": null,
+    "move_1pp_delta_pp": null
+   },
+   {
+    "update": "2026-04",
+    "missing_input": "H12025",
+    "base_cum_pct": -5.3315,
+    "sign_flip_delta_pp": 2.68,
+    "move_1pp_delta_pp": 0.51
+   }
+  ],
+  "observed_revision_scale_pp": {
+   "H1 RE ratio 2023->2024 MY": -0.04,
+   "FY RE ratio 2024->2025 annual": 0.0
+  },
+  "note": "必要改定幅は、不足版の値が P2-a の値からどれだけずれれば窓の符号・大きさが変わるかの目安であり、不足版の実際の値の推定ではない。"
+ }
+}
