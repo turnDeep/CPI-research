@@ -1,0 +1,357 @@
+{
+ "wave": 59,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "note": "All diagnostic. Surprises/oracle use realised values (post-hoc); they do not show predictability.",
+ "exp2_0179": {
+  "n": 78,
+  "y_match_maxdiff": 0.0,
+  "bu_agg_identity_maxdiff": 0.0,
+  "rmse_0027": 0.1497227502092502,
+  "rmse_bu0020": 0.1744794896742375,
+  "resid_corr": 0.8566839013019982,
+  "sign_agree": 0.8974358974358975,
+  "paired_t_sqerr_0027_minus_bu": -1.5627050922598733,
+  "by_group_0027": {
+   "all": {
+    "n": 78,
+    "rmse": 0.1497227502092502,
+    "sse": 1.7485183505572792
+   },
+   "sharp": {
+    "n": 9,
+    "rmse": 0.2740096156273013,
+    "sse": 0.6757314251059926
+   },
+   "normal": {
+    "n": 69,
+    "rmse": 0.12469016240563362,
+    "sse": 1.0727869254512867
+   }
+  },
+  "by_group_bu0020": {
+   "all": {
+    "n": 78,
+    "rmse": 0.1744794896742375,
+    "sse": 2.3745612007246226
+   },
+   "sharp": {
+    "n": 9,
+    "rmse": 0.3738947143423343,
+    "sse": 1.2581753167182217
+   },
+   "normal": {
+    "n": 69,
+    "rmse": 0.1271986853914385,
+    "sse": 1.1163858840064005
+   }
+  },
+  "sse_share_sharp_0027": 0.3864594414411646,
+  "sse_share_sharp_bu0020": 0.5298559229950679,
+  "corr_e27_cell_err_goods": 0.6102886230291531,
+  "corr_e27_cell_err_serv": 0.6894837079440793,
+  "corr_e27_cell_err_total": 0.8558079919568391,
+  "corr_e27_cell_err_total_sharp": 0.8404020802680083,
+  "corr_e27_cell_err_total_normal": 0.9287275683621583,
+  "rmse_oracle_cells": 0.012017665587536227,
+  "oracle_note": "EXP2-0074 recheck on the same 78 months: replace BU0020 cell predictions with realised cell MoM, aggregate with saved weights. Post-hoc diagnostic, not attainable accuracy.",
+  "sharp_months": [
+   {
+    "month": "2020-03",
+    "y": -0.103,
+    "e27": 0.0583,
+    "e_bu": -0.2808,
+    "e_oracle": 0.0044,
+    "cell_err_tot": -0.2852
+   },
+   {
+    "month": "2020-04",
+    "y": -0.4475,
+    "e27": -0.045,
+    "e_bu": -0.6147,
+    "e_oracle": -0.0034,
+    "cell_err_tot": -0.6113
+   },
+   {
+    "month": "2020-05",
+    "y": -0.0602,
+    "e27": 0.0455,
+    "e_bu": -0.1102,
+    "e_oracle": 0.0075,
+    "cell_err_tot": -0.1178
+   },
+   {
+    "month": "2020-07",
+    "y": 0.6201,
+    "e27": 0.385,
+    "e_bu": 0.4388,
+    "e_oracle": 0.0085,
+    "cell_err_tot": 0.4303
+   },
+   {
+    "month": "2021-04",
+    "y": 0.9166,
+    "e27": 0.6126,
+    "e_bu": 0.592,
+    "e_oracle": 0.0143,
+    "cell_err_tot": 0.5777
+   },
+   {
+    "month": "2021-07",
+    "y": 0.3286,
+    "e27": -0.2033,
+    "e_bu": -0.2694,
+    "e_oracle": 0.0055,
+    "cell_err_tot": -0.2749
+   },
+   {
+    "month": "2021-10",
+    "y": 0.5992,
+    "e27": 0.0959,
+    "e_bu": 0.2108,
+    "e_oracle": 0.0012,
+    "cell_err_tot": 0.2096
+   },
+   {
+    "month": "2022-07",
+    "y": 0.3129,
+    "e27": -0.2432,
+    "e_bu": -0.2376,
+    "e_oracle": -0.0075,
+    "cell_err_tot": -0.23
+   },
+   {
+    "month": "2022-10",
+    "y": 0.2715,
+    "e27": -0.1874,
+    "e_bu": -0.2698,
+    "e_oracle": -0.0131,
+    "cell_err_tot": -0.2568
+   }
+  ]
+ },
+ "exp2_0180": {
+  "n": 78,
+  "surprise_n": 78,
+  "gap_note": "2025-10/11 are missing in the cell series (shutdown gap); trailing 12m means use available months in the window (min_periods=6).",
+  "weights_mean": {
+   "goods": 0.2530854317417845,
+   "serv": 0.7469145682582157
+  },
+  "corr_e27_ws_g": 0.4750448030365485,
+  "corr_e27_ws_g_sharp": 0.9052905818474725,
+  "corr_e27_ws_g_normal": 0.2570387318315578,
+  "slope_e27_on_ws_g": 0.5595978200680637,
+  "corr_e27_ws_s": 0.6652402186993475,
+  "corr_e27_ws_s_sharp": 0.6169966310306623,
+  "corr_e27_ws_s_normal": 0.7037925647991219,
+  "slope_e27_on_ws_s": 0.7497023529321537,
+  "corr_e27_ws_tot": 0.7411586945209162,
+  "corr_e27_ws_tot_sharp": 0.7958285105745552,
+  "corr_e27_ws_tot_normal": 0.712596397045022,
+  "slope_e27_on_ws_tot": 0.5528761378492695,
+  "sharp_months": [
+   {
+    "month": "2020-03",
+    "e27": 0.0583,
+    "ws_goods": -0.0815,
+    "ws_serv": -0.2198,
+    "ws_total": -0.3013
+   },
+   {
+    "month": "2020-04",
+    "e27": -0.045,
+    "ws_goods": -0.1709,
+    "ws_serv": -0.4468,
+    "ws_total": -0.6177
+   },
+   {
+    "month": "2020-05",
+    "e27": 0.0455,
+    "ws_goods": -0.0379,
+    "ws_serv": -0.1554,
+    "ws_total": -0.1933
+   },
+   {
+    "month": "2020-07",
+    "e27": 0.385,
+    "ws_goods": 0.1879,
+    "ws_serv": 0.3175,
+    "ws_total": 0.5054
+   },
+   {
+    "month": "2021-04",
+    "e27": 0.6126,
+    "ws_goods": 0.4578,
+    "ws_serv": 0.3,
+    "ws_total": 0.7578
+   },
+   {
+    "month": "2021-07",
+    "e27": -0.2033,
+    "ws_goods": -0.0574,
+    "ws_serv": 0.0041,
+    "ws_total": -0.0532
+   },
+   {
+    "month": "2021-10",
+    "e27": 0.0959,
+    "ws_goods": 0.1142,
+    "ws_serv": 0.1525,
+    "ws_total": 0.2667
+   },
+   {
+    "month": "2022-07",
+    "e27": -0.2432,
+    "ws_goods": -0.0881,
+    "ws_serv": -0.0632,
+    "ws_total": -0.1513
+   },
+   {
+    "month": "2022-10",
+    "e27": -0.1874,
+    "ws_goods": -0.2353,
+    "ws_serv": -0.0199,
+    "ws_total": -0.2552
+   }
+  ],
+  "note": "Surprise = realised cell MoM minus trailing 12m mean (past months only). Post-hoc diagnostic using realised values."
+ },
+ "exp2_0181": {
+  "n": 78,
+  "surprise_n": {
+   "shelter": 78,
+   "airfare": 78,
+   "lodging": 78,
+   "health_insurance": 78
+  },
+  "gap_note": "2025-10/11 are missing in firstrel_items.csv (shutdown gap); trailing 12m means use available months in the window (min_periods=6).",
+  "corr_e27_surprise_shelter": 0.3174328347836438,
+  "corr_e27_surprise_shelter_sharp": 0.13441233698987948,
+  "corr_e27_surprise_shelter_normal": 0.3883529297440232,
+  "slope_e27_on_surprise_shelter": 0.3092163139020815,
+  "corr_e27_surprise_airfare": 0.4480044342254826,
+  "corr_e27_surprise_airfare_sharp": 0.7654735852408341,
+  "corr_e27_surprise_airfare_normal": 0.33208531579177125,
+  "slope_e27_on_surprise_airfare": 0.012505066537024531,
+  "corr_e27_surprise_lodging": 0.32950001783553473,
+  "corr_e27_surprise_lodging_sharp": 0.3993267955227453,
+  "corr_e27_surprise_lodging_normal": 0.284503122983214,
+  "slope_e27_on_surprise_lodging": 0.017900583584432972,
+  "corr_e27_surprise_health_insurance": 0.22401199060430377,
+  "corr_e27_surprise_health_insurance_sharp": 0.1478593585144145,
+  "corr_e27_surprise_health_insurance_normal": 0.26965404686972827,
+  "slope_e27_on_surprise_health_insurance": 0.016130924404476485,
+  "corr_e27_ref_shelter_contrib": 0.31743283478364404,
+  "corr_e27_ref_health_contrib": 0.22401199060430366,
+  "weights_note": "Reference-only scale: shelter+OER ~42.6% and health insurance ~1.1% of core (2025-12 relative importance, revision 6 section 7). Not a fixed weight for the whole period. No weights on hand for airfare/lodging, so no contribution conversion for them.",
+  "top_abs_e_months": [
+   {
+    "month": "2021-04",
+    "y": 0.9166,
+    "pred": 0.3041,
+    "e27": 0.6126,
+    "s_shelter": 0.2624,
+    "s_air": 11.27,
+    "s_lodg": 8.0798,
+    "s_health": -0.8868
+   },
+   {
+    "month": "2021-06",
+    "y": 0.8784,
+    "pred": 0.4682,
+    "e27": 0.4102,
+    "s_shelter": 0.3093,
+    "s_air": 0.7224,
+    "s_lodg": 5.9978,
+    "s_health": -0.5682
+   },
+   {
+    "month": "2020-07",
+    "y": 0.6201,
+    "pred": 0.2352,
+    "e27": 0.385,
+    "s_shelter": 0.0458,
+    "s_air": 7.7565,
+    "s_lodg": 2.4844,
+    "s_health": -0.3579
+   },
+   {
+    "month": "2022-04",
+    "y": 0.5692,
+    "pred": 0.2591,
+    "e27": 0.3101,
+    "s_shelter": 0.105,
+    "s_air": 16.1802,
+    "s_lodg": -0.2991,
+    "s_health": 1.4558
+   },
+   {
+    "month": "2026-06",
+    "y": -0.0167,
+    "pred": 0.2336,
+    "e27": -0.2503,
+    "s_shelter": -0.1924,
+    "s_air": -3.1624,
+    "s_lodg": -2.9845,
+    "s_health": -0.0917
+   },
+   {
+    "month": "2022-07",
+    "y": 0.3129,
+    "pred": 0.5561,
+    "e27": -0.2432,
+    "s_shelter": 0.0862,
+    "s_air": -11.0465,
+    "s_lodg": -3.513,
+    "s_health": 0.868
+   },
+   {
+    "month": "2022-08",
+    "y": 0.5673,
+    "pred": 0.337,
+    "e27": 0.2303,
+    "s_shelter": 0.2283,
+    "s_air": -7.1989,
+    "s_lodg": 0.0372,
+    "s_health": 0.8314
+   },
+   {
+    "month": "2022-05",
+    "y": 0.6314,
+    "pred": 0.4216,
+    "e27": 0.2098,
+    "s_shelter": 0.1947,
+    "s_air": 9.4328,
+    "s_lodg": -0.6481,
+    "s_health": 1.1361
+   },
+   {
+    "month": "2022-06",
+    "y": 0.7065,
+    "pred": 0.4978,
+    "e27": 0.2087,
+    "s_shelter": 0.1658,
+    "s_air": -5.4147,
+    "s_lodg": -4.407,
+    "s_health": 0.9935
+   },
+   {
+    "month": "2021-07",
+    "y": 0.3286,
+    "pred": 0.5319,
+    "e27": -0.2033,
+    "s_shelter": 0.2185,
+    "s_air": -2.1585,
+    "s_lodg": 4.5749,
+    "s_health": -0.0158
+   }
+  ],
+  "note": "Shelter is the whole shelter aggregate (not rent/OER separately); health insurance is NSA. Surprises are post-hoc diagnostics using realised values."
+ }
+}
