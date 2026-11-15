@@ -1,0 +1,7 @@
+recomputing EXP2-0027 ...
+0027 reproduction headline: DEV 0.186659 OOS 0.182873 (published 0.182873) maxdiff vs saved 0.00e+00 OK
+0027 reproduction core: DEV 0.081183 OOS 0.149723 (published 0.149723) maxdiff vs saved 0.00e+00 OK
+0027 reproduction OK (assert passed)
+gate frame: 33 months, 0027 RMSE on frame = 0.095331
+SAVED results_p2_wave56.json + results_p2_wave56.md
+{"exp2_0173_all35": -5.4e-05, "exp2_0173_t": -0.1881628391171158, "exp2_0174_all35": -0.000198, "exp2_0174_t": -0.6208868386363287, "fy2022_diff_pp": 0.0115}

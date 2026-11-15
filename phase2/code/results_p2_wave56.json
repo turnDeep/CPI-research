@@ -1,0 +1,1049 @@
+{
+ "wave": 56,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0173": {
+  "label": "EXP2-0173 P2-c 段階2ゲート (診断、留保利益のみ)",
+  "all35": {
+   "label": "all35∩0027 (33か月)",
+   "n": 33,
+   "rmse_0027": 0.095331,
+   "rmse_plus_z": 0.095045,
+   "mse_0027": 0.009088,
+   "mse_plus_z": 0.009034,
+   "E_z2": 8.9e-05,
+   "E_ez": 7.2e-05,
+   "delta_mse": -5.4e-05,
+   "identity_check_delta_minus_Ez2_minus_2Eez": 0.0,
+   "paired_t_0027plusz_vs_0027": {
+    "n": 33,
+    "mean_sqerr_diff_first_minus_second": -5.449078908270025e-05,
+    "t": -0.1881628391171158
+   },
+   "optimal_multiplier_Eez_over_Ez2": 0.8078,
+   "per_window_delta_mse": {
+    "2023-10": {
+     "n": 6,
+     "mse_0027": 0.007243,
+     "mse_plus_z": 0.006397,
+     "delta_mse": -0.000846
+    },
+    "2024-04": {
+     "n": 6,
+     "mse_0027": 0.004062,
+     "mse_plus_z": 0.003963,
+     "delta_mse": -9.9e-05
+    },
+    "2024-10": {
+     "n": 6,
+     "mse_0027": 0.012602,
+     "mse_plus_z": 0.01262,
+     "delta_mse": 1.8e-05
+    },
+    "2025-04": {
+     "n": 6,
+     "mse_0027": 0.005014,
+     "mse_plus_z": 0.005535,
+     "delta_mse": 0.000521
+    },
+    "2025-10": {
+     "n": 2,
+     "mse_0027": 0.004754,
+     "mse_plus_z": 0.002659,
+     "delta_mse": -0.002095
+    },
+    "2026-04": {
+     "n": 6,
+     "mse_0027": 0.019138,
+     "mse_plus_z": 0.019424,
+     "delta_mse": 0.000285
+    },
+    "2026-10": {
+     "n": 1,
+     "mse_0027": 0.002039,
+     "mse_plus_z": 0.005153,
+     "delta_mse": 0.003114
+    }
+   },
+   "top5_abs_e_months": [
+    {
+     "month": "2026-06",
+     "update": "2026-04",
+     "e": -0.2503,
+     "z": -0.01,
+     "sign_agree": true,
+     "delta_sqerr": -0.004905
+    },
+    {
+     "month": "2025-01",
+     "update": "2024-10",
+     "e": 0.1942,
+     "z": 0.0023,
+     "sign_agree": true,
+     "delta_sqerr": -0.000903
+    },
+    {
+     "month": "2025-03",
+     "update": "2024-10",
+     "e": -0.1642,
+     "z": 0.0023,
+     "sign_agree": false,
+     "delta_sqerr": 0.000774
+    },
+    {
+     "month": "2026-04",
+     "update": "2026-04",
+     "e": 0.1377,
+     "z": -0.01,
+     "sign_agree": false,
+     "delta_sqerr": 0.002854
+    },
+    {
+     "month": "2024-01",
+     "update": "2023-10",
+     "e": 0.1282,
+     "z": 0.0074,
+     "sign_agree": true,
+     "delta_sqerr": -0.001836
+    }
+   ],
+   "months_excluded_no_0027_pred": [
+    "2025-12",
+    "2026-01"
+   ],
+   "exclusion_reason": "0027 has no OOS prediction for 2025-12/2026-01 (lag missing due to firstrel gap 2025-10/2025-11); comparison impossible there"
+  },
+  "all29": {
+   "label": "all29∩0027 (27か月)",
+   "n": 27,
+   "rmse_0027": 0.097458,
+   "rmse_plus_z": 0.098078,
+   "mse_0027": 0.009498,
+   "mse_plus_z": 0.009619,
+   "E_z2": 9.6e-05,
+   "E_ez": -1.3e-05,
+   "delta_mse": 0.000121,
+   "identity_check_delta_minus_Ez2_minus_2Eez": 0.0,
+   "paired_t_0027plusz_vs_0027": {
+    "n": 27,
+    "mean_sqerr_diff_first_minus_second": 0.00012139044230117275,
+    "t": 0.3610045447419099
+   },
+   "optimal_multiplier_Eez_over_Ez2": -0.1316,
+   "per_window_delta_mse": {
+    "2024-04": {
+     "n": 6,
+     "mse_0027": 0.004062,
+     "mse_plus_z": 0.003963,
+     "delta_mse": -9.9e-05
+    },
+    "2024-10": {
+     "n": 6,
+     "mse_0027": 0.012602,
+     "mse_plus_z": 0.01262,
+     "delta_mse": 1.8e-05
+    },
+    "2025-04": {
+     "n": 6,
+     "mse_0027": 0.005014,
+     "mse_plus_z": 0.005535,
+     "delta_mse": 0.000521
+    },
+    "2025-10": {
+     "n": 2,
+     "mse_0027": 0.004754,
+     "mse_plus_z": 0.002659,
+     "delta_mse": -0.002095
+    },
+    "2026-04": {
+     "n": 6,
+     "mse_0027": 0.019138,
+     "mse_plus_z": 0.019424,
+     "delta_mse": 0.000285
+    },
+    "2026-10": {
+     "n": 1,
+     "mse_0027": 0.002039,
+     "mse_plus_z": 0.005153,
+     "delta_mse": 0.003114
+    }
+   },
+   "top5_abs_e_months": [
+    {
+     "month": "2026-06",
+     "update": "2026-04",
+     "e": -0.2503,
+     "z": -0.01,
+     "sign_agree": true,
+     "delta_sqerr": -0.004905
+    },
+    {
+     "month": "2025-01",
+     "update": "2024-10",
+     "e": 0.1942,
+     "z": 0.0023,
+     "sign_agree": true,
+     "delta_sqerr": -0.000903
+    },
+    {
+     "month": "2025-03",
+     "update": "2024-10",
+     "e": -0.1642,
+     "z": 0.0023,
+     "sign_agree": false,
+     "delta_sqerr": 0.000774
+    },
+    {
+     "month": "2026-04",
+     "update": "2026-04",
+     "e": 0.1377,
+     "z": -0.01,
+     "sign_agree": false,
+     "delta_sqerr": 0.002854
+    },
+    {
+     "month": "2024-06",
+     "update": "2024-04",
+     "e": -0.1259,
+     "z": -0.0017,
+     "sign_agree": true,
+     "delta_sqerr": -0.000425
+    }
+   ],
+   "months_excluded_no_0027_pred": [
+    "2025-12",
+    "2026-01"
+   ],
+   "exclusion_reason": "0027 has no OOS prediction for 2025-12/2026-01 (lag missing due to firstrel gap 2025-10/2025-11); comparison impossible there"
+  }
+ },
+ "exp2_0174": {
+  "label": "EXP2-0174 P2-c 段階2ゲート (診断、完全形)",
+  "all35": {
+   "label": "all35∩0027 (33か月)",
+   "n": 33,
+   "rmse_0027": 0.095331,
+   "rmse_plus_z": 0.094285,
+   "mse_0027": 0.009088,
+   "mse_plus_z": 0.00889,
+   "E_z2": 8.8e-05,
+   "E_ez": 0.000143,
+   "delta_mse": -0.000198,
+   "identity_check_delta_minus_Ez2_minus_2Eez": 0.0,
+   "paired_t_0027plusz_vs_0027": {
+    "n": 33,
+    "mean_sqerr_diff_first_minus_second": -0.0001984556468836468,
+    "t": -0.6208868386363287
+   },
+   "optimal_multiplier_Eez_over_Ez2": 1.6231,
+   "per_window_delta_mse": {
+    "2023-10": {
+     "n": 6,
+     "mse_0027": 0.007243,
+     "mse_plus_z": 0.005875,
+     "delta_mse": -0.001369
+    },
+    "2024-04": {
+     "n": 6,
+     "mse_0027": 0.004062,
+     "mse_plus_z": 0.004081,
+     "delta_mse": 1.9e-05
+    },
+    "2024-10": {
+     "n": 6,
+     "mse_0027": 0.012602,
+     "mse_plus_z": 0.012472,
+     "delta_mse": -0.00013
+    },
+    "2025-04": {
+     "n": 6,
+     "mse_0027": 0.005014,
+     "mse_plus_z": 0.005303,
+     "delta_mse": 0.000289
+    },
+    "2025-10": {
+     "n": 2,
+     "mse_0027": 0.004754,
+     "mse_plus_z": 0.00282,
+     "delta_mse": -0.001933
+    },
+    "2026-04": {
+     "n": 6,
+     "mse_0027": 0.019138,
+     "mse_plus_z": 0.01944,
+     "delta_mse": 0.000302
+    },
+    "2026-10": {
+     "n": 1,
+     "mse_0027": 0.002039,
+     "mse_plus_z": 0.004693,
+     "delta_mse": 0.002653
+    }
+   },
+   "top5_abs_e_months": [
+    {
+     "month": "2026-06",
+     "update": "2026-04",
+     "e": -0.2503,
+     "z": -0.0109,
+     "sign_agree": true,
+     "delta_sqerr": -0.005336
+    },
+    {
+     "month": "2025-01",
+     "update": "2024-10",
+     "e": 0.1942,
+     "z": 0.0076,
+     "sign_agree": true,
+     "delta_sqerr": -0.00289
+    },
+    {
+     "month": "2025-03",
+     "update": "2024-10",
+     "e": -0.1642,
+     "z": 0.0051,
+     "sign_agree": false,
+     "delta_sqerr": 0.00169
+    },
+    {
+     "month": "2026-04",
+     "update": "2026-04",
+     "e": 0.1377,
+     "z": -0.0111,
+     "sign_agree": false,
+     "delta_sqerr": 0.003195
+    },
+    {
+     "month": "2024-01",
+     "update": "2023-10",
+     "e": 0.1282,
+     "z": 0.0148,
+     "sign_agree": true,
+     "delta_sqerr": -0.003583
+    }
+   ],
+   "months_excluded_no_0027_pred": [
+    "2025-12",
+    "2026-01"
+   ],
+   "exclusion_reason": "0027 has no OOS prediction for 2025-12/2026-01 (lag missing due to firstrel gap 2025-10/2025-11); comparison impossible there"
+  },
+  "all29": {
+   "label": "all29∩0027 (27か月)",
+   "n": 27,
+   "rmse_0027": 0.097458,
+   "rmse_plus_z": 0.097773,
+   "mse_0027": 0.009498,
+   "mse_plus_z": 0.00956,
+   "E_z2": 7.9e-05,
+   "E_ez": 9e-06,
+   "delta_mse": 6.2e-05,
+   "identity_check_delta_minus_Ez2_minus_2Eez": 0.0,
+   "paired_t_0027plusz_vs_0027": {
+    "n": 27,
+    "mean_sqerr_diff_first_minus_second": 6.156976553885215e-05,
+    "t": 0.17713035836913976
+   },
+   "optimal_multiplier_Eez_over_Ez2": 0.1097,
+   "per_window_delta_mse": {
+    "2024-04": {
+     "n": 6,
+     "mse_0027": 0.004062,
+     "mse_plus_z": 0.004081,
+     "delta_mse": 1.9e-05
+    },
+    "2024-10": {
+     "n": 6,
+     "mse_0027": 0.012602,
+     "mse_plus_z": 0.012472,
+     "delta_mse": -0.00013
+    },
+    "2025-04": {
+     "n": 6,
+     "mse_0027": 0.005014,
+     "mse_plus_z": 0.005303,
+     "delta_mse": 0.000289
+    },
+    "2025-10": {
+     "n": 2,
+     "mse_0027": 0.004754,
+     "mse_plus_z": 0.00282,
+     "delta_mse": -0.001933
+    },
+    "2026-04": {
+     "n": 6,
+     "mse_0027": 0.019138,
+     "mse_plus_z": 0.01944,
+     "delta_mse": 0.000302
+    },
+    "2026-10": {
+     "n": 1,
+     "mse_0027": 0.002039,
+     "mse_plus_z": 0.004693,
+     "delta_mse": 0.002653
+    }
+   },
+   "top5_abs_e_months": [
+    {
+     "month": "2026-06",
+     "update": "2026-04",
+     "e": -0.2503,
+     "z": -0.0109,
+     "sign_agree": true,
+     "delta_sqerr": -0.005336
+    },
+    {
+     "month": "2025-01",
+     "update": "2024-10",
+     "e": 0.1942,
+     "z": 0.0076,
+     "sign_agree": true,
+     "delta_sqerr": -0.00289
+    },
+    {
+     "month": "2025-03",
+     "update": "2024-10",
+     "e": -0.1642,
+     "z": 0.0051,
+     "sign_agree": false,
+     "delta_sqerr": 0.00169
+    },
+    {
+     "month": "2026-04",
+     "update": "2026-04",
+     "e": 0.1377,
+     "z": -0.0111,
+     "sign_agree": false,
+     "delta_sqerr": 0.003195
+    },
+    {
+     "month": "2024-06",
+     "update": "2024-04",
+     "e": -0.1259,
+     "z": 0.0003,
+     "sign_agree": false,
+     "delta_sqerr": 8.8e-05
+    }
+   ],
+   "months_excluded_no_0027_pred": [
+    "2025-12",
+    "2026-01"
+   ],
+   "exclusion_reason": "0027 has no OOS prediction for 2025-12/2026-01 (lag missing due to firstrel gap 2025-10/2025-11); comparison impossible there"
+  }
+ },
+ "exp2_0175": {
+  "label": "EXP2-0175 年末スナップショットの最終確認 (2023-ye・2024-ye)",
+  "attempts": [
+   {
+    "route": "cdx_prefix_inline_files_snapshot",
+    "url": "https://web.archive.org/cdx/search/cdx?url=content.naic.org/sites/default/files/inline-files/*&output=json&filter=urlkey:.*snapshot.*&collapse=urlkey&limit=500",
+    "status": "ok",
+    "n_rows": 46,
+    "rows": [
+     [
+      "org,naic,content)/sites/default/files/inline-files/1q-snapshot.pdf",
+      "20220720104538",
+      "https://content.naic.org/sites/default/files/inline-files/1Q-Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "LTEUURZVHATTSCFLZ557U35M3J2ZGHG2",
+      "516642"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2019-2q%20snapshot.pdf",
+      "20211216132003",
+      "https://content.naic.org/sites/default/files/inline-files/2019-2Q%20Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "W55STXQRFY47GNC3NTMRB2QT4XMWRRVW",
+      "162147"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2019-3q%20snapshot.pdf",
+      "20211216131932",
+      "https://content.naic.org/sites/default/files/inline-files/2019-3Q%20Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "EQJ3WKC6A56TSX7BE3Q4RN4MHCIVZSP5",
+      "199106"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2019-ye%20snapshot_0.pdf",
+      "20200919190316",
+      "https://content.naic.org/sites/default/files/inline-files/2019-YE%20Snapshot_0.pdf",
+      "application/pdf",
+      "200",
+      "EGJIAXJM2D3OVPB722A4FNILLKAWICGO",
+      "199440"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2020%20year-end%20snapshot.pdf",
+      "20211216131949",
+      "https://content.naic.org/sites/default/files/inline-files/2020%20Year-End%20Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "OHNPG6IIG2SO5MQVMHMBC2N3JJPAJOSD",
+      "632382"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2020-3q%20snapshot.pdf",
+      "20210706092118",
+      "https://content.naic.org/sites/default/files/inline-files/2020-3Q%20Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "KYLE3F7K7SDOTKEBUSXG7BX7XZAQIQS4",
+      "458358"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2020_1q_snapshot.pdf",
+      "20200919183722",
+      "https://content.naic.org/sites/default/files/inline-files/2020_1Q_Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "IG3DA4GCNWLRLXKH3VOAXW3R5RJKBXBP",
+      "185258"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2021-1q%20snapshots_0.pdf",
+      "20211216132315",
+      "https://content.naic.org/sites/default/files/inline-files/2021-1Q%20Snapshots_0.pdf",
+      "application/pdf",
+      "200",
+      "UE3RQIJ6CNNX5Z3OT273IXFFMSDXHY7N",
+      "449862"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2022%20ye%20snapshot.pdf",
+      "20240923214620",
+      "http://content.naic.org/sites/default/files/inline-files/2022%20YE%20Snapshot.pdf",
+      "text/html",
+      "301",
+      "HLNR6AWVWYCU3YAENY3HYHLIPNWN66X7",
+      "322"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2023%20-%203q%20snapshots_0.pdf",
+      "20250724142718",
+      "https://content.naic.org/sites/default/files/inline-files/2023%20-%203Q%20Snapshots_0.pdf",
+      "application/pdf",
+      "200",
+      "AMP6UAOHIBOAOHSNGTHZDDONQFUU7UZH",
+      "562184"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2q%20snapshot.pdf",
+      "20200918074951",
+      "https://content.naic.org/sites/default/files/inline-files/2Q%20Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "AR5NLODSK4OUET5SXR7WSP7QMJF3J7BD",
+      "192908"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/2q-snapshot.pdf",
+      "20211216131927",
+      "https://content.naic.org/sites/default/files/inline-files/2Q-Snapshot.pdf",
+      "application/pdf",
+      "200",
+      "33GOOYCBWK6O45NNO5YNOBAAA5Z3VVKQ",
+      "450997"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/cipr-topic-insurance-industry-snapshot-3q-2021.pdf",
+      "20211216132051",
+      "https://content.naic.org/sites/default/files/inline-files/cipr-topic-insurance-industry-snapshot-3Q-2021.pdf",
+      "application/pdf",
+      "200",
+      "ZA6BPCMKJH3Q3743QK43OMJ4MFOELBO3",
+      "518903"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/snapshot%20qtrly%20template.pdf",
+      "20210123022146",
+      "https://content.naic.org/sites/default/files/inline-files/Snapshot%20Qtrly%20Template.pdf",
+      "application/pdf",
+      "200",
+      "H5ZYU6O2UIED5IWBXAMPQ3JITMFL2XRW",
+      "257931"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_160331_naic_snapshots.pdf",
+      "20211216131949",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_160331_naic_snapshots.pdf",
+      "application/pdf",
+      "200",
+      "3THB6CIFLV2Y6TPBYWFCDCPKRXP6UHCU",
+      "103753"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_ann_health_ins_ind_report.pdf",
+      "20211216131928",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_ann_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "XDGRZI3BNXKF4C2W4UDHEPV335QAUTXM",
+      "391915"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_half_year_results.pdf",
+      "20211216131934",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_half_year_results.pdf",
+      "application/pdf",
+      "200",
+      "6PCLXS4K7QWB53RETX3IVY5N7GHHD5G6",
+      "651135"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_life_ah_fraternal_industry_analysis_report.pdf",
+      "20211216132002",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_life_ah_fraternal_industry_analysis_report.pdf",
+      "application/pdf",
+      "200",
+      "4OWS3EEZQQUJ6HXTDTAHXER3SWYHXFBV",
+      "620020"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_life_industry_commentary.pdf",
+      "20211216132108",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_life_industry_commentary.pdf",
+      "application/pdf",
+      "200",
+      "HUWVHMXEGAH5JPWM757XLARDCWEPNDF3",
+      "617965"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_mid_year_health_ins_ind_report.pdf",
+      "20211216131918",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_mid_year_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "OAHZWD6DHJB2RP6HXCXKWDIVSZK7ZN2A",
+      "1410266"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_prop_cas_title_",
+      "20260102203910",
+      "http://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_prop_cas_title_",
+      "text/html",
+      "301",
+      "HLNR6AWVWYCU3YAENY3HYHLIPNWN66X7",
+      "565"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_prop_cas_title_ins_ind_report.pdf",
+      "20211216131907",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_prop_cas_title_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "FLLDRYC7O5WHGCOZOTDALM3UECH65QA4",
+      "1009689"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_q2.pdf",
+      "20211216131950",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_q2.pdf",
+      "application/pdf",
+      "200",
+      "7A7VWX2Q734EKCSUCIY6YJQWK3SCK2BK",
+      "138341"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_q3.pdf",
+      "20211216131908",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_q3.pdf",
+      "application/pdf",
+      "200",
+      "CL55W35TYB72VCCHIXORIYHHOVPMPMVT",
+      "286134"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_ye.pdf",
+      "20211216131916",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2016_ye.pdf",
+      "application/pdf",
+      "200",
+      "NN4Z6RBSPJDJD2ZUYRR45GZ5AJ7D6UIW",
+      "163407"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_health_ins_ind_report.pdf",
+      "20211216131931",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "NMO2DK3A3RYCFXZHBNKWDUWYKUKZ2HWN",
+      "849866"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_industry_analysis_reports.pdf",
+      "20211216131942",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_industry_analysis_reports.pdf",
+      "application/pdf",
+      "200",
+      "TSLU2BSLCOOWFJKCUZFKQFBSWAWBOONV",
+      "533351"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_life_fraternal_ins_ind_report.pdf",
+      "20211216132040",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_life_fraternal_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "Z4IYQZDSTB3KXXXKNY4KHZSWAMJJ5KJR",
+      "881808"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_mid_year_health_ins_ind_report.pdf",
+      "20211216131924",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_mid_year_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "5EQB7UXWXL5TSIRDC73NABRAFDEIWHQR",
+      "251733"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_mid_year_life_fraternal_ins_ind_report.pdf",
+      "20211216132038",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_mid_year_life_fraternal_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "2LLAOZIFSSTVWA4HKPJ32IJ3FR3I3YP7",
+      "667333"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_property_casualty_industry_report.pdf",
+      "20211216132058",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_property_casualty_industry_report.pdf",
+      "application/pdf",
+      "200",
+      "NQOJITS544FIJTKZWR6JSG2UBCX2XMXI",
+      "866185"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q1.pdf",
+      "20211216131935",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q1.pdf",
+      "application/pdf",
+      "200",
+      "Y3OJC5LTLKFAHBH3BDEKRXUXZEJBU6V2",
+      "138966"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q2.pdf",
+      "20211216131918",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q2.pdf",
+      "application/pdf",
+      "200",
+      "Z3P3MUH3SXGT4UQA5O64BIVLFRNF73LB",
+      "140861"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q3.pdf",
+      "20211216132020",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_q3.pdf",
+      "application/pdf",
+      "200",
+      "NO5KO2N6747SBQBPSTN7UDGPAF5GEDZJ",
+      "142037"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_ye.pdf",
+      "20211216131949",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2017_ye.pdf",
+      "application/pdf",
+      "200",
+      "SCNSLPPWHLKZTSDV6XRIIHELW3D2TG33",
+      "228871"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_annual_property_casualty_analysis_report.pdf",
+      "20211216131919",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_annual_property_casualty_analysis_report.pdf",
+      "application/pdf",
+      "200",
+      "IWVQLAIJEWGAUMUH4VX7QJ7IQUWP2DY2",
+      "815713"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_health_ins_ind_report.pdf",
+      "20211216132100",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "KNZR3IPCE3RBNDTREVGTFQVIEI22C5UZ",
+      "6895692"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_life_fraternal_ins_ind_report.pdf",
+      "20211216132013",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_life_fraternal_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "C4XCLFSYVNORQWXEIIIJHVYY4V7NV6MN",
+      "448615"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_life_industry_report.pdf",
+      "20211216132135",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_life_industry_report.pdf",
+      "application/pdf",
+      "200",
+      "KE5G7FD6M6BZ2PLZYUXKNNHVB7SPEFGZ",
+      "485954"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_mid_year_health_ins_ind_report.pdf",
+      "20211216131942",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_mid_year_health_ins_ind_report.pdf",
+      "application/pdf",
+      "200",
+      "WR67VTDHGBNR6TQRGJXMJRDEQALDP7NC",
+      "1803093"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_mid_year_property_casualty_title_report.pdf",
+      "20211216131937",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_mid_year_property_casualty_title_report.pdf",
+      "application/pdf",
+      "200",
+      "MQ57H7UOQL7KWCL4BALZYYS3TI7K5LYM",
+      "1566404"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q1.pdf",
+      "20211216132034",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q1.pdf",
+      "application/pdf",
+      "200",
+      "ZDKGLVBXPG44US2LNT4XVR3LOGOBXJJG",
+      "109020"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q2.pdf",
+      "20211216132624",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q2.pdf",
+      "application/pdf",
+      "200",
+      "5EA742UU5P2FU2JHGTGBYCTLTNUENKIM",
+      "157541"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q3.pdf",
+      "20211216131931",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_q3.pdf",
+      "application/pdf",
+      "200",
+      "NQICV4IPDGFD4CLA7GQHAPUB3XOWGNK3",
+      "151135"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_ye.pdf",
+      "20211216131916",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2018_ye.pdf",
+      "application/pdf",
+      "200",
+      "B75QKN5SC5TIOVMR3SKMPZZCC5QZGM77",
+      "224806"
+     ],
+     [
+      "org,naic,content)/sites/default/files/inline-files/topic_insurance_industry_snapshots_2019_q1.pdf",
+      "20211216131939",
+      "https://content.naic.org/sites/default/files/inline-files/topic_insurance_industry_snapshots_2019_q1.pdf",
+      "application/pdf",
+      "200",
+      "KW6WHIXL4N7M2FEEPEJ3HUFIPDSOPGSX",
+      "138677"
+     ]
+    ]
+   },
+   {
+    "route": "curl_direct_retry_2024ye",
+    "url": "https://content.naic.org/sites/default/files/2024-ye-snapshots.pdf",
+    "http_code": "403",
+    "size_bytes": 5796,
+    "returncode": 0
+   },
+   {
+    "route": "curl_save_2022ye",
+    "url": "https://content.naic.org/sites/default/files/inline-files/2022%20YE%20Snapshot.pdf",
+    "path": "naic_2022ye_snapshot.pdf",
+    "http_code": "403",
+    "size_bytes": 3274,
+    "is_pdf": false,
+    "saved": false
+   },
+   {
+    "route": "curl_save_2023ye",
+    "url": "https://content.naic.org/sites/default/files/inline-files/2023-ye-snapshot_0.pdf",
+    "path": "naic_2023ye_snapshot.pdf",
+    "http_code": "000",
+    "size_bytes": 0,
+    "is_pdf": false,
+    "saved": false
+   },
+   {
+    "route": "wayback_download_2022ye_capture",
+    "url": "https://web.archive.org/web/20240923214620id_/https://content.naic.org/sites/default/files/inline-files/2022%20YE%20Snapshot.pdf",
+    "http_code": "429",
+    "size_bytes": 620,
+    "saved": false,
+    "note": "Wayback rate-limited (429); hard stop, no retry. CDX capture 20240923214620 exists but the file could not be downloaded. Browser.open text remains the source for 2022-ye FY values."
+   }
+  ],
+  "browser_observations": [
+   {
+    "crawl_time_utc": "2026-11-15 06:43",
+    "date": "2026-11-15",
+    "item": "2022 YE Snapshot (2022-ye)",
+    "method": "browser.open text fetch (search-backend crawl)",
+    "note": "Full text 309 lines. Health Entities: NEP 2022 $1,000,738 / 2021 $898,044; Total Hospital & Medical Exp 2022 $863,057 / 2021 $782,708. 'Figures reflect filings received as of March 9, 2023'. (c)2023 NAIC.",
+    "source_session": "3361116258387386021 (search result 4)",
+    "status": "obtained_full_text",
+    "url": "https://content.naic.org/sites/default/files/inline-files/2022%20YE%20Snapshot.pdf"
+   },
+   {
+    "crawl_time_utc": "2026-11-15 06:43",
+    "date": "2026-11-15",
+    "item": "2023 YE Snapshot (2023-ye)",
+    "method": "browser.open text fetch (search-backend crawl)",
+    "note": "Full text 235 lines, ends at Life/A&H section (c)2024. P&C, Title, Life/A&H sections present. Health Entities table ABSENT from extracted text (not in the 235 lines). 'Figures reflect filings received as of March 5, 2024'. Local file not saved; values (if any) are from browser.open text only.",
+    "source_session": "7698154105721675429 (search result 0)",
+    "status": "obtained_partial_text_health_missing",
+    "url": "https://content.naic.org/sites/default/files/inline-files/2023-ye-snapshot_0.pdf"
+   },
+   {
+    "date": "2026-11-15",
+    "item": "2024 YE Snapshot (2024-ye)",
+    "method": "browser.search (two queries)",
+    "note": "No NAIC year-end snapshot for Dec 31, 2024 surfaced in either search. Quarterly snapshots (2024-Q1/Q3) and unrelated documents only. No evidence the file exists at a findable URL.",
+    "source_session": "2624878969933880997 (December 31, 2024) + 4142585719456816805 (exact filename 2024-ye-snapshot)",
+    "status": "not_found",
+    "url": null
+   }
+  ],
+  "parsed_pdfs": {},
+  "fy_comparison_snapshot_vs_annual": {
+   "2021": {
+    "snapshot": {
+     "nep": 898044,
+     "hme": 782708,
+     "re_ratio": 0.147355,
+     "source": "browser.open text (2022 YE Snapshot)"
+    },
+    "annual_edition": {
+     "nep": 898044,
+     "hme": 782708,
+     "re_ratio": 0.147355,
+     "source": "w50.FY (2024 annual for 2021-2023)"
+    },
+    "diff_nep_m": 0,
+    "diff_hme_m": 0,
+    "diff_re_ratio_pp": 0.0
+   },
+   "2022": {
+    "snapshot": {
+     "nep": 1000738,
+     "hme": 863057,
+     "re_ratio": 0.159527,
+     "source": "browser.open text (2022 YE Snapshot)"
+    },
+    "annual_edition": {
+     "nep": 1007592,
+     "hme": 869054,
+     "re_ratio": 0.159412,
+     "source": "w50.FY (2024 annual for 2021-2023)"
+    },
+    "diff_nep_m": -6854,
+    "diff_hme_m": -5997,
+    "diff_re_ratio_pp": 0.0115
+   },
+   "2023": {
+    "snapshot": null,
+    "annual_edition": {
+     "nep": 1096140,
+     "hme": 954616,
+     "re_ratio": 0.148252
+    },
+    "note": "snapshot FY value not obtained"
+   }
+  },
+  "derived_rel_snapshot_fy": {
+   "fy2022_snapshot": {
+    "changed_windows": {
+     "2023-10": {
+      "rel_wave53": 1.040913,
+      "rel_snapshot_fy2022": 1.041302,
+      "delta_rel": 0.000389,
+      "cum_wave53_pct": 4.0913,
+      "cum_snapshot_pct": 4.1302,
+      "delta_cum_pp": 0.0389
+     },
+     "2024-04": {
+      "rel_wave53": 0.990762,
+      "rel_snapshot_fy2022": 0.990632,
+      "delta_rel": -0.00013,
+      "cum_wave53_pct": -0.9238,
+      "cum_snapshot_pct": -0.9368,
+      "delta_cum_pp": -0.013
+     },
+     "2024-10": {
+      "rel_wave53": 1.012826,
+      "rel_snapshot_fy2022": 1.012961,
+      "delta_rel": 0.000135,
+      "cum_wave53_pct": 1.2826,
+      "cum_snapshot_pct": 1.2961,
+      "delta_cum_pp": 0.0135
+     },
+     "2025-04": {
+      "rel_wave53": 0.945941,
+      "rel_snapshot_fy2022": 0.945825,
+      "delta_rel": -0.000116,
+      "cum_wave53_pct": -5.4059,
+      "cum_snapshot_pct": -5.4175,
+      "delta_cum_pp": -0.0116
+     },
+     "2025-10": {
+      "rel_wave53": 0.907821,
+      "rel_snapshot_fy2022": 0.907593,
+      "delta_rel": -0.000228,
+      "cum_wave53_pct": -9.2179,
+      "cum_snapshot_pct": -9.2407,
+      "delta_cum_pp": -0.0228
+     },
+     "2026-04": {
+      "rel_wave53": 0.946685,
+      "rel_snapshot_fy2022": 0.946685,
+      "delta_rel": 0.0,
+      "cum_wave53_pct": -5.3315,
+      "cum_snapshot_pct": -5.3315,
+      "delta_cum_pp": 0.0
+     },
+     "2026-10": {
+      "rel_wave53": 0.863281,
+      "rel_snapshot_fy2022": 0.863281,
+      "delta_rel": 0.0,
+      "cum_wave53_pct": -13.6719,
+      "cum_snapshot_pct": -13.6719,
+      "delta_cum_pp": 0.0
+     }
+    },
+    "r_fy2021": 0.147355,
+    "r_fy2022_snapshot": 0.159527,
+    "r_fy2022_wave53": 0.159412
+   }
+  },
+  "notes": [
+   "2022-ye は検索で発見した新経路 (inline-files/2022 YE Snapshot.pdf)。Health Entities の FY 値は browser.open テキストで確認 (2026-11-15 06:43 UTC)。",
+   "2023-ye は検索で発見 (inline-files/2023-ye-snapshot_0.pdf) したが、browser.open テキストに Health Entities 表がなく、FY 値は pdftotext での抽出に依存する。",
+   "2024-ye は2件の検索で NAIC の年末スナップショットが見つからず、本波をもって取得試行を終了する (事前固定の停止規則どおり)。",
+   "FY 照合の派生計算 (REL 組み直し) は版だけを変更した同一の機械による。",
+   "CDX prefix 検索は 46 行を返し、2022-ye の保存 (2024-09-23) を確認したが、2023-ye・2024-ye の保存は inline-files/ の snapshot 集合になかった。2022-ye の保存版のダウンロードは Wayback の 429 で取得できず、再試行しない。"
+  ]
+ }
+}
