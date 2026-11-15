@@ -8532,3 +8532,101 @@ panel は 2026-10 までしかなく今波では計算しない。11月データ
 ### 公開の完全性（ユーザーの指摘への対応）
 
 - 今回のユーザーの検証は、該当波の実行コード・予測ログが公開ツリーになかったため、公開記述と数値の照合に限られた（全 RMSE の再現までは未確認）。以後、publish_phase2.py は各波の run_p2_waveN.py・results_p2_waveN.json・run_p2_waveN.log を phase2/code/ に併せて公開する。第43〜51弾分は遡って公開する。
+
+## 第52弾 結果 (2026-11-15 実行、results_p2_wave52.json)
+
+- 測定対応フロンティア P2 の第7波。第51弾の事前固定の定めどおり、(c)
+  により (iii)/(iv) の定量化の可否を判断する波。比較基準は据え置き:
+  総合 EXP2-0020 (0.1732)、コア EXP2-0027 (0.1497)。本波は診断のみ。
+
+### 実験1 EXP2-0161: 診断 (段階1、(a) A&H レポートの PDF 取得試行)
+- NAIC 公式 Publications ページ (content.naic.org/publications?name=health、
+  2026-11-15 閲覧) で "Accident and Health Policy Experience Report
+  (AHP-ER)" の記載を確認。「Derived from the NAIC Accident and Health
+  Policy Experience Exhibit, the report includes aggregated data from the
+  exhibit in the P&C, health, life and fraternal blanks; extensive
+  breakouts of market share data; company index; and important statistics
+  - such as loss ratios, number of policies and certificates, and number
+  of covered lives. Recently updated as of September 2025.」とあり、"Free
+  Download" の表示あり (第51弾の記録と一致)。
+- Free Download のリンク先の PDF の実 URL を特定:
+  https://content.naic.org/sites/default/files/publication-ahp-lr-accident-health-report.pdf
+- 取得試行: browser.open (Publications ページの outlink 0) は "server
+  returned an empty response body, http_status=200" で取得失敗。第51弾の
+  browser.open 失敗と同一の失敗様式である。同 URL への curl による再試行
+  は行っていない (browser.open 失敗後の fetch 失敗の再試行は別ツール経由
+  でも行わない旨の指示に従う)。
+- 判定 (事前固定どおり): LTC・Part D の保険料・給付の集計表の内容確認は
+  未了のため「(a) 未確認 (取得失敗)」。PDF の実 URL は特定できたため、
+  次波以降の取得試行で再利用できる。
+- 締切ゲートの観点: レポートは 2025年9月更新 (Publications ページの記
+  載) で、10月の年次更新の締切 (11月中旬) より前に公表されている証拠に
+  なるが、PDF の内容確認が未了のため、LTC・Part D 集計表の締切前取得の
+  確認は未了。
+
+### 実験2 EXP2-0162: 診断 (段階1、(b) DMHC 集計の構築可能性の確認)
+- curl による試行 (本波で実行): Health Plan Financial Summary Report
+  (https://wpso.dmhc.ca.gov/flash/) および HMO/Health Plan's Financial
+  Statement Search (https://wpso.dmhc.ca.gov/fe/search/) は両 URL とも
+  HTTP 403 Access Denied (Akamai) で、本環境からの直接ダウンロードは不可。
+- browser.open による確認 (2026-11-15): Financial Summary Report の
+  ページはフォーム型の生成ツールで、項目は Health Plan / Health Plan
+  Type / Report Type。「Use any combination of the fields shown below to
+  generate the Health Plan Financial Summary Report.」とあり、一括ファイル
+  のダウンロードリンクはページ本文にない。Financial Statement Search は
+  2002年1月以降の財務諸表フィリングを計画名・種別・報告種別・期末日で
+  指定してダウンロードできる計画単位の個別取得である (検索結果でも確認)。
+- 判定 (事前固定どおり): 一括ファイルはなく、CA 集計値 (Total Revenue・
+  Total Medical Expenses の合計) を作るには計画単位の抽出と合算の作業が
+  必要なため「(b) 定量化可否は作業量次第 (個別取得のみ)」。フォームで全計
+  画を一括選択できるかは本波では未確認。
+- 留保: DMHC の対象は Knox-Keene 免許プランであり、BLS の CA 成分が使う
+  範囲と一致するかの確認は本波の対象外とし、次波以降の課題として記録する。
+
+### 実験3 EXP2-0163: 診断 (段階1、条件付き、(iii) LTC・Part D の寄与測定)
+- 未実施。EXP2-0161 の判定が「未確認 (取得失敗)」で LTC・Part D の保険
+  料・給付の集計値が確認できなかったため、事前固定どおり条件不成立で未実
+  施とし、波の失敗とはしない。バウンディングの参照値 (EXP2-0159、w=0.20
+  での必要変化率 2024-04 +11.22%・2025-04 +39.11%) は results_p2_wave52.json
+  に記録済み。
+
+### まとめと次波
+- 判定 (事前固定どおり): (c) に該当する。EXP2-0161 は「未確認 (取得失敗)」、
+  EXP2-0162 は「定量化可否は作業量次第 (個別取得のみ)」にとどまり、両源と
+  も「定量化可」にはならなかった。一方で両源とも定量化不可・未確認で道筋が
+  立たない状態でもないため、P2 の保留にはしない。
+- 次波 (第53弾): 取得の再試行を第53弾の事前固定で判断する。再試行の候補:
+  (a) A&H レポート PDF の別経路での取得 (実 URL は特定済み。Wayback 等の
+  アーカイブ経路は新規の設計として事前固定で決める)、(b) DMHC フォームで
+  の全計画一括選択の可否の確認、(c) いずれも進まない場合は P2 を保留とし、
+  新しい仮説が立つまで波を回さず無言で待機する (P3 はフォワード月の蓄積
+  待ちのまま)。比較基準は据え置き: 総合 EXP2-0020 (0.1732)、コア
+  EXP2-0027 (0.1497)。
+- フォワード予測: 11月分 CPI (12/10 公表予定、origin 12/9) は締切が先
+  のため本波では計算しない。P3 の中古車フォワード検証も新規月なし。
+
+## 改訂4の到着と第52弾への影響 (2026-11-15、第52弾の実行中に到着)
+
+- 本波の実行中に、ユーザーの監査による改訂4が PHASE2.md に追記された
+  (「設計原則の再設定・改訂4」セクション)。設計の正は改訂4へ更新され、
+  「改訂4後の P2 の優先順（第52弾の次から適用）」と定められている。
+- 第52弾は改訂3の下で事前固定・実行されたが、改訂4は「第52弾で進行中の
+  (iii)/(iv) のデータ入手可能性の確認（EXP2-0160〜）自体は無効にならず
+  継続する」としているため、本波の診断事実 (EXP2-0161〜0163 の結果) は
+  そのまま有効である。
+- 枠組みの修正点 (2点):
+  (a) EXP2-0159 の (iii)/(iv) 棄却は「未判定（裏付け不足）」へ格下げされ
+  たため、本波の事前固定・結果にあった「(iii)/(iv) の単独説明は既に棄却
+  されており、定量化の価値は不一致のうち (iii)/(iv) が占める寄与の大きさ
+  の測定に限られる」という前提は成立しない。(iii)/(iv) は測定待ちの生きた
+  候補のままである。registry の EXP2-0159 の verdict も改訂4に合わせて
+  格下げを記録した。
+  (b) 次波 (第53弾) は、本波の結果セクションに書いた「取得の再試行の判断」
+  ではなく、改訂4の P2-a (公式式 L_H による全更新窓の再測定) とする。
+  (a) A&H レポート PDF の取得再試行と (b) DMHC フォームでの全計画一括選択
+  の可否の確認は、P2-b (締切前に公表されていた NAIC 版の値だけでの評価)
+  のための下準備として位置づける。
+- 留保: ユーザーが言及した詳細レポートと再計算コードの添付は、2026-11-15
+  時点で VM に届いていない。P2-a は改訂4に記された公式式
+  L_H = (T_H + T_{H-2}) / (T_{H-1} + T_{H-3}) と既存のローカルデータ
+  (NAIC 集計表・firstrel_items.csv の fr_health) から組み立てる。
