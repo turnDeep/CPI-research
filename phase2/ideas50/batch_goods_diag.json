@@ -1,0 +1,102 @@
+{
+ "n_oos": 78,
+ "sse27_total": 1.7485183505572792,
+ "rmse27": 0.1497227502092502,
+ "implied_weights": {
+  "intercept": 0.002742268243164507,
+  "goods": 0.2577631977348516,
+  "services": 0.7348864213931807,
+  "r2": 0.9971361638697155
+ },
+ "cell_error_stats": {
+  "goods": {
+   "rmse_cell_mom": 0.409688822176007,
+   "corr_e27_contrib": 0.6101196896916097,
+   "contrib_sq_over_sse27": 0.49747866444391214,
+   "cov_dominant": 0.46577751183324495,
+   "n_dominant_months": 26,
+   "top_dominant_months": [
+    {
+     "month": "2021-04",
+     "e27": 0.613,
+     "e27_sq_share": 0.215
+    },
+    {
+     "month": "2021-06",
+     "e27": 0.41,
+     "e27_sq_share": 0.096
+    },
+    {
+     "month": "2022-05",
+     "e27": 0.21,
+     "e27_sq_share": 0.025
+    },
+    {
+     "month": "2021-07",
+     "e27": -0.203,
+     "e27_sq_share": 0.024
+    },
+    {
+     "month": "2022-11",
+     "e27": -0.185,
+     "e27_sq_share": 0.02
+    }
+   ]
+  },
+  "services": {
+   "rmse_cell_mom": 0.1657556472743328,
+   "corr_e27_contrib": 0.6897735752200956,
+   "contrib_sq_over_sse27": 0.6619139306784732,
+   "cov_dominant": 0.526747125628152,
+   "n_dominant_months": 44,
+   "top_dominant_months": [
+    {
+     "month": "2020-07",
+     "e27": 0.385,
+     "e27_sq_share": 0.085
+    },
+    {
+     "month": "2022-04",
+     "e27": 0.31,
+     "e27_sq_share": 0.055
+    },
+    {
+     "month": "2026-06",
+     "e27": -0.25,
+     "e27_sq_share": 0.036
+    },
+    {
+     "month": "2022-07",
+     "e27": -0.243,
+     "e27_sq_share": 0.034
+    },
+    {
+     "month": "2022-08",
+     "e27": 0.23,
+     "e27_sq_share": 0.03
+    }
+   ]
+  }
+ },
+ "e27_on_cell_contrib_regression": {
+  "coef_goods": 0.7160622098216086,
+  "coef_services": 0.734662323058036,
+  "r2": 0.7321632499915991
+ },
+ "telecom_regime_split_2025_07": {
+  "post": {
+   "n": 12,
+   "mean_abs_es_serv_cell": 0.09047576031434601,
+   "mean_abs_e27": 0.09397578162892371,
+   "rmse_e27": 0.10915154159215593,
+   "sse_share": 0.08176563222099639
+  },
+  "pre": {
+   "n": 66,
+   "mean_abs_es_serv_cell": 0.1380279477812354,
+   "mean_abs_e27": 0.11596885691316113,
+   "rmse_e27": 0.1559695795016077,
+   "sse_share": 0.9182343677790037
+  }
+ }
+}
