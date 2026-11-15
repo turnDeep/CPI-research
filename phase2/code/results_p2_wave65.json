@@ -1,0 +1,113 @@
+{
+ "wave": 65,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "note": "Revision 11 deliverables 1-3. All diagnostic / re-aggregation. No new model, no candidate, no adoption.",
+ "EXP2-0195": {
+  "file": "monthly_error_table.csv",
+  "months_total": 82,
+  "in_oos78": 78,
+  "excluded_months": [
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01"
+  ],
+  "check_rmse_0027_from_table": 0.1497227502092502
+ },
+ "EXP2-0196": {
+  "file": "indicator_bls_mapping.csv",
+  "rows": 8,
+  "indicators": [
+   "ZORI (Zillow Observed Rent Index)",
+   "Manheim MUVVI (中古車卸売価格指数)",
+   "J.D. Power 中古車評価額",
+   "PPI 定期航空 (PCU481111481111)",
+   "PPI ホテル (PCU721110721110)",
+   "PPI 健康保険業者 (PCU524114524114)",
+   "TSA 空港検問所スループット",
+   "NAIC 財務集計 (Table 1 等)"
+  ]
+ },
+ "EXP2-0197": {
+  "set69": {
+   "label": "wave64_69m (2020-01..2025-09)",
+   "n_months": 69,
+   "rmse_base": 0.13247007645592154,
+   "rmse_gap": 0.13403230304411917,
+   "rmse_dist6": 0.13456048311082494,
+   "rmse_naive_prev": 0.14400263413285724,
+   "paired_base_vs_gap": {
+    "n": 69,
+    "t": -0.1961761927663587,
+    "p": 0.8450573547443996,
+    "dmse_base_minus_arm": -0.0004163371030728964
+   },
+   "paired_base_vs_dist6": {
+    "n": 69,
+    "t": -0.5156838150117562,
+    "p": 0.6077479032018642,
+    "dmse_base_minus_arm": -0.000558202458780909
+   },
+   "y_maxdiff_gap_vs_base": 0.0
+  },
+  "set78_ref": {
+   "label": "oos_78m",
+   "n_months": 78,
+   "rmse_base": 0.13699244230951352,
+   "rmse_gap": 0.13706361122053448,
+   "rmse_dist6": 0.13865024617251795,
+   "rmse_naive_prev": 0.14811614952312396,
+   "paired_base_vs_gap": {
+    "n": 78,
+    "t": -0.010320968677058178,
+    "p": 0.9917918987744604,
+    "dmse_base_minus_arm": -1.9504270888438022e-05
+   },
+   "paired_base_vs_dist6": {
+    "n": 78,
+    "t": -0.47214400925824146,
+    "p": 0.6381593478001403,
+    "dmse_base_minus_arm": -0.000456961513774449
+   },
+   "y_maxdiff_gap_vs_base": 0.0
+  },
+  "reproduction_check": {
+   "base": 0.13699244230951352,
+   "gap": 0.13706361122053448,
+   "dist6": 0.13865024617251795,
+   "published": {
+    "base": 0.137,
+    "gap": 0.1371,
+    "dist6": 0.1387
+   }
+  },
+  "dev_ref": {
+   "rmse_base_common17": 0.08868527806746672,
+   "rmse_gap_common": 0.08658489017314146,
+   "paired_base_vs_gap_dev": {
+    "n": 17,
+    "t": 0.5663165178759507,
+    "p": 0.5790362558238786,
+    "dmse_base_minus_arm": 0.0003681353396089286
+   },
+   "rmse_base_dev_all": 0.08472055197320588,
+   "n_base_dev": 48,
+   "n_gap_dev": 17,
+   "rmse_dist6_common": 0.08738944887323671,
+   "paired_base_vs_dist6_dev": {
+    "n": 20,
+    "t": 0.7602017059906937,
+    "p": 0.45646444556810195,
+    "dmse_base_minus_arm": 0.0003429680157414006
+   },
+   "n_dist6_dev": 20
+  },
+  "spec_differences": "Wave43 gap12 = rolling12 sum (min_periods=6) of (zori__mom_t - fr_shelter_{t-1}), one feature in an ElasticNet item model (base lags + gap12, alpha 0.03, l1 0.2, expanding origin, ew60, MIN_TRAIN=36). Wave64 gap12 = reference-month aligned diff, rolling12 full sum, shifted so target t uses t-12..t-1, used directly vs surprise / as a core correction, not via an item model. Wave43 DEV eval months differ by arm (gap 17, dist6 20, base 48). Target y is fr_shelter (first release) in both."
+ }
+}
