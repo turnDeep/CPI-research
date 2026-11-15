@@ -1,0 +1,136 @@
+{
+  "wave": 66,
+  "date": "2026-11-16",
+  "baseline": {
+    "headline": "EXP2-0020",
+    "headline_oos": 0.1732,
+    "core": "EXP2-0027",
+    "core_oos": 0.1497
+  },
+  "note": "Revision 11 next work (a): survey of current-month price data availability for airfare and lodging. Diagnostic only. No new model, no candidate, no adoption. Return to waiting.",
+  "EXP2-0198": {
+    "kind": "survey",
+    "error_table_diag": {
+      "n_oos78": 78,
+      "corr_e27_vs_firstrel": {
+        "fr_shelter": {
+          "corr": 0.1512438714397928,
+          "n": 78
+        },
+        "fr_air": {
+          "corr": 0.4263695774904803,
+          "n": 78
+        },
+        "fr_lodg": {
+          "corr": 0.33094384588339976,
+          "n": 78
+        },
+        "fr_health": {
+          "corr": 0.24668033675823037,
+          "n": 78
+        },
+        "fr_auto": {
+          "corr": 0.38551547467893227,
+          "n": 78
+        }
+      },
+      "item_model_err_vs_e27": {
+        "w43_air_base_pred": {
+          "corr_with_e27": -0.3272531549800126,
+          "rmse": 4.279334748658081,
+          "n": 78
+        },
+        "w43_air_ppi_pred": {
+          "corr_with_e27": -0.28392994643320607,
+          "rmse": 4.392586627643021,
+          "n": 78
+        },
+        "w43_lodg_base_pred": {
+          "corr_with_e27": -0.3348106884444348,
+          "rmse": 2.8563718241573683,
+          "n": 78
+        },
+        "w43_lodg_ppi_pred": {
+          "corr_with_e27": -0.3285624378546263,
+          "rmse": 2.9340741241027053,
+          "n": 78
+        },
+        "w43_shelter_base_pred": {
+          "corr_with_e27": -0.4323557830415272,
+          "rmse": 0.13699244230951352,
+          "n": 78
+        },
+        "w43_health_base_pred": {
+          "corr_with_e27": -0.1250567534752426,
+          "rmse": 1.0533521494822273,
+          "n": 78
+        },
+        "bu_pred_goods": {
+          "corr_with_e27": -0.6101196896916101,
+          "rmse": 0.409688822176007,
+          "n": 78
+        },
+        "bu_pred_serv": {
+          "corr_with_e27": -0.689773575220095,
+          "rmse": 0.1657556472743328,
+          "n": 78
+        }
+      },
+      "top_abs_e27_months": [
+        {
+          "month": "2021-04",
+          "e27": 0.612558145114457,
+          "fr_air": 10.173500786817534,
+          "fr_lodg": 7.645703087263134,
+          "fr_shelter": 0.3999769710228751,
+          "fr_health": -0.9629773477570547
+        },
+        {
+          "month": "2021-06",
+          "e27": 0.4102340260194565,
+          "fr_air": 2.7290431765416345,
+          "fr_lodg": 6.952363318286592,
+          "fr_shelter": 0.49049847283451076,
+          "fr_health": -0.9906759906759821
+        },
+        {
+          "month": "2020-07",
+          "e27": 0.38497803908578127,
+          "fr_air": 5.4295248195763035,
+          "fr_lodg": 1.1884219315335454,
+          "fr_shelter": 0.23499488540543734,
+          "fr_health": 1.1292655664409068
+        },
+        {
+          "month": "2022-04",
+          "e27": 0.3101006035244411,
+          "fr_air": 18.60654532740542,
+          "fr_lodg": 1.7413818531405445,
+          "fr_shelter": 0.5119532719989772,
+          "fr_health": 2.043720915356695
+        },
+        {
+          "month": "2026-06",
+          "e27": -0.2502527113030134,
+          "fr_air": 0.21411952294951853,
+          "fr_lodg": -2.3233835166463157,
+          "fr_shelter": 0.1175239136631534,
+          "fr_health": -0.46298308916229436
+        }
+      ]
+    },
+    "lodging_upper_bound_note": {
+      "w_lodg_in_core": 0.017,
+      "lodg_item_model_rmse_w43_base": 2.8563718241573683,
+      "orthogonal_bound_core_rmse_if_lodging_perfect": 0.14160571831894436,
+      "note": "概算の上限 (直交分解)。第43弾宿泊項目モデル誤差をコア内ウェイトで換算したもの。0027 の誤差を項目へ分配したものではない。"
+    },
+    "survey_verdict": {
+      "airfare": "no candidate",
+      "lodging": "no candidate",
+      "str_weekly_adr": "passes timing gate only; not adopted as candidate (mix-affected realized average, not matched-condition price; no archived history; programmatic fetch returns 403 on costar.com and hospitalitynet.org as of 2026-11-16; forward-only design not started in this wave)",
+      "mapping_rows_added": 5,
+      "mapping_rows_total": 13
+    }
+  }
+}
