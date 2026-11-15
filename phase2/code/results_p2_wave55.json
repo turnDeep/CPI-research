@@ -28,7 +28,7 @@
     "file": "2023-ye",
     "url": "https://content.naic.org/sites/default/files/2023-ye-snapshot.pdf",
     "direct_curl_http": "403",
-    "direct_curl_size": 5836,
+    "direct_curl_size": 3275,
     "direct_curl_is_pdf": false,
     "availability_status": 200,
     "n_snapshots": 0,
@@ -41,7 +41,7 @@
     "file": "2024-ye",
     "url": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
     "direct_curl_http": "403",
-    "direct_curl_size": 1906,
+    "direct_curl_size": 3275,
     "direct_curl_is_pdf": false,
     "availability_status": 200,
     "n_snapshots": 0,
@@ -74,7 +74,21 @@
     "file": "CDX prefix search annual-health",
     "url": "http://web.archive.org/cdx/search/cdx?url=content.naic.org/sites/default/files/&matchType=prefix&filter=original:.*annual-health.*&output=json&collapse=urlkey&limit=500",
     "prefix_search": {
-     "cdx_status": "TimeoutError: timed out"
+     "attempts": [
+      {
+       "try": 1,
+       "cdx_status": "TimeoutError: timed out"
+      },
+      {
+       "try": 2,
+       "cdx_status": "TimeoutError: timed out"
+      },
+      {
+       "try": 3,
+       "cdx_status": 503
+      }
+     ],
+     "cdx_status": 503
     }
    }
   ],
@@ -94,6 +108,28 @@
     "2024-ye": "https://content.naic.org/sites/default/files/2024-ye-snapshot.pdf",
     "2025-2q": "https://content.naic.org/sites/default/files/2025-2q-snapshots.pdf",
     "2025-ye": "https://content.naic.org/sites/default/files/2025-ye-snapshot.pdf"
+   },
+   "ye2025_values": {
+    "2021": {
+     "hme": 782708,
+     "nep": 898044
+    },
+    "2022": {
+     "hme": 869054,
+     "nep": 1007592
+    },
+    "2023": {
+     "hme": 954616,
+     "nep": 1096140
+    },
+    "2024": {
+     "hme": 1039844,
+     "nep": 1160417
+    },
+    "2025": {
+     "hme": 1194003,
+     "nep": 1313367
+    }
    }
   },
   "notes": [
@@ -2688,7 +2724,8 @@
       "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
       "csv_match": true,
       "pdf_text_match": null,
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      },
      "FY2023": {
       "key": "FY 2023 (版 2024)",
@@ -2699,10 +2736,12 @@
       "creation": "2025-05-28 (pdfinfo 実測)",
       "csv_match": true,
       "pdf_text_match": {
+       "table_in_text_layer": false,
        "nep_in_text": false,
        "hme_in_text": false
       },
-      "snapshot_2026q2_match": null
+      "snapshot_2026q2_match": null,
+      "ye2025_snapshot_match": true
      },
      "H12023": {
       "key": "H1 2023 (版 2024)",
@@ -2713,7 +2752,8 @@
       "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
       "csv_match": true,
       "pdf_text_match": null,
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      },
      "H12022": {
       "key": "H1 2022 (版 2024)",
@@ -2724,7 +2764,8 @@
       "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
       "csv_match": true,
       "pdf_text_match": null,
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      },
      "FY2022": {
       "key": "FY 2022 (版 2024)",
@@ -2735,17 +2776,19 @@
       "creation": "2025-05-28 (pdfinfo 実測)",
       "csv_match": true,
       "pdf_text_match": {
+       "table_in_text_layer": false,
        "nep_in_text": false,
        "hme_in_text": false
       },
-      "snapshot_2026q2_match": null
+      "snapshot_2026q2_match": null,
+      "ye2025_snapshot_match": true
      }
     },
     "endpoints_old_to_new": [
-     "2024-H1",
-     "2023-H2",
+     "2022-H2",
      "2023-H1",
-     "2022-H2"
+     "2023-H2",
+     "2024-H1"
     ],
     "r_ttm_old_to_new": [
      0.137196,
@@ -2753,12 +2796,14 @@
      0.153836,
      0.159412
     ],
-    "rel_independent": 1.05715,
+    "rel_independent": 0.94594,
     "rel_json_wave53": 0.945941,
-    "rel_diff": 0.111209025,
-    "monthly_m_independent_pct": 0.9306,
+    "rel_diff": -1.467e-06,
+    "rel_from_json_rounded_t4": 0.945941,
+    "rel_from_json_rounded_t4_diff": 2.7e-08,
+    "monthly_m_independent_pct": -0.922,
     "monthly_m_json_pct": -0.922,
-    "cum6_independent_pct": 5.715,
+    "cum6_independent_pct": -5.406,
     "cum6_json_pct": -5.4059,
     "actual_cum_pct": 2.0861,
     "sign_match": false,
@@ -2791,10 +2836,12 @@
       "creation": "2026-10-14 (pdfinfo 実測)",
       "csv_match": true,
       "pdf_text_match": {
+       "table_in_text_layer": false,
        "nep_in_text": false,
        "hme_in_text": false
       },
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      },
      "FY2024": {
       "key": "FY 2024 (版 2024)",
@@ -2805,10 +2852,12 @@
       "creation": "2025-05-28 (pdfinfo 実測)",
       "csv_match": true,
       "pdf_text_match": {
+       "table_in_text_layer": false,
        "nep_in_text": false,
        "hme_in_text": false
       },
-      "snapshot_2026q2_match": null
+      "snapshot_2026q2_match": null,
+      "ye2025_snapshot_match": true
      },
      "H12024": {
       "key": "H1 2024 (版 2024)",
@@ -2819,7 +2868,8 @@
       "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
       "csv_match": true,
       "pdf_text_match": null,
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      },
      "FY2023": {
       "key": "FY 2023 (版 2024)",
@@ -2830,10 +2880,12 @@
       "creation": "2025-05-28 (pdfinfo 実測)",
       "csv_match": true,
       "pdf_text_match": {
+       "table_in_text_layer": false,
        "nep_in_text": false,
        "hme_in_text": false
       },
-      "snapshot_2026q2_match": null
+      "snapshot_2026q2_match": null,
+      "ye2025_snapshot_match": true
      },
      "H12023": {
       "key": "H1 2023 (版 2024)",
@@ -2844,14 +2896,15 @@
       "creation": "2024 mid-year: 2024-10-23 (検索エンジン Last Updated。一次証拠ではない)",
       "csv_match": true,
       "pdf_text_match": null,
-      "snapshot_2026q2_match": true
+      "snapshot_2026q2_match": true,
+      "ye2025_snapshot_match": null
      }
     },
     "endpoints_old_to_new": [
-     "2025-H1",
-     "2024-H2",
+     "2023-H2",
      "2024-H1",
-     "2023-H2"
+     "2024-H2",
+     "2025-H1"
     ],
     "r_ttm_old_to_new": [
      0.112923,
@@ -2859,12 +2912,14 @@
      0.137196,
      0.148252
     ],
-    "rel_independent": 1.05632,
+    "rel_independent": 0.946683,
     "rel_json_wave53": 0.946685,
-    "rel_diff": 0.109634765,
-    "monthly_m_independent_pct": 0.9174,
+    "rel_diff": -1.966e-06,
+    "rel_from_json_rounded_t4": 0.946685,
+    "rel_from_json_rounded_t4_diff": 3.39e-07,
+    "monthly_m_independent_pct": -0.909,
     "monthly_m_json_pct": -0.909,
-    "cum6_independent_pct": 5.632,
+    "cum6_independent_pct": -5.3317,
     "cum6_json_pct": -5.3315,
     "actual_cum_pct": -1.8668,
     "sign_match": true,
@@ -2920,6 +2975,7 @@
    "data_filed_as_of": null,
    "creation_date": "Wed Aug 19 13:07:27 2026 UTC"
   },
+  "ye2025_values_source": "wave55_browser_notes.json の ye2025_values (browser.open テキスト取得、2026-11-15)。",
   "fr_health_bls_level_checks": {
    "2025-04": {
     "level": 147.173,
@@ -2951,20 +3007,21 @@
    }
   },
   "phase2_text_checks_wave53": {
-   "2025-04 REL 0.945941": false,
-   "2026-04 REL 0.946685": false,
-   "2025-04 再構成6か月 -5.4059": false,
-   "2026-04 再構成6か月 -5.3315": false,
-   "2025-04 実績6か月 2.0861": false,
-   "2026-04 実績6か月 -1.8668": false,
-   "2025-04 月次 -0.922": false,
-   "2026-04 月次 -0.909": false
+   "2025-04 REのみ再構成6か月（本文 -5.41% vs JSON -5.4059%)": true,
+   "2025-04 実績6か月（本文 2.09% vs JSON 2.0861%)": true,
+   "2025-04 完全形6か月（本文 -3.74% vs JSON -3.7405%)": true,
+   "2025-04 REのみ符号（本文 ✗ vs JSON ✗)": true,
+   "2026-04 REのみ再構成6か月（本文 -5.33% vs JSON -5.3315%)": true,
+   "2026-04 実績6か月（本文 -1.87% vs JSON -1.8668%)": true,
+   "2026-04 完全形6か月（本文 -5.11% vs JSON -5.1133%)": true,
+   "2026-04 REのみ符号（本文 ✓ vs JSON ✓)": true
   },
   "notes": [
    "原資料→抽出値→ naic_health_aggregates.csv → results_p2_wave53.json の対応を確認した。",
-   "REL は TRACE_HALVES から独立に再計算し (w50/w53 を使わない)、JSON と突き合わせた。",
+   "REL は TRACE_HALVES から独立に再計算し (w50/w53 を使わない)、JSON と突き合わせた。第53弾は TTM 比率を小数6桁に丸めてから REL を計算しているため、完全精度の再計算との差は最大 2e-06 まで残る。JSON の丸め済み TTM 比率からの再計算では差は 4e-07 以下である。",
    "実績側は firstrel_items.csv の fr_health を使い、4か月をローカル BLS API 水準から照合した。",
-   "2024 mid-year レポートの PDF はローカルに無く、H1 2024・H1 2023 (2024年版)・H1 2022 の原資料確認は集計 CSV と 2026-2Q スナップショット列による。"
+   "2024 mid-year レポートの PDF はローカルに無く、H1 2024・H1 2023 (2024年版)・H1 2022 の原資料確認は集計 CSV と 2026-2Q スナップショット列による。",
+   "2024 annual・2026 mid-year の Table 1 は PDF のテキスト層になく (画像)、FY 値と H1 2025 の原資料テキスト照合はできない。FY 値は 2025年末スナップショット (別出版物・ブラウザ経由テキスト取得) でも一致することを確認した。"
   ]
  }
 }

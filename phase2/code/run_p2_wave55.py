@@ -217,19 +217,36 @@ def exp0172():
         r.update(wayback_available(url))
         r.update(cdx_exact(url))
         attempts.append(r)
-    # CDX prefix 検索 (annual-health)。タイムアウトしたらその旨を記録する。
+    # CDX prefix 検索 (annual-health)。CDX は不安定なため最大3回まで再試行し、各回の状態を記録する。
     q = ("http://web.archive.org/cdx/search/cdx?"
          "url=content.naic.org/sites/default/files/&matchType=prefix"
          "&filter=original:.*annual-health.*&output=json&collapse=urlkey&limit=500")
-    st, body = http_get(q, timeout=40)
-    prefix = {"cdx_status": st}
-    if st == 200:
-        try:
-            rows = json.loads(body)
-            prefix["n_urls"] = max(0, len(rows) - 1) if rows else 0
-            prefix["urls"] = sorted({row[0] for row in rows[1:]}) if rows else []
-        except Exception:
-            prefix["n_urls"] = "parse-error"
+    prefix = {"attempts": []}
+    for i in range(3):
+        st, body = http_get(q, timeout=40)
+        att = {"try": i + 1, "cdx_status": st}
+        if st == 200:
+            try:
+                rows = json.loads(body)
+                seen = {}
+                for row in rows[1:]:
+                    if len(row) >= 3:
+                        seen.setdefault(row[2], []).append(row[1])
+                att["n_urls"] = len(seen)
+                att["urls"] = sorted(seen.keys())
+                att["captures"] = {u: {"first": min(ts), "last": max(ts), "n": len(ts)}
+                                  for u, ts in sorted(seen.items())}
+                prefix.update(att)
+                break
+            except Exception:
+                att["n_urls"] = "parse-error"
+                prefix.update(att)
+                break
+        prefix["attempts"].append(att)
+        prefix["cdx_status"] = st
+        if i < 2:
+            import time as _time
+            _time.sleep(5)
     attempts.append({"file": "CDX prefix search annual-health", "url": q,
                      "prefix_search": prefix})
     # ブラウザ経由の観測 (operator が browser.open / browser.browse で取得したもの)。
@@ -462,9 +479,14 @@ def _ttm_local(end_year, end_half, halves):
             h1["hme"] + fy["hme"] - h1p["hme"])
 
 
-def _pdf_contains_number(pdf_path, number):
+def _pdf_table_check(pdf_path, nep, hme):
+    """原資料 PDF の Table 1 がテキスト層にあるかを確認する。
+    2024 annual・2026 mid-year の Table 1 は画像のためテキスト抽出できず、
+    その場合は table_in_text_layer=False として「値なし」とは区別する。"""
     txt = pdf_text(pdf_path)
-    return (f"{number:,}" in txt) or (str(number) in txt)
+    return {"table_in_text_layer": ("Net Earned Premium" in txt),
+            "nep_in_text": (f"{nep:,}" in txt) or (str(nep) in txt),
+            "hme_in_text": (f"{hme:,}" in txt) or (str(hme) in txt)}
 
 
 def load_bls_levels():
@@ -486,6 +508,12 @@ def exp0171():
     # 2026-2Q スナップショット (ローカル PDF) の Health Entities 表を照合用に読む。
     snap26 = parse_snapshot_health(
         os.path.join(HERE, "p2_naic", "naic_2026_2q_snapshots.pdf"))
+    # 2025年末スナップショット (browser.open テキスト取得) の FY 値 (照合用)。
+    ye25 = {}
+    notes_path = os.path.join(HERE, "wave55_browser_notes.json")
+    if os.path.exists(notes_path):
+        notes = json.load(open(notes_path))
+        ye25 = {int(y): v for y, v in notes.get("ye2025_values", {}).items()}
     fr = pd.read_csv(os.path.join(HERE, "firstrel_items.csv"),
                      index_col=0, parse_dates=True)["fr_health"]
     levels = load_bls_levels()
@@ -506,39 +534,50 @@ def exp0171():
             src = info["source"]
             if src.startswith("p2_naic/"):
                 p = os.path.join(HERE, src)
-                pdf_match = {"nep_in_text": _pdf_contains_number(p, info["nep"]),
-                             "hme_in_text": _pdf_contains_number(p, info["hme"])}
+                pdf_match = _pdf_table_check(p, info["nep"], info["hme"])
             snap_match = None
             if info["snapshot_col"] is not None:
                 v = snap26["values"].get(str(info["snapshot_col"]))
                 snap_match = bool(v is not None
                                   and v.get("nep") == info["nep"]
                                   and v.get("hme") == info["hme"])
+            ye_match = None
+            if period == "FY" and year in ye25:
+                ye_match = bool(ye25[year].get("nep") == info["nep"]
+                                and ye25[year].get("hme") == info["hme"])
             halves_check[f"{label[0]}{label[1]}"] = {
                 "key": f"{key[0]} {key[1]} (版 {key[2]})",
                 "nep": info["nep"], "hme": info["hme"],
                 "re_pct": round((info["nep"] - info["hme"]) / info["hme"] * 100, 4),
                 "source": src, "creation": info["creation"],
                 "csv_match": csv_match, "pdf_text_match": pdf_match,
-                "snapshot_2026q2_match": snap_match}
-        # 独立な再計算 (w50/w53 を使わない)。
+                "snapshot_2026q2_match": snap_match,
+                "ye2025_snapshot_match": ye_match}
+        # 独立な再計算 (w50/w53 を使わない)。endpoints は新しい順で並べてあるため
+        # t4 はそのまま [T_H, T_{H-1}, T_{H-2}, T_{H-3}] である (反転しない)。
         t4 = []
         for (y, h) in spec["endpoints"]:
             nep, hme = _ttm_local(y, h, spec["halves"])
             t4.append(_r_local(nep, hme))
-        t4_new = t4[::-1]  # 新しい順 [T_H, T_{H-1}, T_{H-2}, T_{H-3}]
+        t4_new = t4
         rel_ind = (t4_new[0] + t4_new[2]) / (t4_new[1] + t4_new[3])
         rel_json = W53["exp2_0164"]["rel"][upd]
+        # 第53弾は TTM 比率を小数6桁に丸めてから REL を計算しているため、
+        # JSON の丸め済み TTM 比率からの再計算も併せて記録する。
+        t4_json = W53["exp2_0164"]["ttm_table"][upd]["r_ttm_new_to_old"]
+        rel_from_json_t4 = (t4_json[0] + t4_json[2]) / (t4_json[1] + t4_json[3])
         w = w53_windows[upd]
         months = pd.date_range(pd.Timestamp(upd + "-01"), periods=6, freq="MS")
         actual = fr.reindex(months)
         trace[upd] = {
             "halves": halves_check,
-            "endpoints_old_to_new": [f"{y}-H{h}" for (y, h) in spec["endpoints"]],
+            "endpoints_old_to_new": [f"{y}-H{h}" for (y, h) in spec["endpoints"][::-1]],
             "r_ttm_old_to_new": [round(v, 6) for v in t4],
             "rel_independent": round(rel_ind, 6),
             "rel_json_wave53": rel_json,
             "rel_diff": round(rel_ind - rel_json, 9),
+            "rel_from_json_rounded_t4": round(rel_from_json_t4, 6),
+            "rel_from_json_rounded_t4_diff": round(rel_from_json_t4 - rel_json, 9),
             "monthly_m_independent_pct": round((rel_ind ** (1 / 6) - 1) * 100, 4),
             "monthly_m_json_pct": w["monthly_recon_pct"],
             "cum6_independent_pct": round((rel_ind - 1) * 100, 4),
@@ -570,30 +609,63 @@ def exp0171():
             "match": bool(mom is not None and not pd.isna(fr.loc[ts])
                           and abs(mom - float(fr.loc[ts])) < 0.002),
         }
-    # PHASE2.md 第53弾結果の本文中の当該2窓の数値が JSON と一致するか。
+    # PHASE2.md 第53弾結果の本文中の当該2窓の数値照合 (results_p2_wave53.json との対応)。
+    # 本文は小数第2位までの % 表示なので、JSON 値を同じ桁に丸めたものと比較する
+    # (REL の小数6桁は本文に出てこないため、表の % 値で照合する)。
     text = open(os.path.join(HERE, "PHASE2.md"), encoding="utf-8").read()
     sec = text.split("## 第53弾 結果", 1)[1].split("## 第54弾の事前固定", 1)[0]
-    needles = {
-        "2025-04 REL 0.945941": "0.945941",
-        "2026-04 REL 0.946685": "0.946685",
-        "2025-04 再構成6か月 -5.4059": "-5.4059",
-        "2026-04 再構成6か月 -5.3315": "-5.3315",
-        "2025-04 実績6か月 2.0861": "2.0861",
-        "2026-04 実績6か月 -1.8668": "-1.8668",
-        "2025-04 月次 -0.922": "-0.922",
-        "2026-04 月次 -0.909": "-0.909",
-    }
-    text_checks = {k: (v in sec) for k, v in needles.items()}
+    part_re, part_full = sec.split("### 実験2 EXP2-0165", 1)
+
+    def _row_value(part, upd, col):
+        m = re.search(r"\| " + re.escape(upd) + r" \| ([^|]+) \| ([^|]+) \| ([^|]+)",
+                      part)
+        if not m:
+            return None
+        v = m.group(col).replace("−", "-").replace("＋", "+").replace("%", "").strip()
+        try:
+            return float(v)
+        except ValueError:
+            return None
+
+    def _row_sign(part, upd):
+        m = re.search(r"\| " + re.escape(upd) + r" \| [^|]+ \| [^|]+ \| ([^|]+)",
+                      part)
+        if not m:
+            return None
+        return "✓" in m.group(1)
+
+    w53_full = {w["update"]: w for w in W53["exp2_0165"]["windows"]}
+    text_checks = {}
+    for upd in ("2025-04", "2026-04"):
+        w_re = w53_windows[upd]
+        w_fu = w53_full[upd]
+        t_re = _row_value(part_re, upd, 1)
+        t_ac = _row_value(part_re, upd, 2)
+        t_fu = _row_value(part_full, upd, 1)
+        text_checks[f"{upd} REのみ再構成6か月（本文 {t_re}% vs JSON {w_re['recon_cum_k_pct']}%)"] = bool(
+            t_re is not None and abs(t_re - w_re["recon_cum_k_pct"]) < 0.005 + 1e-9)
+        text_checks[f"{upd} 実績6か月（本文 {t_ac}% vs JSON {w_re['actual_cum_pct']}%)"] = bool(
+            t_ac is not None and abs(t_ac - w_re["actual_cum_pct"]) < 0.005 + 1e-9)
+        text_checks[f"{upd} 完全形6か月（本文 {t_fu}% vs JSON {w_fu['recon_cum_k_pct']}%)"] = bool(
+            t_fu is not None and abs(t_fu - w_fu["recon_cum_k_pct"]) < 0.005 + 1e-9)
+        text_checks[f"{upd} REのみ符号（本文 {'✓' if _row_sign(part_re, upd) else '✗'} vs JSON {'✓' if w_re['sign_match_k'] else '✗'})"] = bool(
+            _row_sign(part_re, upd) == w_re["sign_match_k"])
     return {"label": "EXP2-0171 2025-04・2026-04 の重点照合",
             "windows": trace,
             "snapshot_2026q2_parsed": snap26,
+            "ye2025_values_source": ("wave55_browser_notes.json の ye2025_values "
+                                     "(browser.open テキスト取得、2026-11-15)。"),
             "fr_health_bls_level_checks": fr_checks,
             "phase2_text_checks_wave53": text_checks,
             "notes": [
                 "原資料→抽出値→ naic_health_aggregates.csv → results_p2_wave53.json の対応を確認した。",
-                "REL は TRACE_HALVES から独立に再計算し (w50/w53 を使わない)、JSON と突き合わせた。",
+                "REL は TRACE_HALVES から独立に再計算し (w50/w53 を使わない)、JSON と突き合わせた。"
+                "第53弾は TTM 比率を小数6桁に丸めてから REL を計算しているため、完全精度の再計算との差は"
+                "最大 2e-06 まで残る。JSON の丸め済み TTM 比率からの再計算では差は 4e-07 以下である。",
                 "実績側は firstrel_items.csv の fr_health を使い、4か月をローカル BLS API 水準から照合した。",
                 "2024 mid-year レポートの PDF はローカルに無く、H1 2024・H1 2023 (2024年版)・H1 2022 の原資料確認は集計 CSV と 2026-2Q スナップショット列による。",
+                "2024 annual・2026 mid-year の Table 1 は PDF のテキスト層になく (画像)、FY 値と H1 2025 の原資料テキスト照合はできない。"
+                "FY 値は 2025年末スナップショット (別出版物・ブラウザ経由テキスト取得) でも一致することを確認した。",
             ]}
 
 # ------------------------------------------------------------------ 結果セクション生成・main
@@ -619,7 +691,7 @@ def build_tables(res):
     L.append("## 第55弾 結果 (2026-11-15 実行、results_p2_wave55.json)")
     L.append("")
     L.append("- 測定対応フロンティア P2 の第10波。改訂4補足3の P2-b 固定条件で実施。比較基準は据え置き: "
-             "総合 EXP2-0020 (0.1732)、コア EXP2-0027 (0.1497)。本波は診断のみ。完全形は P2-b の対象外ではなく診断扱い。")
+             "総合 EXP2-0020 (0.1732)、コア EXP2-0027 (0.1497)。本波は診断のみ。完全形（同時点 CPIMEDNS 併用）は診断扱いとする。")
     L.append(f"- 本波はユーザーのチャットでの即時実行の指示による手動起動。フォワード予測は本波では計算しない"
              f"（次回 CPI は11月分、12/10 公表予定、origin 12/9）。")
     # 要約 (数値は JSON から)。
@@ -637,6 +709,7 @@ def build_tables(res):
                 for h in w["halves"].values() if h["csv_match"])
     n_halves = sum(len(w["halves"]) for w in r171["windows"].values())
     n_text = sum(1 for k, v in r171["phase2_text_checks_wave53"].items() if v)
+    max_rel_diff = max(abs(w["rel_diff"]) for w in r171["windows"].values())
     L.append(f"- 要約: 版の交換による 2025-04・2026-04 の6か月累積の変化は、B（FYを2025 annual版に交換）で "
              f"2025-04 {focus['B:2025-04']:+.4f}pp・2026-04 {focus['B:2026-04']:+.4f}pp、"
              f"C（2024-04更新にもH1 2023の2024年版を使用）で 2025-04 {focus['C:2025-04']:+.4f}pp・"
@@ -645,7 +718,7 @@ def build_tables(res):
              + (f"D（H1 2025を2025-2Qスナップショット版に交換）は計算しなかった（2025-2Qスナップショットが得られなかったため）。"
                 if D is None else "D（H1 2025を2025-2Qスナップショット版に交換）を計算した。")
              + f"重点照合では半期値 {n_halves}件のうち集計 CSV との一致 {n_csv}件、"
-             f"REL の独立再計算は JSON との差 0（両窓）、PHASE2.md 第53弾結果の本文の数値照合は "
+             f"REL の独立再計算は JSON との差 {max_rel_diff:.2e}（両窓）、PHASE2.md 第53弾結果の本文の数値照合は "
              f"{n_text}/{len(r171['phase2_text_checks_wave53'])}件が一致した。")
     L.append("")
     L.append("### 実験1 EXP2-0172: 診断（段階1、不足版の再取得試行）")
@@ -660,9 +733,17 @@ def build_tables(res):
                  f"({a.get('n_snapshots','—')} 件) | {a.get('cdx_status','—')} "
                  f"({a.get('n_cdx_rows','—')} 行) | {'✓' if a.get('fetched') else '✗'} |")
     pref = [a for a in r172["attempts"] if "prefix_search" in a][0]["prefix_search"]
-    L.append(f"- CDX prefix 検索 (annual-health): status {pref.get('cdx_status')}、"
-             f"URL 数 {pref.get('n_urls','—')}。"
-             + (f"見つかった URL: {', '.join(pref['urls'])}。" if pref.get("urls") else ""))
+    caps = pref.get("captures", {})
+    if caps:
+        L.append(f"- CDX prefix 検索 (annual-health): status {pref.get('cdx_status')}、"
+                 f"異なる URL 数 {pref.get('n_urls','—')}。見つかった保存: " + "、".join(
+                     f"{u.split('/')[-1]}（{c['first'][:8]}〜{c['last'][:8]}、{c['n']}件）"
+                     for u, c in caps.items()) + "。"
+                 "2022・2023 annual の保存は見つからなかった。")
+    else:
+        att = ", ".join(f"試行{a['try']}: {a['cdx_status']}" for a in pref.get("attempts", []))
+        L.append(f"- CDX prefix 検索 (annual-health): {att or 'status ' + str(pref.get('cdx_status'))} で失敗し、"
+                 "保存の有無はこの波では判定できなかった。2022・2023 annual の保存の有無は未確認のまま残る。")
     obs = r172.get("browser_observations")
     if obs:
         L.append(f"- ブラウザ経由の観測（{obs.get('method','')}、{obs.get('date','')}）: "
@@ -670,8 +751,8 @@ def build_tables(res):
         for item in obs.get("items", []):
             L.append(f"  - {item}")
     if r172.get("snapshot_2025q2") is None:
-        L.append("- 2025-2Q スナップショットは3経路（直接・Wayback・CDX）いずれでも得られなかった。"
-                 "2026-2Q 版が Wayback にも保存されていないことから、四半期スナップショットは Wayback の収集対象外とみられる。"
+        L.append("- 2025-2Q スナップショットは3経路（直接・Wayback・CDX）いずれでも得られず、"
+                 "browser.browse でも NAIC の 404 ページが表示された（上記のブラウザ経由の観測を参照）。"
                  "したがって H1 2025 の締切前版は未確認のままで、2026-04 窓の H1 2025 入力は P2-b では未検証とする。")
     L.append("")
     L.append("### 実験2 EXP2-0170: 診断（段階1、版だけを変更する比較）")
@@ -724,21 +805,28 @@ def build_tables(res):
         w = r171["windows"][upd]
         L.append(f"#### {upd} 更新（TTM 入力: {', '.join(w['endpoints_old_to_new'])}）")
         L.append("")
-        L.append("| 半期値 | NEP ($m) | HME ($m) | RE 比率 | 出所 | CSV 一致 | PDF テキスト | 2026-2Q スナップショット |")
-        L.append("|---|---|---|---|---|---|---|---|")
+        L.append("| 半期値 | NEP ($m) | HME ($m) | RE 比率 | 出所 | CSV | PDFテキスト | 2026-2Q | 2025年末 |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
         for hk, h in w["halves"].items():
             pdf = h["pdf_text_match"]
-            pdf_s = "—" if pdf is None else (
-                f"NEP {_chk(pdf['nep_in_text'])}/HME {_chk(pdf['hme_in_text'])}")
+            if pdf is None:
+                pdf_s = "—"
+            elif not pdf["table_in_text_layer"]:
+                pdf_s = "—（表は画像）"
+            else:
+                pdf_s = (f"NEP {_chk(pdf['nep_in_text'])}/"
+                         f"HME {_chk(pdf['hme_in_text'])}")
             L.append(f"| {h['key']} | {h['nep']:,} | {h['hme']:,} | {h['re_pct']:.4f}% | "
                      f"{h['source']}（{h['creation']}） | {_chk(h['csv_match'])} | {pdf_s} | "
-                     f"{_chk(h['snapshot_2026q2_match'])} |")
+                     f"{_chk(h['snapshot_2026q2_match'])} | {_chk(h.get('ye2025_snapshot_match'))} |")
         L.append(f"- TTM 比率（古い順）: {', '.join(f'{v:.6f}' for v in w['r_ttm_old_to_new'])}。"
                  f"REL の独立再計算 {w['rel_independent']:.6f} に対し JSON {w['rel_json_wave53']:.6f}、"
-                 f"差 {w['rel_diff']:.2e}。6か月累積は独立 {w['cum6_independent_pct']:.4f}% に対し "
+                 f"差 {w['rel_diff']:.2e}（第53弾の TTM 比率の小数6桁への丸めによる。"
+                 f"JSON の丸め済み TTM 比率からの再計算では差 {w['rel_from_json_rounded_t4_diff']:.2e}）。"
+                 f"6か月累積は独立 {w['cum6_independent_pct']:.4f}% に対し "
                  f"JSON {w['cum6_json_pct']:.4f}%、実績 {w['actual_cum_pct']:.4f}%、符号 "
                  f"{'一致' if w['sign_match'] else '不一致'}。")
-        L.append(f"- 月次実績（fr_health、12か月分の当該6か月）: "
+        L.append(f"- 月次実績（fr_health、当該6か月）: "
                  f"{', '.join('—' if v is None else f'{v:.4f}' for v in w['monthly_actual_pct'])}。"
                  f"JSON の月次実績との一致: {'✓' if w['monthly_actual_match'] else '✗'}。")
         L.append("")
@@ -758,7 +846,10 @@ def build_tables(res):
     L.append("- 解釈（診断のため合否判定なし）: 重点2窓の入力と集計は、原資料・集計 CSV・JSON・本文の4者で一致し、"
              "転記や集計の誤りは見つからなかった。2024 mid-year レポートの PDF はローカルに無いため、"
              "H1 2024・H1 2023（2024年版）・H1 2022 の原資料確認は集計 CSV と 2026-2Q スナップショット列による"
-             "（両者とも一致）。2025-04 の符号不一致と 2026-04 の振幅過大は、入力の版・抽出・集計の誤りでは説明できない。")
+             "（両者とも一致）。2024 annual・2026 mid-year の Table 1 は PDF のテキスト層になく（画像）、"
+             "FY 値と H1 2025 の原資料テキスト照合はできないが、FY 値は 2025年末スナップショット（別出版物）でも一致し、"
+             "H1 2025 は 2026-2Q スナップショット列と一致した。2025-04 の符号不一致と 2026-04 の振幅過大は、"
+             "入力の版・抽出・集計の誤りでは説明できない。")
     L.append("")
     L.append("### まとめと次波")
     L.append("")
