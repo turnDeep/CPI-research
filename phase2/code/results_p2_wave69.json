@@ -1,0 +1,56 @@
+{
+ "wave": 69,
+ "provenance": {
+  "rows": 130,
+  "value_columns_unchanged": true,
+  "distinct_snapshot_files_air": 129,
+  "distinct_snapshot_files_hotel": 129
+ },
+ "b0common": {
+  "repro_b0_maxdiff": 0.0,
+  "repro_b1_on_maxdiff": 0.0,
+  "train_sets_identical_all_origins": true,
+  "n_eval": 78,
+  "n_on": 15,
+  "b0common_missing_on": 0,
+  "restrict_effect_bc_vs_b0": {
+   "rmse_all": {
+    "b0": 4.392586627643021,
+    "b0common": 5.555414248102835
+   },
+   "rmse_on15": {
+    "b0": 5.336792981642071,
+    "b0common": 5.46958431834257
+   },
+   "paired_t_all": -1.881674191622747,
+   "paired_t_on15": -0.26461990134699365
+  },
+  "added_effect_b1_vs_bc": {
+   "rmse_on15": {
+    "b0common": 5.46958431834257,
+    "b1": 5.784687550716063
+   },
+   "paired_t_on15": -0.6062048624243543
+  }
+ },
+ "core_diff": {
+  "n_months": 78,
+  "d_forced_zero_on_months": 0,
+  "on15": {
+   "n": 15,
+   "base_rmse": 0.14609706348496954,
+   "corrected_rmse": 0.14807353831038908,
+   "delta_mse": 0.0005814207888270443,
+   "paired_t": -0.5222606472049796
+  },
+  "all": {
+   "n": 78,
+   "base_rmse": 0.1497227502092502,
+   "corrected_rmse": 0.15009568155140435,
+   "delta_mse": 0.00011181169015904698,
+   "paired_t": -0.532937851977484
+  },
+  "z_nonzero_months": 9,
+  "beta_last": -0.02861005771151542
+ }
+}
