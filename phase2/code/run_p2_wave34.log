@@ -1,0 +1,99 @@
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+refit 0027 headline: origins=126
+refit 0027 core: origins=126
+refit S3 headline: origins=126
+refit S3 core: origins=126
+repro 0027 core: maxdiff vs saved=0.0 OOS 0.149723 (published 0.149723) n=78
+repro check S3 headline: maxdiff vs saved=0.0 (n_common=78)
+repro check S3 core: maxdiff vs saved=0.0 (n_common=78)
+repro check 0027 headline: maxdiff vs saved=0.0 (n_common=78)
+repro check 0027 core: maxdiff vs saved=0.0 (n_common=78)
+base headline: rows=130 DEV/OOS finite check
+base core: rows=126 DEV/OOS finite check
+W34_errcorr headline DEV n 41 DEV 0.1626 OOS n 78 OOS 0.1916 (naive 0.3459 ) onset 0.2332 corrected OOS 79 candidate True
+W34_errcorr core DEV n 48 DEV 0.0941 OOS n 78 OOS 0.1684 (naive 0.1891 ) onset 0.3249 corrected OOS 78 candidate True
+W34_mzcal headline DEV n 41 DEV 0.1366 OOS n 78 OOS 0.1806 (naive 0.3459 ) onset 0.2455 corrected OOS 82 candidate True
+W34_mzcal core DEV n 48 DEV 0.0866 OOS n 78 OOS 0.1568 (naive 0.1891 ) onset 0.3154 corrected OOS 78 candidate True
+MZ control: headline OOS b=0.991 corr=0.857 sd_ratio=0.865 | core OOS b=0.951 corr=0.723 sd_ratio=0.760
+MZ W34_errcorr: headline OOS b=0.876 corr=0.830 sd_ratio=0.948 | core OOS b=0.745 corr=0.649 sd_ratio=0.872
+MZ W34_mzcal: headline OOS b=1.062 corr=0.845 sd_ratio=0.796 | core OOS b=0.914 corr=0.679 sd_ratio=0.742
+persistence headline: DEV lag1=0.18041191033879375 OOS lag1=0.1501891502351733 OOS onset sign same=0.6818181818181818 (n=22)
+persistence core: DEV lag1=-0.009830416326247796 OOS lag1=0.12927515555575375 OOS onset sign same=0.375 (n=8)
+coef update direct_0027_headline: OOS fits=78
+coef update direct_0027_core: OOS fits=78
+coef update direct_S3_headline: OOS fits=78
+coef update direct_S3_core: OOS fits=78
+SAVED results_p2_wave34.json
+{
+ "W34_errcorr_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.006716910713594234,
+  "t": 1.9260865226650505
+ },
+ "W34_errcorr_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0018142420027805358,
+  "t": 0.40629487952989884
+ },
+ "W34_errcorr_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0032711837304742132,
+  "t": 0.7296979798373335
+ },
+ "W34_errcorr_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.002070029365789605,
+  "t": -0.33891260759758585
+ },
+ "W34_errcorr_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.002526930615424087,
+  "t": 0.5045060421057129
+ },
+ "W34_errcorr_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.005956161020971201,
+  "t": 2.052100613055781
+ },
+ "W34_mzcal_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0026138090093542478,
+  "t": 1.554893056217042
+ },
+ "W34_mzcal_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0022888597014594494,
+  "t": -1.0588525875033408
+ },
+ "W34_mzcal_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.000831917973765773,
+  "t": -0.3252731349797549
+ },
+ "W34_mzcal_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.005847802865080766,
+  "t": -1.2300157148699762
+ },
+ "W34_mzcal_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0012508428838670742,
+  "t": -0.33582950232878317
+ },
+ "W34_mzcal_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0021783875216800394,
+  "t": 1.1753846236496517
+ },
+ "errcorr_vs_mzcal_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004103101704239985,
+  "t": 1.113259050528423
+ },
+ "errcorr_vs_mzcal_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.003777773499291163,
+  "t": 1.5571533674939424
+ }
+}

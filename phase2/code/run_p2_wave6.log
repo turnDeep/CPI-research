@@ -1,0 +1,37 @@
+W6_bu_split_sel selected: {'headline': {'alpha': 0.01, 'l1_ratio': 0.8}, 'core': {'alpha': 0.03, 'l1_ratio': 0.5}}
+W6_bu_split_sel headline DEV 0.1423 OOS 0.1784 n 78
+W6_bu_split_sel core DEV 0.0798 OOS 0.1825 n 78
+W6_bu_goodsalpha selected: {'headline': {'alpha': 0.01, 'l1_ratio': 0.5}, 'core': {'alpha': 0.03, 'l1_ratio': 0.2}}
+W6_bu_goodsalpha headline DEV 0.1442 OOS 0.1732 n 78
+W6_bu_goodsalpha core DEV 0.081 OOS 0.1745 n 78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave6.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_b").dropna(subset=["y_new", "y_b", "pred_new", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave6.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_b").dropna(subset=["y_new", "y_b", "pred_new", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave6.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_b").dropna(subset=["y_new", "y_b", "pred_new", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave6.py:58: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_b").dropna(subset=["y_new", "y_b", "pred_new", "pred_b"])
+SAVED results_p2_wave6.json
+{
+ "W6_bu_split_sel_vs_0009_headline": {
+  "n": 78,
+  "mean_sqerr_diff_new_minus_0009": 0.0010510912764220028,
+  "t": 0.5205868586149027
+ },
+ "W6_bu_split_sel_vs_0009_core": {
+  "n": 78,
+  "mean_sqerr_diff_new_minus_0009": 0.003481927020761703,
+  "t": 1.6215426455485504
+ },
+ "W6_bu_goodsalpha_vs_0009_headline": {
+  "n": 78,
+  "mean_sqerr_diff_new_minus_0009": -0.0007610925444392466,
+  "t": -1.5938534139825662
+ },
+ "W6_bu_goodsalpha_vs_0009_core": {
+  "n": 78,
+  "mean_sqerr_diff_new_minus_0009": 0.0006057691159723162,
+  "t": 0.7115410119441248
+ }
+}

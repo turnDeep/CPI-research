@@ -1,0 +1,42 @@
+feature air__lag1: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature air__avg3: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature air__avg12: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature ppi_air__mom_l1: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature ppi_air__mom_l2: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature lodg__lag1: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature lodg__avg3: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature lodg__avg12: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature ppi_hot__mom_l1: first finite 2004-02-01, DEV 48/48 OOS 82/82
+feature ppi_hot__mom_l2: first finite 2004-03-01, DEV 48/48 OOS 82/82
+air__mom NaN months: ['2025-10', '2025-11']
+lodg__mom NaN months: ['2025-10', '2025-11']
+W41_air_base: DEV n 48 RMSE 0.9773 (naive 1.1774, avg12 1.0346) | OOS n 78 RMSE 3.6489 (naive 4.1892, avg12 4.7709) onset 3.7541276446491745 (n=72) candidate True
+W41_air_ppi: DEV n 48 RMSE 0.9983 (naive 1.1774, avg12 1.0346) | OOS n 78 RMSE 3.6978 (naive 4.1892, avg12 4.7709) onset 3.812097868683509 (n=72) candidate True
+W41_lodg_base: DEV n 48 RMSE 1.4525 (naive 2.4468, avg12 1.5693) | OOS n 78 RMSE 2.6536 (naive 3.1977, avg12 2.5324) onset 2.717982175055774 (n=74) candidate True
+W41_lodg_ppi: DEV n 48 RMSE 1.4509 (naive 2.4468, avg12 1.5693) | OOS n 78 RMSE 2.6752 (naive 3.1977, avg12 2.5324) onset 2.743427818934623 (n=74) candidate True
+{
+ "W41_air_ppi_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": 0.04158883859109993,
+  "t": 0.5042911500615057
+ },
+ "W41_air_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.3592966463840115,
+  "t": 0.5941931971202591
+ },
+ "W41_lodg_ppi_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": -0.004678646372596675,
+  "t": -0.04370312374626761
+ },
+ "W41_lodg_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.11504365259467726,
+  "t": 0.8257572008132991
+ }
+}
+GATE W41_air_ppi: passed=False (oos_t=0.5941931971202591, dev_t=0.5042911500615057, oos_better=False, dev_better=False)
+GATE W41_lodg_ppi: passed=False (oos_t=0.8257572008132991, dev_t=-0.04370312374626761, oos_better=False, dev_better=True)
+health insurance update check: {"n_months": 32, "range": ["2024-02-01", "2026-10-01"], "mom_by_month": {"1": [2.49, -0.008], "2": [-0.103, 0.016, -0.152], "3": [0.315, -2.016, -1.507], "4": [0.232, 0.365, 0.026], "5": [2.087, 0.615, -0.9], "6": [0.03, 0.42, -0.07], "7": [0.124, -0.197, -0.774], "8": [-0.153, -0.151, -0.033], "9": [-0.478, 0.34, -1.245], "10": [0.241, 0.319], "11": [-0.417, -0.028], "12": [0.044, 0.136]}, "update_months_Apr_Oct": [0.232, 0.365, 0.026, 0.241, 0.319], "update_mean_abs": 0.2366, "non_update_mean_abs": 0.5499629629629629, "note": "BLS API v1 (直近3年のみ)。記述確認のみ。"}
+SAVED results_p2_wave41.json

@@ -1,0 +1,35 @@
+zori source check OK: 140 overlapping months
+feature shelter__lag1: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature shelter__avg3: first finite 2002-01-01, DEV 48/48 OOS 80/82
+feature shelter__avg12: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature gap12: first finite 2015-08-01, DEV 48/48 OOS 82/82
+feature zori_dist6: first finite 2015-05-01, DEV 48/48 OOS 82/82
+shelter__mom NaN months: ['2025-10', '2025-11']
+W39_shelter_base: DEV n 48 RMSE 0.0697 (naive 0.0980, avg12 0.0691) | OOS n 78 RMSE 0.1273 (naive 0.1355, avg12 0.1437) onset 0.2676901987560556 (n=3) candidate True
+W39_shelter_gap: DEV n 17 RMSE 0.0613 (naive 0.0873, avg12 0.0658) | OOS n 78 RMSE 0.1276 (naive 0.1355, avg12 0.1437) onset 0.3381074027691864 (n=3) candidate True
+W39_shelter_dist6: DEV n 20 RMSE 0.0692 (naive 0.1032, avg12 0.0730) | OOS n 78 RMSE 0.1289 (naive 0.1355, avg12 0.1437) onset 0.2997521902265748 (n=3) candidate True
+{
+ "W39_shelter_gap_vs_base_dev": {
+  "n": 17,
+  "mean_sqerr_diff_first_minus_second": 1.149510858588885e-05,
+  "t": 0.027141140325338663
+ },
+ "W39_shelter_gap_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 5.961396074192889e-05,
+  "t": 0.03007485413578347
+ },
+ "W39_shelter_dist6_vs_base_dev": {
+  "n": 20,
+  "mean_sqerr_diff_first_minus_second": -0.0001969007542469931,
+  "t": -0.47584483272825606
+ },
+ "W39_shelter_dist6_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0004141368603483929,
+  "t": 0.3756928526890218
+ }
+}
+GATE W39_shelter_gap: passed=False (oos_t=0.03007485413578347, dev_t=0.027141140325338663, oos_better=False, dev_better=True)
+GATE W39_shelter_dist6: passed=False (oos_t=0.3756928526890218, dev_t=-0.47584483272825606, oos_better=False, dev_better=True)
+SAVED results_p2_wave39.json

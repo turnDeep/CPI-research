@@ -1,0 +1,88 @@
+feature ppi_air__re0: DEV 48/48 OOS 82/82
+feature ppi_air__mom_l1: DEV 48/48 OOS 82/82
+feature ppi_air__mom_l2: DEV 48/48 OOS 82/82
+gate ON in DEV+OOS: 52/130
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+W30_air_ragged headline DEV n 41 DEV 0.1443 OOS n 78 OOS 0.1728 (naive 0.3459 ) onset 0.2288 serv_cell_OOS 0.1664 candidate True
+W30_air_ragged core DEV n 41 DEV 0.0821 OOS n 78 OOS 0.1714 (naive 0.1891 ) onset 0.3698 serv_cell_OOS 0.1662 candidate True
+W30_air_lags headline DEV n 41 DEV 0.1444 OOS n 78 OOS 0.1753 (naive 0.3459 ) onset 0.2328 serv_cell_OOS 0.1666 candidate True
+W30_air_lags core DEV n 41 DEV 0.082 OOS n 78 OOS 0.173 (naive 0.1891 ) onset 0.3718 serv_cell_OOS 0.1666 candidate True
+MZ control_0020: headline OOS b=0.991 corr=0.857 sd_ratio=0.865 | core OOS b=0.879 corr=0.580 sd_ratio=0.659
+MZ W30_air_ragged: headline OOS b=0.991 corr=0.858 sd_ratio=0.866 | core OOS b=0.878 corr=0.599 sd_ratio=0.683
+MZ W30_air_lags: headline OOS b=0.989 corr=0.853 sd_ratio=0.863 | core OOS b=0.881 corr=0.590 sd_ratio=0.669
+re0 vs airfare__mom: DEV corr -0.046 OOS corr 0.472
+lag1 vs airfare__mom: DEV corr 0.010 OOS corr 0.400
+SAVED results_p2_wave30.json
+{
+ "W30_air_ragged_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0001317742371783713,
+  "t": -0.1523192878340738
+ },
+ "W30_air_ragged_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.005034442947992068,
+  "t": -2.082302313286966
+ },
+ "W30_air_ragged_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0035775012202983927,
+  "t": -1.4742924765652463
+ },
+ "W30_air_ragged_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0010488465594500917,
+  "t": -0.9436678415810403
+ },
+ "W30_air_ragged_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.003548113421763601,
+  "t": 1.115333265198372
+ },
+ "W30_air_ragged_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.006977343827310715,
+  "t": 1.3646664270087296
+ },
+ "W30_air_lags_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0007438324359426036,
+  "t": 0.7177998556254708
+ },
+ "W30_air_lags_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.004158836274871093,
+  "t": -1.8159801817002785
+ },
+ "W30_air_lags_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.002701894547177417,
+  "t": -1.1825771973193007
+ },
+ "W30_air_lags_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.00052720200548528,
+  "t": -0.499465772826555
+ },
+ "W30_air_lags_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004069757975728412,
+  "t": 1.413802734118478
+ },
+ "W30_air_lags_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.007498988381275528,
+  "t": 1.4258160004826668
+ },
+ "ragged_vs_lags_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0008756066731209752,
+  "t": -1.2720841074098919
+ },
+ "ragged_vs_lags_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0005216445539648114,
+  "t": -0.5255080703155167
+ }
+}

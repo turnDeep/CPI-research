@@ -1,0 +1,34 @@
+classification: {"2020-03": "反応不足 (情報はあった)", "2020-04": "反応不足 (情報はあった)", "2020-05": "反応不足 (情報はあった)", "2020-07": "反応不足 (情報はあった)", "2021-04": "反応不足 (情報はあった)", "2021-07": "反応不足 (情報はあった)", "2021-10": "反応不足 (情報はあった)", "2022-07": "反応不足 (情報はあった)", "2022-10": "反応不足 (情報はあった)"}
+S3 headline params {'alpha': 0.03, 'l1_ratio': 0.8} OOS 0.186814 vs wave1 0.186814 OK
+S3 core params {'alpha': 0.01, 'l1_ratio': 0.8} OOS 0.160767 vs wave1 0.160767 OK
+W10_hl30 headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1872 OOS 0.1832 onset 0.2453 shock_share 0.307
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W10_hl30 core params {'alpha': 0.03, 'l1_ratio': 0.5} DEV 0.082 OOS 0.1606 onset 0.3128 shock_share 0.438
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W10_hl120 headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1871 OOS 0.1873 onset 0.2409 shock_share 0.302
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W10_hl120 core params {'alpha': 0.01, 'l1_ratio': 0.5} DEV 0.0808 OOS 0.149 onset 0.2776 shock_share 0.4
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W10_alpha003 headline params {'alpha': 0.003, 'l1_ratio': 0.5} DEV 0.1952 OOS 0.2211 onset 0.3358 shock_share 0.558
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W10_alpha003 core params {'alpha': 0.003, 'l1_ratio': 0.5} DEV 0.0832 OOS 0.1674 onset 0.3551 shock_share 0.519
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave10.py:60: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+SAVED results_p2_wave10.json

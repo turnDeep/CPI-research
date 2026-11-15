@@ -1,0 +1,99 @@
+DIAG (a) nsa_est vs BLS NSA: {"dev": {"rmse": 0.5471081840385655, "mae": 0.37411880502461253, "bias": -0.0317083499175509, "n": 48, "corr": 0.9939925779770099}, "oos": {"rmse": 0.5765143927656426, "mae": 0.4160074905328359, "bias": 0.03700417173796832, "n": 82, "corr": 0.9970252955474108}}
+DIAG (b) naive: {"dev": {"rmse": 3.404970719170911, "mae": 2.8136167046779037, "bias": 0.0004932307548948153, "n": 48, "corr": 0.7594006886294715}, "oos": {"rmse": 2.7361335147520647, "mae": 2.1505267839334032, "bias": 0.1728326417532151, "n": 80, "corr": 0.9088123497080893}}
+DIAG (b) sf_vint_est: {"dev": {"rmse": 0.9546187547194638, "mae": 0.5190038264190634, "bias": -0.03545189007392482, "n": 48, "corr": 0.9807533515379482}, "oos": {"rmse": 0.7099866394532196, "mae": 0.47215680479205135, "bias": 0.008955214340809776, "n": 80, "corr": 0.9955127114678619}}
+DIAG (b) sf_vint_oracle: {"dev": {"rmse": 0.6558983264872369, "mae": 0.15563834062352347, "bias": 0.001509785325860306, "n": 48, "corr": 0.9911419482056025}, "oos": {"rmse": 0.37983112481816234, "mae": 0.08312705615815363, "bias": -0.03466846985875663, "n": 80, "corr": 0.9981678657582673}}
+DIAG (b) reg_sincos: {"dev": {"rmse": 2.2791231310464224, "mae": 1.7482225399519014, "bias": -0.16308188023420025, "n": 45, "corr": 0.8641658622717657}, "oos": {"rmse": 1.8184425581175938, "mae": 1.4086207763574088, "bias": 0.037542941376392525, "n": 80, "corr": 0.9552637974942502}}
+DIAG (b) sf_current_est: {"dev": {"rmse": 2.209600390402862, "mae": 1.76420405466649, "bias": -0.0265540284577111, "n": 48, "corr": 0.8903482378308742}, "oos": {"rmse": 1.3515034260179346, "mae": 1.0801189686623738, "bias": -0.004566283880320976, "n": 80, "corr": 0.9755597286517736}}
+DIAG (b) sf_current_oracle: {"dev": {"rmse": 1.9288569907519038, "mae": 1.6002704162934078, "bias": 0.007131283627198365, "n": 48, "corr": 0.9203497453675845}, "oos": {"rmse": 1.361266218966467, "mae": 1.0303859925103898, "bias": -0.04625714306275363, "n": 80, "corr": 0.9762146212493505}}
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+W32_sf_vint_add headline DEV n 41 DEV 0.075 OOS n 78 OOS 0.1597 (naive 0.3459 ) onset 0.1963 energy_cell_OOS 0.6432 candidate True
+W32_sf_vint_add core DEV n 41 DEV 0.081 OOS n 78 OOS 0.1745 (naive 0.1891 ) onset 0.3739 energy_cell_OOS 0.6583 candidate True
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave32.py:158: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna()
+W32_sf_vint_add headline vs 0020 pred max_abs_diff: 0.2485466977330408
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave32.py:158: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna()
+W32_sf_vint_add core vs 0020 pred max_abs_diff: 0.0
+W32_sf_vint_add_sincos headline DEV n 41 DEV 0.0754 OOS n 78 OOS 0.1601 (naive 0.3459 ) onset 0.1962 energy_cell_OOS 0.6416 candidate True
+W32_sf_vint_add_sincos core DEV n 41 DEV 0.081 OOS n 78 OOS 0.1745 (naive 0.1891 ) onset 0.3739 energy_cell_OOS 0.6478 candidate True
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave32.py:158: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna()
+W32_sf_vint_add_sincos headline vs 0020 pred max_abs_diff: 0.26375562389643353
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave32.py:158: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna()
+W32_sf_vint_add_sincos core vs 0020 pred max_abs_diff: 0.0
+MZ: {"headline": {"control_0020": {"agg_dev": {"b": 0.7151708728313385, "a": 0.06575509334963807, "corr": 0.6680184634331513, "sd_ratio": 0.9340683308151064, "n": 41}, "agg_oos": {"b": 0.9910463063426443, "a": 0.006876198545593681, "corr": 0.8571973378165937, "sd_ratio": 0.8649417613794387, "n": 78}, "energy_cell_dev": {"b": 0.8558443265033318, "a": 0.05506321822474314, "corr": 0.7803887385110598, "sd_ratio": 0.9118349147670864, "n": 48}, "energy_cell_oos": {"b": 0.9804411471459771, "a": -0.0313312791076793, "corr": 0.918977390591405, "sd_ratio": 0.937310100934166, "n": 78}}, "W32_sf_vint_add": {"agg_dev": {"b": 0.8491135243629756, "a": 0.03425981474677872, "corr": 0.925844243801441, "sd_ratio": 1.09036567813006, "n": 41}, "agg_oos": {"b": 0.9826293526147112, "a": 0.019673308671860346, "corr": 0.8810524222863676, "sd_ratio": 0.8966274210534683, "n": 78}, "energy_cell_dev": {"b": 0.9788629832144385, "a": 0.04277210705752982, "corr": 0.9829952166391691, "sd_ratio": 1.004221462549499, "n": 47}, "energy_cell_oos": {"b": 1.0107789060208008, "a": 0.07643239711833993, "corr": 0.9819481485864153, "sd_ratio": 0.9714766926153166, "n": 78}}, "W32_sf_vint_add_sincos": {"agg_dev": {"b": 0.8441447378314393, "a": 0.034428084672787546, "corr": 0.9257676597329612, "sd_ratio": 1.0966930411853377, "n": 41}, "agg_oos": {"b": 0.980784769104842, "a": 0.02049348548065083, "corr": 0.8804560777285065, "sd_ratio": 0.8977057000304917, "n": 78}, "energy_cell_dev": {"b": 0.9746959494293527, "a": 0.04438801437560741, "corr": 0.9829444360570179, "sd_ratio": 1.0084626253268976, "n": 47}, "energy_cell_oos": {"b": 1.0087386986338416, "a": 0.08001036192936051, "corr": 0.9820372192898917, "sd_ratio": 0.9735298354468686, "n": 78}}}, "core": {"control_0020": {"agg_dev": {"b": 1.0453070251340029, "a": 0.007426346890579694, "corr": 0.31400461003215074, "sd_ratio": 0.30039462328486405, "n": 41}, "agg_oos": {"b": 0.8791464668536242, "a": 0.047737466149051666, "corr": 0.5795824480655517, "sd_ratio": 0.659255846343577, "n": 78}, "energy_cell_dev": {"b": 0.868507679885561, "a": 0.051188725784710065, "corr": 0.7720217584073318, "sd_ratio": 0.88890608141664, "n": 48}, "energy_cell_oos": {"b": 0.9942214050939, "a": -0.043460888582567914, "corr": 0.914199127061599, "sd_ratio": 0.9195126179920223, "n": 78}}, "W32_sf_vint_add": {"agg_dev": {"b": 1.0453070251340029, "a": 0.007426346890579694, "corr": 0.31400461003215074, "sd_ratio": 0.30039462328486405, "n": 41}, "agg_oos": {"b": 0.8791464668536242, "a": 0.047737466149051666, "corr": 0.5795824480655517, "sd_ratio": 0.659255846343577, "n": 78}, "energy_cell_dev": {"b": 0.9946027106523843, "a": 0.044616405780526114, "corr": 0.9806558873348902, "sd_ratio": 0.9859774931556881, "n": 47}, "energy_cell_oos": {"b": 1.0233120184748792, "a": 0.06906179978397875, "corr": 0.9812557032206699, "sd_ratio": 0.9589017675010901, "n": 78}}, "W32_sf_vint_add_sincos": {"agg_dev": {"b": 1.0453070251340029, "a": 0.007426346890579694, "corr": 0.31400461003215074, "sd_ratio": 0.30039462328486405, "n": 41}, "agg_oos": {"b": 0.8791464668536242, "a": 0.047737466149051666, "corr": 0.5795824480655517, "sd_ratio": 0.659255846343577, "n": 78}, "energy_cell_dev": {"b": 0.9912371485789742, "a": 0.04408278404174404, "corr": 0.980521979805053, "sd_ratio": 0.989190105728702, "n": 47}, "energy_cell_oos": {"b": 1.0200463905159065, "a": 0.07316504378767075, "corr": 0.9818278919797039, "sd_ratio": 0.9625325878395856, "n": 78}}}}
+SAVED results_p2_wave32.json
+{
+ "W32_sf_vint_add_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.00448146430173676,
+  "t": -1.3469703835614046
+ },
+ "W32_sf_vint_add_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.009384133012550457,
+  "t": -2.4964194417651977
+ },
+ "W32_sf_vint_add_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.007927191284856782,
+  "t": -2.1854572436162543
+ },
+ "W32_sf_vint_add_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0,
+  "t": NaN
+ },
+ "W32_sf_vint_add_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004596959981213691,
+  "t": 1.576691379698843
+ },
+ "W32_sf_vint_add_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.008026190386760806,
+  "t": 1.5627050922598733
+ },
+ "W32_sf_vint_add_sincos_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.004349772088444093,
+  "t": -1.2682194455828324
+ },
+ "W32_sf_vint_add_sincos_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.009252440799257793,
+  "t": -2.4042316304802425
+ },
+ "W32_sf_vint_add_sincos_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.007795499071564116,
+  "t": -2.097079682434854
+ },
+ "W32_sf_vint_add_sincos_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0,
+  "t": NaN
+ },
+ "W32_sf_vint_add_sincos_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004596959981213691,
+  "t": 1.576691379698843
+ },
+ "W32_sf_vint_add_sincos_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.008026190386760806,
+  "t": 1.5627050922598733
+ },
+ "add_vs_add_sincos_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.00013169221329266677,
+  "t": -0.44482159302568786
+ },
+ "add_vs_add_sincos_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0,
+  "t": NaN
+ }
+}

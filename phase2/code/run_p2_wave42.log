@@ -1,0 +1,43 @@
+feature auto__lag1: first finite 2008-03-01, DEV 48/48 OOS 79/82
+feature auto__avg3: first finite 2008-04-01, DEV 48/48 OOS 79/82
+feature auto__avg12: first finite 2008-08-01, DEV 48/48 OOS 82/82
+feature ppi_cas__mom_l1: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature ppi_cas__mom_l2: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature health__lag1: first finite 2006-03-01, DEV 48/48 OOS 80/82
+feature health__avg3: first finite 2006-04-01, DEV 48/48 OOS 80/82
+feature health__avg12: first finite 2006-08-01, DEV 48/48 OOS 82/82
+feature upd__dummy: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature ppi_health__mom_l1: first finite 2008-03-01, DEV 48/48 OOS 82/82
+feature ppi_health__mom_l2: first finite 2008-04-01, DEV 48/48 OOS 82/82
+auto__mom NaN months: ['2025-10', '2025-11', '2025-12']
+health__mom NaN months: ['2025-10', '2025-11']
+W42_auto_base: DEV n 48 RMSE 0.3800 (naive 0.4323, avg12 0.3681) | OOS n 77 RMSE 2.7857 (naive 2.3451, avg12 2.0727) onset 3.28204996913997 (n=54) candidate False
+W42_auto_ppi: DEV n 48 RMSE 0.3647 (naive 0.4323, avg12 0.3681) | OOS n 77 RMSE 2.7828 (naive 2.3451, avg12 2.0727) onset 3.245025908240851 (n=54) candidate False
+W42_health_base: DEV n 48 RMSE 0.4291 (naive 0.4492, avg12 0.5649) | OOS n 78 RMSE 1.0534 (naive 1.0599, avg12 2.0481) onset 1.5398796766343608 (n=33) candidate True
+W42_health_ppi: DEV n 48 RMSE 0.4416 (naive 0.4492, avg12 0.5649) | OOS n 78 RMSE 1.0835 (naive 1.0599, avg12 2.0481) onset 1.5681648314922474 (n=33) candidate False
+{
+ "W42_auto_ppi_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": -0.011383513115697913,
+  "t": -1.69765063524854
+ },
+ "W42_auto_ppi_vs_base_oos": {
+  "n": 77,
+  "mean_sqerr_diff_first_minus_second": -0.01655994563171175,
+  "t": -0.07487474953344021
+ },
+ "W42_health_ppi_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": 0.010891748743787377,
+  "t": 0.5749656604134237
+ },
+ "W42_health_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.06448536351422693,
+  "t": 2.1718645556407012
+ }
+}
+GATE W42_auto_ppi: passed=False (oos_t=-0.07487474953344021, dev_t=-1.69765063524854, oos_better=True, dev_better=True)
+GATE W42_health_ppi: passed=False (oos_t=2.1718645556407012, dev_t=0.5749656604134237, oos_better=False, dev_better=False)
+prescription drugs correction check: {"n_months": 32, "range": ["2024-02-01", "2026-10-01"], "mom_by_month": {"1": [2.49, -0.008], "2": [-0.103, 0.016, -0.152], "3": [0.315, -2.016, -1.507], "4": [0.232, 0.365, 0.026], "5": [2.087, 0.615, -0.9], "6": [0.03, 0.42, -0.07], "7": [0.124, -0.197, -0.774], "8": [-0.153, -0.151, -0.033], "9": [-0.478, 0.34, -1.245], "10": [0.241, 0.319], "11": [-0.417, -0.028], "12": [0.044, 0.136]}, "update_months_Apr_Oct": [0.232, 0.365, 0.026, 0.241, 0.319], "update_mean_abs": 0.2366, "non_update_mean_abs": 0.5499629629629629, "wave41_recorded_update_mean_abs": 0.237, "wave41_recorded_non_update_mean_abs": 0.55, "note": "SEMF01 は処方薬 (BLS 公式ページの Series Title・Item で確認)。第41弾の診断 (v) は医療保険ではなく処方薬のパターンだったため、その解釈を撤回する。数値の照合のみ。"}
+SAVED results_p2_wave42.json

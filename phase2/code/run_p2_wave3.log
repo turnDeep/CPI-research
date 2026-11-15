@@ -1,0 +1,98 @@
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave3.py:42: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_base").dropna(subset=["y_new", "y_base", "pred_new", "pred_base"])
+S5_vint_lag headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1861 OOS 0.1887 naive 0.3459 paired vs S1_lag_gas {'n': 78, 'mean_sqerr_diff_base_minus_new': -0.00016484488706745048, 't': -0.9754511805659982}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave3.py:42: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_base").dropna(subset=["y_new", "y_base", "pred_new", "pred_base"])
+S5_vint_lag core params {'alpha': 0.01, 'l1_ratio': 0.5} DEV 0.0813 OOS 0.1742 naive 0.1891 paired vs S1_lag_gas {'n': 78, 'mean_sqerr_diff_base_minus_new': 0.0007957439018059252, 't': 1.3041203629152365}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave3.py:42: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_base").dropna(subset=["y_new", "y_base", "pred_new", "pred_base"])
+S6_vint_lag_mh0 headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1857 OOS 0.1874 naive 0.3459 paired vs S3_mh0 {'n': 78, 'mean_sqerr_diff_base_minus_new': -0.0002192396665233302, 't': -0.9759223641572466}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave3.py:42: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_new", rsuffix="_base").dropna(subset=["y_new", "y_base", "pred_new", "pred_base"])
+S6_vint_lag_mh0 core params {'alpha': 0.01, 'l1_ratio': 0.5} DEV 0.0808 OOS 0.1604 naive 0.1891 paired vs S3_mh0 {'n': 78, 'mean_sqerr_diff_base_minus_new': 0.0001249715054243349, 't': 0.2247410791205976}
+selected: {'headline': {'alpha': 0.003, 'l1_ratio': 0.5}, 'core': {'alpha': 0.003, 'l1_ratio': 0.8}}
+W3_fact_frfr headline raw dev n 48 oos n 82
+W3_fact_frfr core raw dev n 48 oos n 82
+W3_fact_frrev headline raw dev n 48 oos n 82
+W3_fact_frrev core raw dev n 48 oos n 82
+W3_fact_revfr headline raw dev n 48 oos n 82
+W3_fact_revfr core raw dev n 48 oos n 82
+W3_fact_revrev headline raw dev n 48 oos n 82
+W3_fact_revrev core raw dev n 48 oos n 82
+W3_fact_frfr headline DEV(common) 0.1454 OOS(common) 0.1754
+W3_fact_frrev headline DEV(common) 0.147 OOS(common) 0.1727
+W3_fact_revfr headline DEV(common) 0.0907 OOS(common) 0.1674
+W3_fact_revrev headline DEV(common) 0.1048 OOS(common) 0.158
+W3_fact_frfr core DEV(common) 0.0827 OOS(common) 0.1727
+W3_fact_frrev core DEV(common) 0.0892 OOS(common) 0.1761
+W3_fact_revfr core DEV(common) 0.0654 OOS(common) 0.1599
+W3_fact_revrev core DEV(common) 0.068 OOS(common) 0.1594
+SAVED results_p2_wave3.json
+{
+ "headline": {
+  "n_oos_common": 78,
+  "n_dev_common": 41,
+  "W3_fact_frfr": 0.17537912581102172,
+  "W3_fact_frrev": 0.1727442237880936,
+  "W3_fact_revfr": 0.16744836279184866,
+  "W3_fact_revrev": 0.1580447245833564,
+  "input_effect_fr": -0.002634902022928126,
+  "input_effect_rev": -0.009403638208492271,
+  "target_effect_frinputs": -0.00793076301917306,
+  "target_effect_revinputs": -0.014699499204737204
+ },
+ "core": {
+  "n_oos_common": 78,
+  "n_dev_common": 41,
+  "W3_fact_frfr": 0.17273483493786085,
+  "W3_fact_frrev": 0.1760758099060105,
+  "W3_fact_revfr": 0.15989828099670764,
+  "W3_fact_revrev": 0.15944102125878307,
+  "input_effect_fr": 0.0033409749681496403,
+  "input_effect_rev": -0.0004572597379245702,
+  "target_effect_frinputs": -0.012836553941153211,
+  "target_effect_revinputs": -0.016634788647227422
+ }
+}
+{
+ "S5_vint_lag_vs_S1_lag_gas_headline": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_new": -0.00016484488706745048,
+  "t": -0.9754511805659982
+ },
+ "S5_vint_lag_vs_S1_lag_gas_core": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_new": 0.0007957439018059252,
+  "t": 1.3041203629152365
+ },
+ "S6_vint_lag_mh0_vs_S3_mh0_headline": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_new": -0.0002192396665233302,
+  "t": -0.9759223641572466
+ },
+ "S6_vint_lag_mh0_vs_S3_mh0_core": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_new": 0.0001249715054243349,
+  "t": 0.2247410791205976
+ },
+ "input_effect_on_fr_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0009172709180872319,
+  "t": 0.4870862809323295
+ },
+ "input_effect_on_rev_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0030608192330415984,
+  "t": 1.3826015331846202
+ },
+ "input_effect_on_fr_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0011653676330475287,
+  "t": -0.5388934683958606
+ },
+ "input_effect_on_rev_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.00014602100565836684,
+  "t": 0.0715924847124344
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "wave": 51,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0158": {
+  "label": "EXP2-0158 (ii) 移行措置の再読み",
+  "transition_window": {
+   "window_months": [
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03"
+   ],
+   "actual_cum_pct": 6.4137,
+   "actual_monthly_pct": [
+    1.0804,
+    1.0904,
+    1.0632,
+    1.4269,
+    0.4339,
+    1.1566
+   ],
+   "sma_check_wave47": {
+    "2023-10": {
+     "recomputed": 0.153712,
+     "wave47": 0.153712,
+     "match": true
+    },
+    "2024-04": {
+     "recomputed": 0.151551,
+     "wave47": 0.151551,
+     "match": true
+    }
+   },
+   "control_c0_semi_sma": {
+    "sma_2022-10": 0.179052,
+    "halves_2022-10": [
+     "2020-H1",
+     "2020-H2",
+     "2021-H1",
+     "2021-H2"
+    ],
+    "r_values_2022-10": [
+     0.247178,
+     0.173234,
+     0.167362,
+     0.128434
+    ],
+    "sma_2023-10": 0.153712,
+    "rel_2023-10": 0.858478,
+    "cum_pct": -14.1522,
+    "monthly_m_pct": -2.5112
+   },
+   "alt_a_annual": {
+    "r_fy2021": 0.147355,
+    "r_fy2022": 0.159412,
+    "rel": 1.081825,
+    "cum_pct": 8.1825,
+    "monthly_m_pct": 1.3195
+   },
+   "alt_a_prime_annual_x_benefit": {
+    "monthly_m_re_pct": 1.3195,
+    "g_nsa": [
+     {
+      "month": "2023-10",
+      "g_nsa_pct": 0.24269233504303767,
+      "source": "ALFRED vintage 2023-11-14"
+     },
+     {
+      "month": "2023-11",
+      "g_nsa_pct": 0.36506706538466105,
+      "source": "ALFRED vintage 2023-12-12"
+     },
+     {
+      "month": "2023-12",
+      "g_nsa_pct": 0.31099971183592423,
+      "source": "ALFRED vintage 2024-01-11"
+     },
+     {
+      "month": "2024-01",
+      "g_nsa_pct": 0.6739116687895841,
+      "source": "ALFRED vintage 2024-02-13"
+     },
+     {
+      "month": "2024-02",
+      "g_nsa_pct": 0.003768742765353217,
+      "source": "ALFRED vintage 2024-03-12"
+     },
+     {
+      "month": "2024-03",
+      "g_nsa_pct": 0.48435492322820295,
+      "source": "sam_firstrel.csv"
+     }
+    ],
+    "monthly_m_full_pct": [
+     1.5653,
+     1.6893,
+     1.6346,
+     2.0023,
+     1.3233,
+     1.8102
+    ],
+    "cum_pct": 10.4518,
+    "fetch_failures": []
+   },
+   "alt_b_ttm_sma": {
+    "sma_ttm_2022-10": 0.181342,
+    "endpoints_2022-10": [
+     "2020-H1",
+     "2020-H2",
+     "2021-H1",
+     "2021-H2"
+    ],
+    "r_ttm_values_2022-10": [
+     0.199299,
+     0.208506,
+     0.170207,
+     0.147355
+    ],
+    "sma_ttm_2023-10": 0.156727,
+    "rel_2023-10": 0.864262,
+    "cum_pct": -13.5738,
+    "monthly_m_pct": -2.402
+   }
+  },
+  "carry_forward": {
+   "D1_annual_sma": {
+    "denominator": 0.153384,
+    "sma_2024-04": 0.151551,
+    "rel_2024-04": 0.988052,
+    "rel_2024-04_wave47": 0.985941,
+    "window_2024-04": {
+     "update": "2024-04",
+     "months": [
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 0.9998,
+     "recon_cum_full_pct": -1.1948,
+     "recon_cum_k_pct": -1.1948,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.2934,
+      0.5353,
+      0.1061,
+      -0.4413,
+      0.1428,
+      0.3622
+     ],
+     "monthly_recon_pct": -0.2001
+    },
+    "monthly_stats": {
+     "all": {
+      "label": "all (2024-04〜2026-10, 観測月)",
+      "n": 29,
+      "corr": 0.756,
+      "rmse_recon": 0.7359,
+      "rmse_naive0": 0.6479,
+      "rmse_naive_persist": 0.7686,
+      "bias_recon": -0.5724,
+      "mean_actual": -0.11,
+      "mean_recon": -0.6825
+     },
+     "dev": {
+      "label": "DEV",
+      "n": 18,
+      "corr": -0.0435,
+      "rmse_recon": 0.8102,
+      "rmse_naive0": 0.3831,
+      "rmse_naive_persist": 0.2794,
+      "bias_recon": -0.5791,
+      "mean_actual": 0.2855,
+      "mean_recon": -0.2936
+     },
+     "oos": {
+      "label": "OOS",
+      "n": 11,
+      "corr": 0.9525,
+      "rmse_recon": 0.5945,
+      "rmse_naive0": 0.9308,
+      "rmse_naive_persist": 1.1957,
+      "bias_recon": -0.5615,
+      "mean_actual": -0.7573,
+      "mean_recon": -1.3187
+     }
+    },
+    "sign_flipped_2024-04": false
+   },
+   "D2_annual_ratio": {
+    "denominator": 0.159412,
+    "sma_2024-04": 0.151551,
+    "rel_2024-04": 0.950686,
+    "rel_2024-04_wave47": 0.985941,
+    "window_2024-04": {
+     "update": "2024-04",
+     "months": [
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 0.9998,
+     "recon_cum_full_pct": -4.9314,
+     "recon_cum_k_pct": -4.9314,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.2934,
+      0.5353,
+      0.1061,
+      -0.4413,
+      0.1428,
+      0.3622
+     ],
+     "monthly_recon_pct": -0.8393
+    },
+    "monthly_stats": {
+     "all": {
+      "label": "all (2024-04〜2026-10, 観測月)",
+      "n": 29,
+      "corr": 0.7206,
+      "rmse_recon": 0.8503,
+      "rmse_naive0": 0.6479,
+      "rmse_naive_persist": 0.7686,
+      "bias_recon": -0.7047,
+      "mean_actual": -0.11,
+      "mean_recon": -0.8147
+     },
+     "dev": {
+      "label": "DEV",
+      "n": 18,
+      "corr": 0.143,
+      "rmse_recon": 0.9741,
+      "rmse_naive0": 0.3831,
+      "rmse_naive_persist": 0.2794,
+      "bias_recon": -0.7921,
+      "mean_actual": 0.2855,
+      "mean_recon": -0.5067
+     },
+     "oos": {
+      "label": "OOS",
+      "n": 11,
+      "corr": 0.9525,
+      "rmse_recon": 0.5945,
+      "rmse_naive0": 0.9308,
+      "rmse_naive_persist": 1.1957,
+      "bias_recon": -0.5615,
+      "mean_actual": -0.7573,
+      "mean_recon": -1.3187
+     }
+    },
+    "sign_flipped_2024-04": false
+   }
+  },
+  "notes": [
+   "移行窓の実績累積は fr_health (初回値代用) から再計算した複利累積。",
+   "C0/A/B は比率のみの再構成 (第47弾と同一の比較軸)。A' のみ第49弾の完全形。",
+   "持ち越し D1/D2 は 2024-04 の分母だけを差し替え、他の更新の REL は第47弾の値のまま。",
+   "論理的な上限: 移行措置は 2024-04 の分母にしか影響せず、2025-04 の分母 (SMA_2024-10) は移行措置と無関係である。",
+   "Alt B の後方延長に必要な FY2019・H1 2019 は p2_naic/naic_health_aggregates.csv (第46弾の取得値) から補った。FY2019 は 2024 annual 版 (NEP 734993、HME 632412)、H1 2019 は 2023 mid-year 版 (NEP 374079、HME 318456) で、第47弾のビンテージ規則と同一の選び方。既存の表の値は変えていない。"
+  ]
+ },
+ "exp2_0159": {
+  "label": "EXP2-0159 (iii)+(iv) バウンディング",
+  "actual_cum_check": {
+   "2024-04": {
+    "actual_cum_wave47": 0.9998,
+    "actual_cum_recomputed": 0.9998,
+    "match": true
+   },
+   "2025-04": {
+    "actual_cum_wave47": 2.0861,
+    "actual_cum_recomputed": 2.0861,
+    "match": true
+   }
+  },
+  "rows": [
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.05,
+    "required_rest_rel": 1.596771,
+    "required_rest_cum_pct": 59.6771
+   },
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.1,
+    "required_rest_rel": 1.25472,
+    "required_rest_cum_pct": 25.472
+   },
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.15,
+    "required_rest_rel": 1.157839,
+    "required_rest_cum_pct": 15.7839
+   },
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.2,
+    "required_rest_rel": 1.112241,
+    "required_rest_cum_pct": 11.2241
+   },
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.25,
+    "required_rest_rel": 1.085749,
+    "required_rest_cum_pct": 8.5749
+   },
+   {
+    "update": "2024-04",
+    "main_rel": 0.985941,
+    "main_cum_pct": -1.4059,
+    "actual_cum_pct": 0.9998,
+    "w_rest": 0.3,
+    "required_rest_rel": 1.068439,
+    "required_rest_cum_pct": 6.8439
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.05,
+    "required_rest_rel": 4.439757,
+    "required_rest_cum_pct": 343.9757
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.1,
+    "required_rest_rel": 2.048156,
+    "required_rest_cum_pct": 104.8156
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.15,
+    "required_rest_rel": 1.582575,
+    "required_rest_cum_pct": 58.2575
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.2,
+    "required_rest_rel": 1.391121,
+    "required_rest_cum_pct": 39.1121
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.25,
+    "required_rest_rel": 1.287554,
+    "required_rest_cum_pct": 28.7554
+   },
+   {
+    "update": "2025-04",
+    "main_rel": 0.944859,
+    "main_cum_pct": -5.5141,
+    "actual_cum_pct": 2.0861,
+    "w_rest": 0.3,
+    "required_rest_rel": 1.222829,
+    "required_rest_cum_pct": 22.2829
+   }
+  ],
+  "judgement_w020": {
+   "required_rest_cum_pct": {
+    "2024-04": 11.2241,
+    "2025-04": 39.1121
+   },
+   "any_exceeds_10pct": true,
+   "verdict": "(iii)/(iv) 単独説明は棄却 (w=0.20 で必要な rest の 6か月変化率が +10% を超える)"
+  },
+  "notes": [
+   "集計 relative = main^(1-w) × rest^w は BLS の集計手順そのものではなく、必要量を見積もるための近似。",
+   "確からしさの目安 (第46弾の記録): A&H earned premium 増加率 +7.4% (2024年版)・+8.7% (2025年版、年率・保険料)。CA の全米生保加入シェア約1割、Part D 保険料シェア約7%、LTC 約1〜2%。主計算以外の重みは 15〜20% 程度とみるのが妥当で 30% には届かない。"
+  ]
+ },
+ "exp2_0160": {
+  "label": "EXP2-0160 (iii)/(iv) データ入手可能性の確認",
+  "searches_used": 3,
+  "sources": {
+   "a_ah_policy_experience": {
+    "verdict": "通過 (条件付き)",
+    "evidence": [
+     "NAIC 公式 Publications ページ (content.naic.org/publications?name=health、2026-11-15 閲覧) に 'Accident and Health Policy Experience Report' が 'Free Download' として掲載され、'Recently updated as of September 2025' とある。",
+     "同ページの説明文: 'Derived from the NAIC Accident and Health Policy Experience Exhibit, the report includes aggregated data from the exhibit in the P&C, health, life and fraternal blanks; extensive breakouts of market share data; company index; and important statistics - such as loss ratios, number of policies and certificates, and number of covered lives.'",
+     "無料ダウンロードのリンク先は https://content.naic.org/sites/default/files/publication-ahp-lr-accident-health-report.pdf 。"
+    ],
+    "caveat": "本波での PDF の直接取得は失敗した (browser.open が空の応答で失敗。取得失敗であり、ファイル不存在の証拠ではない)。LTC・Part D の保険料・給付の集計表がファイル内に含まれるかの内容確認は未了であり、次波の取得試行で確認する。",
+    "note": "第46弾の 'ISBN 付き有料出版物で無料公開は未確認' という記録は更新される。NAIC 自身が無料ダウンロードを提供していることが確認できた。副計算は10月の年次更新のみのため、取得の締切ゲートは10月更新の origin (11月中旬) に対して9月公表で余裕がある。"
+   },
+   "b_dmhc": {
+    "verdict": "通過 (条件付き)",
+    "evidence": [
+     "DMHC 公式 Financial Summary Data ページ (dmhc.ca.gov/DataResearch/FinancialSummaryData.aspx): 'The Health Plan Financial Summary Report provides health plan quarterly and annual financial data, and enrollment information in a summarized format.'",
+     "同レポートは wpso.dmhc.ca.gov/flash/ の公開クエリツールで、計画×報告期間単位で Total Revenue・Total Medical Expenses・Total Administrative Expenses・net income・Health Expense Ratio・加入者数を提供する (四半期・年次)。",
+     "別途 HMO/Health Plan's Financial Statement Search (wpso.dmhc.ca.gov/fe/search/) から 2002年1月以降の財務諸表フィリングを計画単位でダウンロードできる。",
+     "DMHC の Prescription Drug Cost Transparency Report (SB 17) でも、2024年分の保険料・医療費・利益の集計分析が公開されている (2025-12-16 公表の報告で、利益総額 $2.9bn 等)。"
+    ],
+    "caveat": "公開済みの一括の CA 集計表 (保険料・給付の合計値) は見つからなかった。CA 集計値を作るには計画単位の抽出と合算の作業が必要。また DMHC の対象は Knox-Keene 免許プランであり、BLS の CA 成分が使う範囲と一致するかの確認と、各期の公表タイミングの確認は次波以降の課題。Health Expense Ratio は単純な医療費/収入比ではない (DMHC 自身の定義による) ため、RE 比率は水準 (収入・医療費) から直接計算する必要がある。",
+    "note": "第46弾の 'DMHC: 未確認 (集計値として公開取得できるかは未試行)' という記録は更新される。計画単位データの無料公開が確認できた。"
+   }
+  },
+  "notes": [
+   "検索は3回 (A&H レポート、DMHC 集計、DMHC Financial Summary Report) で、事前固定の上限6回以内。",
+   "有料出版物の購入や有料壁の迂回はしていない。A&H レポートの PDF 直接取得の失敗は再試行していない (取得失敗として記録)。",
+   "両源とも '定量化不能' ではない。ただし (a) は内容確認が未了、(b) は計画単位の合算作業が前提である。"
+  ]
+ }
+}

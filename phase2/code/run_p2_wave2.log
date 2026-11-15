@@ -1,0 +1,29 @@
+selected headline {'alpha': 0.01, 'l1_ratio': 0.8} DEV rmse 0.1423
+selected core {'alpha': 0.03, 'l1_ratio': 0.5} DEV rmse 0.0798
+W2_bu_base headline DEV 0.1423 OOS 0.1784 naive 0.3459 candidate True fallback 10
+W2_bu_base core DEV 0.0798 OOS 0.1825 naive 0.1891 candidate True fallback 10
+W2_bu_mh0 headline DEV 0.1425 OOS 0.1798 naive 0.3459 candidate True fallback 10
+W2_bu_mh0 core DEV 0.0799 OOS 0.1852 naive 0.1891 candidate True fallback 10
+SAVED results_p2_wave2.json
+{
+ "W2_bu_base": {
+  "used_cell_oos_rmse": 2.1923391970567985,
+  "used_cell_n": 78,
+  "goods_oos_rmse": 0.3964520600772255
+ },
+ "W2_bu_mh0": {
+  "used_cell_oos_rmse": 2.2118311742423176,
+  "used_cell_n": 78,
+  "goods_oos_rmse": 0.3990801413220757
+ },
+ "paired_headline": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_mh0": -0.0005077971466345668,
+  "t": -1.09040098042359
+ },
+ "paired_core": {
+  "n": 78,
+  "mean_sqerr_diff_base_minus_mh0": -0.0009975327336440402,
+  "t": -1.785559971547052
+ }
+}

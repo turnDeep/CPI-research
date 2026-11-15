@@ -1,0 +1,113 @@
+zori source check OK: 140 overlapping months
+feature gas_sa_sf_vint__mom: DEV 48/48 OOS 82/82
+feature gas_sa_sf_vint__mom3: DEV 48/48 OOS 82/82
+feature gas_sf_avail: DEV 48/48 OOS 82/82
+feature ppi_cg__re0: DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l1: DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l2: DEV 48/48 OOS 82/82
+feature ppi_air__re0: DEV 48/48 OOS 82/82
+feature ppi_air__mom_l1: DEV 48/48 OOS 82/82
+feature ppi_air__mom_l2: DEV 48/48 OOS 82/82
+feature zori__mom: DEV 48/48 OOS 82/82
+feature zori__mom_l1: DEV 48/48 OOS 82/82
+feature zori__mom_l2: DEV 48/48 OOS 82/82
+gate ON ppi_coregoods in DEV+OOS: 52/130
+gate ON ppi_air in DEV+OOS: 52/130
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+direct 0027 refit headline: fits=126 OOS repro maxdiff=0.0
+direct 0027 refit core: fits=126 OOS repro maxdiff=0.0
+W36_r4_bu headline: DEV n 20 DEV 0.0587 OOS n 78 OOS 0.1615 (naive 0.3459) onset 0.2062 candidate True
+  cell food: DEV 0.13694588057067572 (n=48) OOS 0.2688672822414505 (n=78)
+  cell energy: DEV 0.4446014667767177 (n=47) OOS 0.6431792770817901 (n=78)
+  cell goods: DEV 0.19788291694454033 (n=41) OOS 0.41544769163101297 (n=78)
+  cell serv: DEV 0.047160860536988 (n=20) OOS 0.16979749911586342 (n=78)
+W36_r4_bu core: DEV n 20 DEV 0.0624 OOS n 78 OOS 0.1714 (naive 0.1891) onset 0.3603 candidate True
+  cell food: DEV 0.13654285933411453 (n=48) OOS 0.2689836235901104 (n=78)
+  cell energy: DEV 0.4714460405608632 (n=47) OOS 0.6583154459441147 (n=78)
+  cell goods: DEV 0.19747921044978073 (n=41) OOS 0.4094694393660924 (n=78)
+  cell serv: DEV 0.04613810257587364 (n=20) OOS 0.16904201533148214 (n=78)
+W36_r4_bu5050 headline: DEV n 20 DEV 0.0817 OOS n 78 OOS 0.1619 (naive 0.3459) onset 0.2113 candidate True
+W36_r4_bu5050 core: DEV n 20 DEV 0.0627 OOS n 78 OOS 0.1523 (naive 0.1891) onset 0.2998 candidate True
+MZ control_0020: headline OOS b=0.991 corr=0.857 sd_ratio=0.865 | core OOS b=0.879 corr=0.580 sd_ratio=0.659
+MZ W36_r4_bu: headline OOS b=0.964 corr=0.878 sd_ratio=0.910 | core OOS b=0.855 corr=0.600 sd_ratio=0.702
+MZ W36_r4_bu5050: headline OOS b=1.048 corr=0.879 sd_ratio=0.839 | core OOS b=1.012 corr=0.701 sd_ratio=0.693
+inventory headline energy new feats: {'gas_sa_sf_vint__mom': (1.0, 2.7358), 'gas_sa_sf_vint__mom3': (0.53, 0.0235), 'gas_sf_avail': (1.0, 0.0678)}
+inventory headline goods new feats: {'ppi_cg__re0': (1.0, 0.0748), 'ppi_cg__mom_l1': (0.57, 0.0027), 'ppi_cg__mom_l2': (0.95, 0.0377)}
+inventory headline serv new feats: {'ppi_air__re0': (0.96, 0.0275), 'ppi_air__mom_l1': (0.48, 0.0), 'ppi_air__mom_l2': (0.91, 0.015), 'zori__mom': (0.53, 0.0008), 'zori__mom_l1': (0.01, 0.0), 'zori__mom_l2': (0.95, 0.008)}
+inventory core energy new feats: {'gas_sa_sf_vint__mom': (1.0, 2.3949), 'gas_sa_sf_vint__mom3': (1.0, 0.3872), 'gas_sf_avail': (1.0, 0.0494)}
+inventory core goods new feats: {'ppi_cg__re0': (1.0, 0.0678), 'ppi_cg__mom_l1': (0.57, 0.0004), 'ppi_cg__mom_l2': (0.94, 0.0376)}
+inventory core serv new feats: {'ppi_air__re0': (0.96, 0.0264), 'ppi_air__mom_l1': (0.49, 0.0), 'ppi_air__mom_l2': (0.91, 0.0133), 'zori__mom': (0.39, 0.0), 'zori__mom_l1': (0.0, 0.0), 'zori__mom_l2': (0.94, 0.0067)}
+SAVED results_p2_wave36.json
+{
+ "W36_r4_bu_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.003917375731445206,
+  "t": -1.0933236313966077
+ },
+ "W36_r4_bu_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.008820044442258904,
+  "t": -2.232116152334764
+ },
+ "W36_r4_bu_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.007363102714565229,
+  "t": -1.9162763886846514
+ },
+ "W36_r4_bu_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0010806434393715962,
+  "t": -0.548259448249628
+ },
+ "W36_r4_bu_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.003516316541842095,
+  "t": 1.2276664887386692
+ },
+ "W36_r4_bu_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.006945546947389209,
+  "t": 1.4109399791889374
+ },
+ "W36_r4_bu5050_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.003790949514617379,
+  "t": -1.6404974797222271
+ },
+ "W36_r4_bu5050_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.008693618225431075,
+  "t": -4.327951286354911
+ },
+ "W36_r4_bu5050_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.007236676497737402,
+  "t": -3.9531957516079093
+ },
+ "W36_r4_bu5050_vs_r4bu_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0001264262168278274,
+  "t": 0.054630333031142196
+ },
+ "W36_r4_bu5050_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.007246859266498904,
+  "t": -1.8709944380215255
+ },
+ "W36_r4_bu5050_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0026498992852852124,
+  "t": -0.8506646214966554
+ },
+ "W36_r4_bu5050_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.000779331120261903,
+  "t": 0.4551928673874323
+ },
+ "W36_r4_bu5050_vs_r4bu_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.006166215827127308,
+  "t": -1.8342850144784297
+ }
+}

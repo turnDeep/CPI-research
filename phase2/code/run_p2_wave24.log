@@ -1,0 +1,117 @@
+repro 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+  saved cell_bu0020_headline.parquet (130 origins)
+repro 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+  saved cell_bu0020_core.parquet (130 origins)
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:120: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = ok.join(cf, rsuffix="_cf").dropna(
+oracle headline {"n": 78, "base_rmse": 0.1731956847782269, "oracle_cm2_food": 0.16576780610540362, "cell_rmse_cm2_food": 0.2688672822414505, "mean_weight_cm2_food": 0.16273483607272654, "oracle_cm2_energy": 0.1337296673951586, "cell_rmse_cm2_energy": 1.329976564188302, "mean_weight_cm2_energy": 0.0771873152442653, "oracle_cm2_goods": 0.14884565534574817, "cell_rmse_cm2_goods": 0.4143158104593486, "mean_weight_cm2_goods": 0.19970039190992486, "oracle_cm2_serv": 0.14692152824409904, "cell_rmse_cm2_serv": 0.1660480787589853, "mean_weight_cm2_serv": 0.5603774567730831, "oracle_all": 0.03995255703384476}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:120: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = ok.join(cf, rsuffix="_cf").dropna(
+oracle core {"n": 78, "base_rmse": 0.1744794896742375, "oracle_cm2_goods": 0.12459135462231678, "cell_rmse_cm2_goods": 0.409688822176007, "mean_weight_cm2_goods": 0.2530854317417845, "oracle_cm2_serv": 0.10465085762310648, "cell_rmse_cm2_serv": 0.1657556472743328, "mean_weight_cm2_serv": 0.7469145682582157, "oracle_all": 0.012017665587536227}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:143: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = ok.join(cf, rsuffix="_cf").dropna(
+onset bu0020 headline: n_onset=23 cancel_ratio=-0.090 resid_rmse=0.0400 opp=23/78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:188: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = md.join(cf, rsuffix="_cf").dropna(subset=CELLC[target] + [f"w_{c}" for c in CELLC[target]])
+onset 0027 headline: n=78 n_onset=23
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:188: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = md.join(cf, rsuffix="_cf").dropna(subset=CELLC[target] + [f"w_{c}" for c in CELLC[target]])
+onset S3 headline: n=78 n_onset=23
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:143: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = ok.join(cf, rsuffix="_cf").dropna(
+onset bu0020 core: n_onset=9 cancel_ratio=-0.159 resid_rmse=0.0120 opp=15/78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:188: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = md.join(cf, rsuffix="_cf").dropna(subset=CELLC[target] + [f"w_{c}" for c in CELLC[target]])
+onset 0027 core: n=78 n_onset=9
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave24.py:188: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  jj = md.join(cf, rsuffix="_cf").dropna(subset=CELLC[target] + [f"w_{c}" for c in CELLC[target]])
+onset S3 core: n=78 n_onset=9
+coef bu0020 headline: cells ['energy', 'food', 'goods', 'serv'] fits per cell {'food': 79, 'energy': 79, 'goods': 79, 'serv': 79}
+coef bu0020 core: cells ['energy', 'food', 'goods', 'serv'] fits per cell {'food': 79, 'energy': 79, 'goods': 79, 'serv': 79}
+coef S3 headline: fits=78 pred_repro_maxdiff=0.0
+coef S3 core: fits=78 pred_repro_maxdiff=0.0
+coef 0027 headline: fits=78 pred_repro_maxdiff=0.0
+coef 0027 core: fits=78 pred_repro_maxdiff=0.0
+SAVED results_p2_wave24.json
+{
+ "oracle": {
+  "headline": {
+   "n": 78,
+   "base_rmse": 0.1731956847782269,
+   "oracle_cm2_food": 0.16576780610540362,
+   "cell_rmse_cm2_food": 0.2688672822414505,
+   "mean_weight_cm2_food": 0.16273483607272654,
+   "oracle_cm2_energy": 0.1337296673951586,
+   "cell_rmse_cm2_energy": 1.329976564188302,
+   "mean_weight_cm2_energy": 0.0771873152442653,
+   "oracle_cm2_goods": 0.14884565534574817,
+   "cell_rmse_cm2_goods": 0.4143158104593486,
+   "mean_weight_cm2_goods": 0.19970039190992486,
+   "oracle_cm2_serv": 0.14692152824409904,
+   "cell_rmse_cm2_serv": 0.1660480787589853,
+   "mean_weight_cm2_serv": 0.5603774567730831,
+   "oracle_all": 0.03995255703384476
+  },
+  "core": {
+   "n": 78,
+   "base_rmse": 0.1744794896742375,
+   "oracle_cm2_goods": 0.12459135462231678,
+   "cell_rmse_cm2_goods": 0.409688822176007,
+   "mean_weight_cm2_goods": 0.2530854317417845,
+   "oracle_cm2_serv": 0.10465085762310648,
+   "cell_rmse_cm2_serv": 0.1657556472743328,
+   "mean_weight_cm2_serv": 0.7469145682582157,
+   "oracle_all": 0.012017665587536227
+  }
+ },
+ "flags": {
+  "bu0020_headline_food": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_headline_energy": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_headline_goods": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_headline_serv": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_core_food": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_core_energy": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_core_goods": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "bu0020_core_serv": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "direct_S3_headline": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "direct_S3_core": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "direct_0027_headline": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  },
+  "direct_0027_core": {
+   "zero_lag0_cols": [],
+   "smoothing_only_inputs": []
+  }
+ }
+}

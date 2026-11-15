@@ -1,0 +1,43 @@
+manheim avg3 check OK: 355 overlapping months
+feature used__lag1: first finite 2011-03-01, DEV 48/48 OOS 80/82
+feature used__avg3: first finite 2011-04-01, DEV 48/48 OOS 80/82
+feature used__avg12: first finite 2011-08-01, DEV 48/48 OOS 82/82
+feature mh0__mom_l1: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature gd_manheim__mom2: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature gd_manheim__avg3: first finite 2002-01-01, DEV 48/48 OOS 82/82
+feature new__lag1: first finite 2011-03-01, DEV 48/48 OOS 80/82
+feature new__avg3: first finite 2011-04-01, DEV 48/48 OOS 80/82
+feature new__avg12: first finite 2011-08-01, DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l1: first finite 2010-01-01, DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l2: first finite 2010-02-01, DEV 48/48 OOS 82/82
+cm2_used NaN months: ['2025-10', '2025-11']
+cm2_new NaN months: ['2025-10', '2025-11']
+W40_used_base: DEV n 48 RMSE 1.1666 (naive 1.3687, avg12 1.0339) | OOS n 78 RMSE 2.3467 (naive 2.4986, avg12 2.6396) onset 2.5746738180516235 (n=63) candidate True
+W40_used_early: DEV n 48 RMSE 1.0848 (naive 1.3687, avg12 1.0339) | OOS n 78 RMSE 2.1289 (naive 2.4986, avg12 2.6396) onset 2.2167429796335743 (n=63) candidate True
+W40_new_base: DEV n 48 RMSE 0.2890 (naive 0.3664, avg12 0.2923) | OOS n 78 RMSE 0.3907 (naive 0.3651, avg12 0.4568) onset 0.6139298009138533 (n=27) candidate False
+W40_new_ppi: DEV n 48 RMSE 0.2950 (naive 0.3664, avg12 0.2923) | OOS n 78 RMSE 0.3661 (naive 0.3651, avg12 0.4568) onset 0.5296267220272809 (n=27) candidate False
+{
+ "W40_used_early_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": -0.18412552709046803,
+  "t": -1.4259151317328835
+ },
+ "W40_used_early_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.9745358683002496,
+  "t": -1.236928364488784
+ },
+ "W40_new_ppi_vs_base_dev": {
+  "n": 48,
+  "mean_sqerr_diff_first_minus_second": 0.0035254789597015256,
+  "t": 1.405998133897398
+ },
+ "W40_new_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.018604904753368855,
+  "t": -1.024462027140242
+ }
+}
+GATE W40_used_early: passed=False (oos_t=-1.236928364488784, dev_t=-1.4259151317328835, oos_better=True, dev_better=True)
+GATE W40_new_ppi: passed=False (oos_t=-1.024462027140242, dev_t=1.405998133897398, oos_better=True, dev_better=False)
+SAVED results_p2_wave40.json

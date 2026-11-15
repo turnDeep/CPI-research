@@ -1,0 +1,30 @@
+feature auto__lag1: first finite 2015-02-01, DEV 48/48 OOS 79/82
+feature auto__avg3: first finite 2015-03-01, DEV 48/48 OOS 79/82
+feature auto__avg12: first finite 2015-07-01, DEV 48/48 OOS 82/82
+feature ppi_cas__mom_l1: first finite 2015-03-01, DEV 48/48 OOS 79/82
+feature ppi_cas__mom_l2: first finite 2015-03-01, DEV 48/48 OOS 80/82
+fr_auto NaN months (>=2016): ['2025-10', '2025-11', '2025-12']
+W45_auto_base: DEV n 18 RMSE 0.4691 (naive 0.4021, avg12 0.4193) | OOS n 77 RMSE 2.7742 (naive 2.5058, avg12 2.2372) onset 3.1026634723571327 (n=60) candidate False
+W45_auto_ppi: DEV n 18 RMSE 0.4668 (naive 0.4021, avg12 0.4193) | OOS n 77 RMSE 2.8352 (naive 2.5058, avg12 2.2372) onset 3.170397757854268 (n=60) candidate False
+{
+ "W45_auto_ppi_vs_base_dev": {
+  "n": 18,
+  "mean_sqerr_diff_first_minus_second": -0.002243570511173724,
+  "t": -0.1762407847038731
+ },
+ "W45_auto_ppi_vs_base_oos": {
+  "n": 77,
+  "mean_sqerr_diff_first_minus_second": 0.34209330588165243,
+  "t": 2.153131139486707
+ }
+}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave45.py:112: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = oos_df.set_index("origin").join(saved.set_index("origin"), lsuffix="_new", rsuffix="_saved")
+0027 reproduction headline: DEV 0.186659 OOS 0.182873 (published 0.182873) maxdiff vs saved 0.00e+00 OK
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave45.py:112: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = oos_df.set_index("origin").join(saved.set_index("origin"), lsuffix="_new", rsuffix="_saved")
+0027 reproduction core: DEV 0.081183 OOS 0.149723 (published 0.149723) maxdiff vs saved 0.00e+00 OK
+stage2 auto: core DEV 0.0812 OOS 0.1504 (0027: DEV 0.0812 OOS 0.1497) no-adjustment origins 29 candidate True
+2021-04: {'y': 0.9166193485586893, 'pred': 0.3040612034442323, 'y_prev': 0.3385140159601008, 'pred_0027': 0.3040612034442323, 'pred_item_auto': 0.39664404544119586, 'pred_base_auto': 0.25632238103079186, 'surprise_auto': None, 'implicit_auto': None}
+E[z2]-2E[ez]: {"auto": {"n": 53, "E_z2": 0.00036702511403209317, "E_ez": 4.420869101797458e-05, "E_z2_minus_2E_ez": 0.000278607731996144}}
+SAVED results_p2_wave45.json

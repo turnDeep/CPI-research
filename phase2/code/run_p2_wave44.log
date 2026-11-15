@@ -1,0 +1,180 @@
+ALFRED CUSR0000SETE 2016-02-01: empty
+ALFRED CUSR0000SETE 2024-02-01: empty
+ALFRED CUUR0000SETE 2016-02-01: empty
+ALFRED CUUR0000SETE 2024-02-01: empty
+target months: 142 (2015-01-01..2026-10-01)
+2015-01-01: SA firstrel=0.6 unadj=0.5
+2015-02-01: SA firstrel=0.9 unadj=0.7
+2015-03-01: SA firstrel=0.5 unadj=0.2
+2015-04-01: SA firstrel=0.4 unadj=0.3
+2015-05-01: SA firstrel=0.2 unadj=0.1
+2015-06-01: SA firstrel=0.3 unadj=0.2
+2015-07-01: SA firstrel=0.6 unadj=0.5
+2015-08-01: SA firstrel=0.2 unadj=0.2
+2015-09-01: SA firstrel=0.5 unadj=0.3
+2015-10-01: SA firstrel=-0.2 unadj=0.6
+2015-11-01: SA firstrel=1.1 unadj=1.4
+2015-12-01: SA firstrel=0.5 unadj=0.5
+2016-01-01: SA firstrel=0.4 unadj=0.2
+2016-02-01: SA firstrel=0.4 unadj=0.4
+2016-03-01: SA firstrel=0.6 unadj=0.3
+2016-04-01: SA firstrel=1.2 unadj=1.1
+2016-05-01: SA firstrel=0.9 unadj=0.7
+2016-06-01: SA firstrel=0.2 unadj=0.1
+2016-07-01: SA firstrel=0.4 unadj=0.3
+2016-08-01: SA firstrel=0.5 unadj=0.4
+2016-09-01: SA firstrel=0.4 unadj=0.2
+2016-10-01: SA firstrel=0.2 unadj=0.9
+2016-11-01: SA firstrel=1.0 unadj=1.4
+2016-12-01: SA firstrel=0.8 unadj=0.8
+2017-01-01: SA firstrel=0.8 unadj=0.7
+2017-02-01: SA firstrel=0.5 unadj=0.5
+2017-03-01: SA firstrel=1.2 unadj=0.8
+2017-04-01: SA firstrel=-0.4 unadj=-0.3
+2017-05-01: SA firstrel=1.1 unadj=1.0
+2017-06-01: SA firstrel=1.0 unadj=0.8
+2017-07-01: SA firstrel=0.3 unadj=0.2
+2017-08-01: SA firstrel=1.0 unadj=0.9
+2017-09-01: SA firstrel=0.5 unadj=0.3
+2017-10-01: SA firstrel=0.1 unadj=0.9
+2017-11-01: SA firstrel=0.8 unadj=1.2
+2017-12-01: SA firstrel=0.6 unadj=0.7
+2018-01-01: SA firstrel=1.3 unadj=1.2
+2018-02-01: SA firstrel=1.7 unadj=1.7
+2018-03-01: SA firstrel=0.3 unadj=0.1
+2018-04-01: SA firstrel=-0.2 unadj=-0.2
+2018-05-01: SA firstrel=0.4 unadj=0.3
+2018-06-01: SA firstrel=0.3 unadj=0.1
+2018-07-01: SA firstrel=0.2 unadj=0.0
+2018-08-01: SA firstrel=0.0 unadj=-0.1
+2018-09-01: SA firstrel=0.8 unadj=0.5
+2018-10-01: SA firstrel=0.5 unadj=0.9
+2018-11-01: SA firstrel=-0.5 unadj=0.1
+2018-12-01: SA firstrel=-0.2 unadj=-0.1
+2019-01-01: SA firstrel=-0.2 unadj=0.0
+2019-02-01: SA firstrel=0.1 unadj=0.3
+2019-03-01: SA firstrel=-0.1 unadj=-0.2
+2019-04-01: SA firstrel=-0.2 unadj=-0.5
+2019-05-01: SA firstrel=-0.4 unadj=-0.4
+2019-06-01: SA firstrel=0.3 unadj=0.1
+2019-07-01: SA firstrel=0.3 unadj=0.0
+2019-08-01: SA firstrel=0.1 unadj=0.0
+2019-09-01: SA firstrel=0.3 unadj=0.0
+2019-10-01: SA firstrel=0.0 unadj=0.5
+2019-11-01: SA firstrel=-0.2 unadj=0.0
+2019-12-01: SA firstrel=0.2 unadj=0.2
+2020-01-01: SA firstrel=-0.2 unadj=0.0
+2020-02-01: SA firstrel=0.5 unadj=0.7
+2020-03-01: SA firstrel=0.6 unadj=0.5
+2020-04-01: SA firstrel=-7.2 unadj=-7.7
+2020-05-01: SA firstrel=-8.9 unadj=-9.0
+2020-06-01: SA firstrel=5.1 unadj=5.1
+2020-07-01: SA firstrel=9.3 unadj=9.1
+2020-08-01: SA firstrel=0.5 unadj=0.4
+2020-09-01: SA firstrel=-3.5 unadj=-3.6
+2020-10-01: SA firstrel=-2.3 unadj=-1.7
+2020-11-01: SA firstrel=1.1 unadj=1.2
+2020-12-01: SA firstrel=1.4 unadj=1.4
+2021-01-01: SA firstrel=1.6 unadj=1.1
+2021-02-01: SA firstrel=0.7 unadj=1.6
+2021-03-01: SA firstrel=3.3 unadj=0.9
+2021-04-01: SA firstrel=2.5 unadj=0.4
+2021-05-01: SA firstrel=0.7 unadj=0.3
+2021-06-01: SA firstrel=1.2 unadj=0.1
+2021-07-01: SA firstrel=-2.8 unadj=-0.4
+2021-08-01: SA firstrel=-2.8 unadj=-0.2
+2021-09-01: SA firstrel=2.1 unadj=0.0
+2021-10-01: SA firstrel=0.0 unadj=-0.3
+2021-11-01: SA firstrel=-0.8 unadj=0.7
+2021-12-01: SA firstrel=-1.5 unadj=-0.1
+2022-01-01: SA firstrel=0.9 unadj=1.1
+2022-02-01: SA firstrel=1.2 unadj=1.8
+2022-03-01: SA firstrel=0.7 unadj=0.8
+2022-04-01: SA firstrel=0.8 unadj=0.5
+2022-05-01: SA firstrel=0.5 unadj=0.4
+2022-06-01: SA firstrel=1.9 unadj=1.6
+2022-07-01: SA firstrel=1.3 unadj=0.9
+2022-08-01: SA firstrel=1.3 unadj=1.0
+2022-09-01: SA firstrel=1.6 unadj=1.5
+2022-10-01: SA firstrel=1.7 unadj=2.0
+2022-11-01: SA firstrel=0.9 unadj=1.1
+2022-12-01: SA firstrel=0.6 unadj=0.7
+2023-01-01: SA firstrel=1.4 unadj=1.5
+2023-02-01: SA firstrel=0.9 unadj=1.6
+2023-03-01: SA firstrel=1.2 unadj=1.3
+2023-04-01: SA firstrel=1.4 unadj=1.0
+2023-05-01: SA firstrel=2.0 unadj=1.7
+2023-06-01: SA firstrel=1.7 unadj=1.4
+2023-07-01: SA firstrel=2.0 unadj=1.7
+2023-08-01: SA firstrel=2.4 unadj=2.1
+2023-09-01: SA firstrel=1.3 unadj=1.2
+2023-10-01: SA firstrel=1.9 unadj=2.3
+2023-11-01: SA firstrel=1.0 unadj=1.1
+2023-12-01: SA firstrel=1.5 unadj=1.6
+2024-01-01: SA firstrel=1.4 unadj=1.8
+2024-02-01: SA firstrel=0.9 unadj=1.5
+2024-03-01: SA firstrel=2.6 unadj=2.7
+2024-04-01: SA firstrel=1.8 unadj=1.4
+2024-05-01: SA firstrel=-0.1 unadj=-0.3
+2024-06-01: SA firstrel=0.9 unadj=0.8
+2024-07-01: SA firstrel=1.2 unadj=0.9
+2024-08-01: SA firstrel=0.6 unadj=0.4
+2024-09-01: SA firstrel=1.2 unadj=1.1
+2024-10-01: SA firstrel=-0.1 unadj=0.3
+2024-11-01: SA firstrel=0.1 unadj=0.0
+2024-12-01: SA firstrel=0.4 unadj=0.3
+2025-01-01: SA firstrel=2.0 unadj=2.2
+2025-02-01: SA firstrel=0.3 unadj=0.9
+2025-03-01: SA firstrel=-0.8 unadj=-0.6
+2025-04-01: SA firstrel=0.6 unadj=0.2
+2025-05-01: SA firstrel=0.7 unadj=0.3
+2025-06-01: SA firstrel=0.1 unadj=0.0
+2025-07-01: SA firstrel=0.1 unadj=0.1
+2025-08-01: SA firstrel=0.0 unadj=-0.2
+2025-09-01: SA firstrel=-0.4 unadj=-0.4
+2025-10-01: no release (shutdown)
+2025-11-01: SA firstrel=nan unadj=nan
+2025-12-01: SA firstrel=nan unadj=nan
+2026-01-01: SA firstrel=-0.4 unadj=0.0
+2026-02-01: SA firstrel=-0.3 unadj=0.6
+2026-03-01: SA firstrel=0.0 unadj=0.0
+2026-04-01: SA firstrel=0.1 unadj=-0.3
+2026-05-01: SA firstrel=-1.7 unadj=-1.9
+2026-06-01: SA firstrel=-2.0 unadj=-2.1
+2026-07-01: SA firstrel=-0.3 unadj=-0.3
+2026-08-01: SA firstrel=-0.8 unadj=-0.9
+2026-09-01: SA firstrel=0.1 unadj=-0.3
+2026-10-01: SA firstrel=0.7 unadj=1.0
+extracted ok: 141/142
+NSA (BLS API v1): 142 rows 2015-01-01..2026-10-01
+SF 2024: n=12 mean|a-b|=0.04775723509981528
+SF 2025: n=9 mean|a-b|=0.03516223597480208
+SF 2026: n=10 mean|a-b|=0.0356388516915007
+DONE
+{
+ "coverage": {
+  "all": {
+   "n_total": 142,
+   "n_ok": 139,
+   "coverage": 0.9788732394366197
+  },
+  "dev2": {
+   "n_total": 48,
+   "n_ok": 48,
+   "coverage": 1.0
+  },
+  "oos": {
+   "n_total": 82,
+   "n_ok": 79,
+   "coverage": 0.9634146341463414
+  }
+ },
+ "vs_current_vintage": {
+  "n": 139,
+  "mean_abs_diff": 0.23956313110792976,
+  "corr": 0.9491565308949936,
+  "max_abs_diff": 2.7370735325653124,
+  "max_abs_diff_month": "2021-08-01"
+ },
+ "gate_oos_coverage_ge_90pct": true
+}

@@ -1,0 +1,1161 @@
+{
+ "wave": 50,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0155": {
+  "label": "EXP2-0155 TTM読み",
+  "rel": {
+   "2024-04": 0.974149,
+   "2024-10": 1.0012,
+   "2025-04": 0.97917,
+   "2025-10": 0.92741,
+   "2026-04": 0.926313,
+   "2026-10": 0.906124
+  },
+  "monthly_m_pct": {
+   "2024-04": -0.4356,
+   "2024-10": 0.02,
+   "2025-04": -0.3502,
+   "2025-10": -1.2481,
+   "2026-04": -1.2676,
+   "2026-10": -1.6296
+  },
+  "windows": [
+   {
+    "update": "2024-04",
+    "months": [
+     "2024-04",
+     "2024-05",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 0.9998,
+    "recon_cum_full_pct": -2.5851,
+    "recon_cum_k_pct": -2.5851,
+    "sign_match_full": false,
+    "monthly_actual_pct": [
+     0.2934,
+     0.5353,
+     0.1061,
+     -0.4413,
+     0.1428,
+     0.3622
+    ],
+    "monthly_recon_pct": -0.4356
+   },
+   {
+    "update": "2024-10",
+    "months": [
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0872,
+    "recon_cum_full_pct": 0.12,
+    "recon_cum_k_pct": 0.12,
+    "sign_match_full": true,
+    "monthly_actual_pct": [
+     0.4849,
+     0.1796,
+     -0.0118,
+     0.7399,
+     0.2892,
+     0.3891
+    ],
+    "monthly_recon_pct": 0.02
+   },
+   {
+    "update": "2025-04",
+    "months": [
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": 2.0861,
+    "recon_cum_full_pct": -2.083,
+    "recon_cum_k_pct": -2.083,
+    "sign_match_full": false,
+    "monthly_actual_pct": [
+     0.432,
+     0.2276,
+     0.5912,
+     0.4421,
+     0.1248,
+     0.2513
+    ],
+    "monthly_recon_pct": -0.3502
+   },
+   {
+    "update": "2025-10",
+    "months": [
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03"
+    ],
+    "n_observed": 4,
+    "actual_cum_pct": -4.522,
+    "recon_cum_full_pct": -7.259,
+    "recon_cum_k_pct": -4.8999,
+    "sign_match_full": true,
+    "monthly_actual_pct": [
+     null,
+     null,
+     -1.0791,
+     -0.9788,
+     -1.1157,
+     -1.4267
+    ],
+    "monthly_recon_pct": -1.2481
+   },
+   {
+    "update": "2026-04",
+    "months": [
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "n_observed": 6,
+    "actual_cum_pct": -1.8668,
+    "recon_cum_full_pct": -7.3687,
+    "recon_cum_k_pct": -7.3687,
+    "sign_match_full": true,
+    "monthly_actual_pct": [
+     -0.4123,
+     -0.1093,
+     -0.463,
+     -0.1871,
+     -0.4704,
+     -0.2389
+    ],
+    "monthly_recon_pct": -1.2676
+   },
+   {
+    "update": "2026-10",
+    "months": [
+     "2026-10",
+     "2026-11",
+     "2026-12",
+     "2027-01",
+     "2027-02",
+     "2027-03"
+    ],
+    "n_observed": 1,
+    "actual_cum_pct": -1.8487,
+    "recon_cum_full_pct": -9.3876,
+    "recon_cum_k_pct": -1.6296,
+    "sign_match_full": true,
+    "monthly_actual_pct": [
+     -1.8487,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "monthly_recon_pct": -1.6296
+   }
+  ],
+  "monthly_stats": {
+   "all": {
+    "label": "all (2024-04〜2026-10, 観測月)",
+    "n": 29,
+    "corr": 0.808,
+    "rmse_recon": 0.6575,
+    "rmse_naive0": 0.6479,
+    "rmse_naive_persist": 0.7686,
+    "bias_recon": -0.539,
+    "mean_actual": -0.11,
+    "mean_recon": -0.6491
+   },
+   "dev": {
+    "label": "DEV",
+    "n": 18,
+    "corr": 0.2128,
+    "rmse_recon": 0.6126,
+    "rmse_naive0": 0.3831,
+    "rmse_naive_persist": 0.2794,
+    "bias_recon": -0.5407,
+    "mean_actual": 0.2855,
+    "mean_recon": -0.2553
+   },
+   "oos": {
+    "label": "OOS",
+    "n": 11,
+    "corr": 0.5738,
+    "rmse_recon": 0.7249,
+    "rmse_naive0": 0.9308,
+    "rmse_naive_persist": 1.1957,
+    "bias_recon": -0.5362,
+    "mean_actual": -0.7573,
+    "mean_recon": -1.2934
+   }
+  },
+  "sma": {
+   "2023-10": {
+    "endpoints": [
+     "2021-H1",
+     "2021-H2",
+     "2022-H1",
+     "2022-H2"
+    ],
+    "r_ttm_values": [
+     0.170207,
+     0.147355,
+     0.149932,
+     0.159412
+    ],
+    "sma": 0.156727
+   },
+   "2024-04": {
+    "endpoints": [
+     "2021-H2",
+     "2022-H1",
+     "2022-H2",
+     "2023-H1"
+    ],
+    "r_ttm_values": [
+     0.147355,
+     0.149932,
+     0.159412,
+     0.154001
+    ],
+    "sma": 0.152675
+   },
+   "2024-10": {
+    "endpoints": [
+     "2022-H1",
+     "2022-H2",
+     "2023-H1",
+     "2023-H2"
+    ],
+    "r_ttm_values": [
+     0.149932,
+     0.159412,
+     0.153836,
+     0.148252
+    ],
+    "sma": 0.152858
+   },
+   "2025-04": {
+    "endpoints": [
+     "2022-H2",
+     "2023-H1",
+     "2023-H2",
+     "2024-H1"
+    ],
+    "r_ttm_values": [
+     0.159412,
+     0.153836,
+     0.148252,
+     0.137196
+    ],
+    "sma": 0.149674
+   },
+   "2025-10": {
+    "endpoints": [
+     "2023-H1",
+     "2023-H2",
+     "2024-H1",
+     "2024-H2"
+    ],
+    "r_ttm_values": [
+     0.153836,
+     0.148252,
+     0.137196,
+     0.115953
+    ],
+    "sma": 0.138809
+   },
+   "2026-04": {
+    "endpoints": [
+     "2023-H2",
+     "2024-H1",
+     "2024-H2",
+     "2025-H1"
+    ],
+    "r_ttm_values": [
+     0.148252,
+     0.137196,
+     0.115953,
+     0.112923
+    ],
+    "sma": 0.128581
+   },
+   "2026-10": {
+    "endpoints": [
+     "2024-H1",
+     "2024-H2",
+     "2025-H1",
+     "2025-H2"
+    ],
+    "r_ttm_values": [
+     0.137196,
+     0.115953,
+     0.112923,
+     0.09997
+    ],
+    "sma": 0.11651
+   }
+  },
+  "notes": [
+   "R_ttm(E) = (TTM NEP - TTM HME)/TTM HME。H1 期末の TTM は前年 H2 + 当年 H1。",
+   "SMA は直近4半期末の R_ttm の単純平均 (2年間の TTM 比率の平均)。",
+   "REL は直前更新との比較 (第47弾と同じ sequential の読み)。"
+  ]
+ },
+ "exp2_0156": {
+  "a_prem_denominator": {
+   "label": "(a) 分母=保険料",
+   "rel": {
+    "2024-04": 0.987992,
+    "2024-10": 1.014127,
+    "2025-04": 0.952102,
+    "2025-10": 0.918238,
+    "2026-04": 0.949434,
+    "2026-10": 0.879133
+   },
+   "monthly_m_pct": {
+    "2024-04": -0.2011,
+    "2024-10": 0.2341,
+    "2025-04": -0.8147,
+    "2025-10": -1.4116,
+    "2026-04": -0.8611,
+    "2026-10": -2.1241
+   },
+   "windows": [
+    {
+     "update": "2024-04",
+     "months": [
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 0.9998,
+     "recon_cum_full_pct": -1.2008,
+     "recon_cum_k_pct": -1.2008,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.2934,
+      0.5353,
+      0.1061,
+      -0.4413,
+      0.1428,
+      0.3622
+     ],
+     "monthly_recon_pct": -0.2011
+    },
+    {
+     "update": "2024-10",
+     "months": [
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0872,
+     "recon_cum_full_pct": 1.4127,
+     "recon_cum_k_pct": 1.4127,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      0.4849,
+      0.1796,
+      -0.0118,
+      0.7399,
+      0.2892,
+      0.3891
+     ],
+     "monthly_recon_pct": 0.2341
+    },
+    {
+     "update": "2025-04",
+     "months": [
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0861,
+     "recon_cum_full_pct": -4.7898,
+     "recon_cum_k_pct": -4.7898,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.432,
+      0.2276,
+      0.5912,
+      0.4421,
+      0.1248,
+      0.2513
+     ],
+     "monthly_recon_pct": -0.8147
+    },
+    {
+     "update": "2025-10",
+     "months": [
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03"
+     ],
+     "n_observed": 4,
+     "actual_cum_pct": -4.522,
+     "recon_cum_full_pct": -8.1762,
+     "recon_cum_k_pct": -5.5279,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      null,
+      null,
+      -1.0791,
+      -0.9788,
+      -1.1157,
+      -1.4267
+     ],
+     "monthly_recon_pct": -1.4116
+    },
+    {
+     "update": "2026-04",
+     "months": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": -1.8668,
+     "recon_cum_full_pct": -5.0566,
+     "recon_cum_k_pct": -5.0566,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -0.4123,
+      -0.1093,
+      -0.463,
+      -0.1871,
+      -0.4704,
+      -0.2389
+     ],
+     "monthly_recon_pct": -0.8611
+    },
+    {
+     "update": "2026-10",
+     "months": [
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+     ],
+     "n_observed": 1,
+     "actual_cum_pct": -1.8487,
+     "recon_cum_full_pct": -12.0867,
+     "recon_cum_k_pct": -2.1241,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -1.8487,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "monthly_recon_pct": -2.1241
+    }
+   ],
+   "monthly_stats": {
+    "all": {
+     "label": "all (2024-04〜2026-10, 観測月)",
+     "n": 29,
+     "corr": 0.7709,
+     "rmse_recon": 0.6534,
+     "rmse_naive0": 0.6479,
+     "rmse_naive_persist": 0.7686,
+     "bias_recon": -0.4978,
+     "mean_actual": -0.11,
+     "mean_recon": -0.6078
+    },
+    "dev": {
+     "label": "DEV",
+     "n": 18,
+     "corr": -0.0317,
+     "rmse_recon": 0.7453,
+     "rmse_naive0": 0.3831,
+     "rmse_naive_persist": 0.2794,
+     "bias_recon": -0.5461,
+     "mean_actual": 0.2855,
+     "mean_recon": -0.2606
+    },
+    "oos": {
+     "label": "OOS",
+     "n": 11,
+     "corr": 0.9541,
+     "rmse_recon": 0.4652,
+     "rmse_naive0": 0.9308,
+     "rmse_naive_persist": 1.1957,
+     "bias_recon": -0.4188,
+     "mean_actual": -0.7573,
+     "mean_recon": -1.1761
+    }
+   },
+   "sma": {
+    "2023-10": 0.13305,
+    "2024-04": 0.131452,
+    "2024-10": 0.133309,
+    "2025-04": 0.126924,
+    "2025-10": 0.116547,
+    "2026-04": 0.110653,
+    "2026-10": 0.097279
+   }
+  },
+  "b_no_smoothing_ttm": {
+   "label": "(b) 平滑化なし TTM",
+   "rel": {
+    "2024-04": 0.966053,
+    "2024-10": 0.962672,
+    "2025-04": 0.925422,
+    "2025-10": 0.845163,
+    "2026-04": 0.973866,
+    "2026-10": 0.885293
+   },
+   "monthly_m_pct": {
+    "2024-04": -0.574,
+    "2024-10": -0.632,
+    "2025-04": -1.2834,
+    "2025-10": -2.7648,
+    "2026-04": -0.4404,
+    "2026-10": -2.0101
+   },
+   "windows": [
+    {
+     "update": "2024-04",
+     "months": [
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 0.9998,
+     "recon_cum_full_pct": -3.3947,
+     "recon_cum_k_pct": -3.3947,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.2934,
+      0.5353,
+      0.1061,
+      -0.4413,
+      0.1428,
+      0.3622
+     ],
+     "monthly_recon_pct": -0.574
+    },
+    {
+     "update": "2024-10",
+     "months": [
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0872,
+     "recon_cum_full_pct": -3.7328,
+     "recon_cum_k_pct": -3.7328,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.4849,
+      0.1796,
+      -0.0118,
+      0.7399,
+      0.2892,
+      0.3891
+     ],
+     "monthly_recon_pct": -0.632
+    },
+    {
+     "update": "2025-04",
+     "months": [
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0861,
+     "recon_cum_full_pct": -7.4578,
+     "recon_cum_k_pct": -7.4578,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.432,
+      0.2276,
+      0.5912,
+      0.4421,
+      0.1248,
+      0.2513
+     ],
+     "monthly_recon_pct": -1.2834
+    },
+    {
+     "update": "2025-10",
+     "months": [
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03"
+     ],
+     "n_observed": 4,
+     "actual_cum_pct": -4.522,
+     "recon_cum_full_pct": -15.4837,
+     "recon_cum_k_pct": -10.609,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      null,
+      null,
+      -1.0791,
+      -0.9788,
+      -1.1157,
+      -1.4267
+     ],
+     "monthly_recon_pct": -2.7648
+    },
+    {
+     "update": "2026-04",
+     "months": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": -1.8668,
+     "recon_cum_full_pct": -2.6134,
+     "recon_cum_k_pct": -2.6134,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -0.4123,
+      -0.1093,
+      -0.463,
+      -0.1871,
+      -0.4704,
+      -0.2389
+     ],
+     "monthly_recon_pct": -0.4404
+    },
+    {
+     "update": "2026-10",
+     "months": [
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+     ],
+     "n_observed": 1,
+     "actual_cum_pct": -1.8487,
+     "recon_cum_full_pct": -11.4707,
+     "recon_cum_k_pct": -2.0101,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -1.8487,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "monthly_recon_pct": -2.0101
+    }
+   ],
+   "monthly_stats": {
+    "all": {
+     "label": "all (2024-04〜2026-10, 観測月)",
+     "n": 29,
+     "corr": 0.6476,
+     "rmse_recon": 1.1258,
+     "rmse_naive0": 0.6479,
+     "rmse_naive_persist": 0.7686,
+     "bias_recon": -0.9468,
+     "mean_actual": -0.11,
+     "mean_recon": -1.0568
+    },
+    "dev": {
+     "label": "DEV",
+     "n": 18,
+     "corr": -0.1849,
+     "rmse_recon": 1.2012,
+     "rmse_naive0": 0.3831,
+     "rmse_naive_persist": 0.2794,
+     "bias_recon": -1.1153,
+     "mean_actual": 0.2855,
+     "mean_recon": -0.8298
+    },
+    "oos": {
+     "label": "OOS",
+     "n": 11,
+     "corr": 0.8184,
+     "rmse_recon": 0.9902,
+     "rmse_naive0": 0.9308,
+     "rmse_naive_persist": 1.1957,
+     "bias_recon": -0.6711,
+     "mean_actual": -0.7573,
+     "mean_recon": -1.4283
+    }
+   },
+   "r_ttm_endpoint": {
+    "2023-10": 0.159412,
+    "2024-04": 0.154001,
+    "2024-10": 0.148252,
+    "2025-04": 0.137196,
+    "2025-10": 0.115953,
+    "2026-04": 0.112923,
+    "2026-10": 0.09997
+   }
+  },
+  "c_1y_sma": {
+   "label": "(c) 1年SMA",
+   "rel": {
+    "2024-04": 0.964472,
+    "2024-10": 0.96412,
+    "2025-04": 0.92509,
+    "2025-10": 0.848213,
+    "2026-04": 0.963214,
+    "2026-10": 0.894367
+   },
+   "monthly_m_pct": {
+    "2024-04": -0.6011,
+    "2024-10": -0.6071,
+    "2025-04": -1.2894,
+    "2025-10": -2.7064,
+    "2026-04": -0.6227,
+    "2026-10": -1.8434
+   },
+   "windows": [
+    {
+     "update": "2024-04",
+     "months": [
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 0.9998,
+     "recon_cum_full_pct": -3.5528,
+     "recon_cum_k_pct": -3.5528,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.2934,
+      0.5353,
+      0.1061,
+      -0.4413,
+      0.1428,
+      0.3622
+     ],
+     "monthly_recon_pct": -0.6011
+    },
+    {
+     "update": "2024-10",
+     "months": [
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0872,
+     "recon_cum_full_pct": -3.588,
+     "recon_cum_k_pct": -3.588,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.4849,
+      0.1796,
+      -0.0118,
+      0.7399,
+      0.2892,
+      0.3891
+     ],
+     "monthly_recon_pct": -0.6071
+    },
+    {
+     "update": "2025-04",
+     "months": [
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": 2.0861,
+     "recon_cum_full_pct": -7.491,
+     "recon_cum_k_pct": -7.491,
+     "sign_match_full": false,
+     "monthly_actual_pct": [
+      0.432,
+      0.2276,
+      0.5912,
+      0.4421,
+      0.1248,
+      0.2513
+     ],
+     "monthly_recon_pct": -1.2894
+    },
+    {
+     "update": "2025-10",
+     "months": [
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03"
+     ],
+     "n_observed": 4,
+     "actual_cum_pct": -4.522,
+     "recon_cum_full_pct": -15.1787,
+     "recon_cum_k_pct": -10.3941,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      null,
+      null,
+      -1.0791,
+      -0.9788,
+      -1.1157,
+      -1.4267
+     ],
+     "monthly_recon_pct": -2.7064
+    },
+    {
+     "update": "2026-04",
+     "months": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+     ],
+     "n_observed": 6,
+     "actual_cum_pct": -1.8668,
+     "recon_cum_full_pct": -3.6786,
+     "recon_cum_k_pct": -3.6786,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -0.4123,
+      -0.1093,
+      -0.463,
+      -0.1871,
+      -0.4704,
+      -0.2389
+     ],
+     "monthly_recon_pct": -0.6227
+    },
+    {
+     "update": "2026-10",
+     "months": [
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+     ],
+     "n_observed": 1,
+     "actual_cum_pct": -1.8487,
+     "recon_cum_full_pct": -10.5633,
+     "recon_cum_k_pct": -1.8434,
+     "sign_match_full": true,
+     "monthly_actual_pct": [
+      -1.8487,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "monthly_recon_pct": -1.8434
+    }
+   ],
+   "monthly_stats": {
+    "all": {
+     "label": "all (2024-04〜2026-10, 観測月)",
+     "n": 29,
+     "corr": 0.6708,
+     "rmse_recon": 1.1225,
+     "rmse_naive0": 0.6479,
+     "rmse_naive_persist": 0.7686,
+     "bias_recon": -0.9724,
+     "mean_actual": -0.11,
+     "mean_recon": -1.0824
+    },
+    "dev": {
+     "label": "DEV",
+     "n": 18,
+     "corr": -0.1664,
+     "rmse_recon": 1.2029,
+     "rmse_naive0": 0.3831,
+     "rmse_naive_persist": 0.2794,
+     "bias_recon": -1.118,
+     "mean_actual": 0.2855,
+     "mean_recon": -0.8325
+    },
+    "oos": {
+     "label": "OOS",
+     "n": 11,
+     "corr": 0.7898,
+     "rmse_recon": 0.9768,
+     "rmse_naive0": 0.9308,
+     "rmse_naive_persist": 1.1957,
+     "bias_recon": -0.7342,
+     "mean_actual": -0.7573,
+     "mean_recon": -1.4914
+    }
+   },
+   "sma": {
+    "2023-10": 0.159526,
+    "2024-04": 0.153859,
+    "2024-10": 0.148338,
+    "2025-04": 0.137226,
+    "2025-10": 0.116397,
+    "2026-04": 0.112115,
+    "2026-10": 0.100272
+   }
+  }
+ },
+ "exp2_0157": {
+  "sma47_recomputed_check": {
+   "2023-10": {
+    "recomputed_sma": 0.153712,
+    "wave47_sma": 0.153712,
+    "match": true
+   },
+   "2024-04": {
+    "recomputed_sma": 0.151551,
+    "wave47_sma": 0.151551,
+    "match": true
+   },
+   "2024-10": {
+    "recomputed_sma": 0.153932,
+    "wave47_sma": 0.153932,
+    "match": true
+   },
+   "2025-04": {
+    "recomputed_sma": 0.145445,
+    "wave47_sma": 0.145445,
+    "match": true
+   },
+   "2025-10": {
+    "recomputed_sma": 0.132368,
+    "wave47_sma": 0.132368,
+    "match": true
+   },
+   "2026-04": {
+    "recomputed_sma": 0.124671,
+    "wave47_sma": 0.124671,
+    "match": true
+   },
+   "2026-10": {
+    "recomputed_sma": 0.108335,
+    "wave47_sma": 0.108335,
+    "match": true
+   }
+  },
+  "decomposition": [
+   {
+    "update": "2024-04",
+    "sma_prev": 0.153712,
+    "sma": 0.151551,
+    "delta_sma": -0.002161,
+    "delta_from_composition": -0.002161,
+    "identity_holds": true,
+    "added_half": "2023-H1",
+    "added_r": 0.158718,
+    "dropped_half": "2021-H1",
+    "dropped_r": 0.167362,
+    "added_minus_dropped_pp": -0.8644,
+    "same_type_yoy": {
+     "half_2y_ago": "2021-H1",
+     "r_2y_ago": 0.167362,
+     "change_pp": -0.8644
+    }
+   },
+   {
+    "update": "2024-10",
+    "sma_prev": 0.151551,
+    "sma": 0.153932,
+    "delta_sma": 0.002381,
+    "delta_from_composition": 0.002479,
+    "identity_holds": false,
+    "added_half": "2023-H2",
+    "added_r": 0.138351,
+    "dropped_half": "2021-H2",
+    "dropped_r": 0.128434,
+    "added_minus_dropped_pp": 0.9918,
+    "same_type_yoy": {
+     "half_2y_ago": "2021-H2",
+     "r_2y_ago": 0.128434,
+     "change_pp": 0.9917
+    }
+   },
+   {
+    "update": "2025-04",
+    "sma_prev": 0.153932,
+    "sma": 0.145445,
+    "delta_sma": -0.008488,
+    "delta_from_composition": -0.008488,
+    "identity_holds": true,
+    "added_half": "2024-H1",
+    "added_r": 0.136102,
+    "dropped_half": "2022-H1",
+    "dropped_r": 0.170053,
+    "added_minus_dropped_pp": -3.3952,
+    "same_type_yoy": {
+     "half_2y_ago": "2022-H1",
+     "r_2y_ago": 0.170053,
+     "change_pp": -3.3951
+    }
+   },
+   {
+    "update": "2025-10",
+    "sma_prev": 0.145445,
+    "sma": 0.132368,
+    "delta_sma": -0.013077,
+    "delta_from_composition": -0.013077,
+    "identity_holds": true,
+    "added_half": "2024-H2",
+    "added_r": 0.096693,
+    "dropped_half": "2022-H2",
+    "dropped_r": 0.149,
+    "added_minus_dropped_pp": -5.2307,
+    "same_type_yoy": {
+     "half_2y_ago": "2022-H2",
+     "r_2y_ago": 0.149,
+     "change_pp": -5.2307
+    }
+   },
+   {
+    "update": "2026-04",
+    "sma_prev": 0.132368,
+    "sma": 0.124671,
+    "delta_sma": -0.007697,
+    "delta_from_composition": -0.007697,
+    "identity_holds": true,
+    "added_half": "2025-H1",
+    "added_r": 0.127538,
+    "dropped_half": "2023-H1",
+    "dropped_r": 0.158326,
+    "added_minus_dropped_pp": -3.0788,
+    "same_type_yoy": {
+     "half_2y_ago": "2023-H1",
+     "r_2y_ago": 0.158326,
+     "change_pp": -3.0788
+    }
+   },
+   {
+    "update": "2026-10",
+    "sma_prev": 0.124671,
+    "sma": 0.108335,
+    "delta_sma": -0.016336,
+    "delta_from_composition": -0.016336,
+    "identity_holds": true,
+    "added_half": "2025-H2",
+    "added_r": 0.073007,
+    "dropped_half": "2023-H2",
+    "dropped_r": 0.138351,
+    "added_minus_dropped_pp": -6.5345,
+    "same_type_yoy": {
+     "half_2y_ago": "2023-H2",
+     "r_2y_ago": 0.138351,
+     "change_pp": -6.5344
+    }
+   }
+  ],
+  "h1_h2_gaps": [
+   {
+    "year": 2021,
+    "r_h1": 0.167362,
+    "r_h2": 0.128434,
+    "gap_pp": 3.8929
+   },
+   {
+    "year": 2022,
+    "r_h1": 0.170053,
+    "r_h2": 0.149,
+    "gap_pp": 2.1054
+   },
+   {
+    "year": 2023,
+    "r_h1": 0.158326,
+    "r_h2": 0.138351,
+    "gap_pp": 1.9975
+   },
+   {
+    "year": 2024,
+    "r_h1": 0.136102,
+    "r_h2": 0.096693,
+    "gap_pp": 3.9409
+   },
+   {
+    "year": 2025,
+    "r_h1": 0.127538,
+    "r_h2": 0.073007,
+    "gap_pp": 5.4531
+   }
+  ],
+  "notes": [
+   "ΔSMA = (R_new - R_dropped)/4 は 4半期 SMA の恒等式。",
+   "同種半期の前年比は、追加された半期の水準変化の目安 (診断)。",
+   "H1 2023 の R は更新により 2023年版/2024年版を使い分ける (第47弾と同一)。"
+  ]
+ }
+}

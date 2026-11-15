@@ -1,0 +1,96 @@
+fr_health check OK: 247 overlapping months
+feature sh__lag1: first finite 2011-03-01, DEV 48/48 OOS 80/82
+feature sh__avg3: first finite 2011-04-01, DEV 48/48 OOS 80/82
+feature sh__avg12: first finite 2011-08-01, DEV 48/48 OOS 82/82
+feature gap12: first finite 2015-08-01, DEV 48/48 OOS 82/82
+feature zori_dist6: first finite 2015-05-01, DEV 48/48 OOS 82/82
+feature air__lag1: first finite 2013-03-01, DEV 48/48 OOS 80/82
+feature air__avg3: first finite 2013-04-01, DEV 48/48 OOS 80/82
+feature air__avg12: first finite 2013-08-01, DEV 48/48 OOS 82/82
+feature ppi_air__mom_l1: first finite 2015-03-01, DEV 48/48 OOS 79/82
+feature ppi_air__mom_l2: first finite 2015-03-01, DEV 48/48 OOS 80/82
+feature lodg__lag1: first finite 2011-03-01, DEV 48/48 OOS 80/82
+feature lodg__avg3: first finite 2011-04-01, DEV 48/48 OOS 80/82
+feature lodg__avg12: first finite 2011-08-01, DEV 48/48 OOS 82/82
+feature ppi_hot__mom_l1: first finite 2015-03-01, DEV 48/48 OOS 79/82
+feature ppi_hot__mom_l2: first finite 2015-03-01, DEV 48/48 OOS 80/82
+feature health__lag1: first finite 2006-03-01, DEV 48/48 OOS 80/82
+feature health__avg3: first finite 2006-04-01, DEV 48/48 OOS 80/82
+feature health__avg12: first finite 2006-08-01, DEV 48/48 OOS 82/82
+feature ppi_health__mom_l1: first finite 2015-03-01, DEV 48/48 OOS 77/82
+feature ppi_health__mom_l2: first finite 2015-03-01, DEV 48/48 OOS 78/82
+fr_shelter NaN months: ['2025-10', '2025-11']
+fr_air NaN months: ['2025-10', '2025-11']
+fr_lodg NaN months: ['2025-10', '2025-11']
+fr_health NaN months: ['2025-10', '2025-11']
+W43_shelter_base: DEV n 48 RMSE 0.0847 (naive 0.1200, avg12 0.0850) | OOS n 78 RMSE 0.1370 (naive 0.1481, avg12 0.1511) onset 0.28375642656092015 (n=3) candidate True
+W43_shelter_gap: DEV n 17 RMSE 0.0866 (naive 0.1213, avg12 0.0910) | OOS n 78 RMSE 0.1371 (naive 0.1481, avg12 0.1511) onset 0.29000165411602247 (n=3) candidate True
+W43_shelter_dist6: DEV n 20 RMSE 0.0874 (naive 0.1259, avg12 0.0915) | OOS n 78 RMSE 0.1387 (naive 0.1481, avg12 0.1511) onset 0.2881087079604706 (n=3) candidate True
+W43_air_base: DEV n 41 RMSE 1.5684 (naive 1.8844, avg12 1.5675) | OOS n 78 RMSE 4.2793 (naive 4.7738, avg12 5.2704) onset 4.405002694494389 (n=72) candidate True
+W43_air_ppi: DEV n 22 RMSE 1.6918 (naive 1.7176, avg12 1.5472) | OOS n 78 RMSE 4.3926 (naive 4.7738, avg12 5.2704) onset 4.509724079520815 (n=72) candidate True
+W43_lodg_base: DEV n 48 RMSE 1.7635 (naive 2.9059, avg12 1.9008) | OOS n 78 RMSE 2.8564 (naive 3.4598, avg12 2.7080) onset 2.9779978911439056 (n=70) candidate True
+W43_lodg_ppi: DEV n 22 RMSE 1.7899 (naive 2.9722, avg12 1.9319) | OOS n 78 RMSE 2.9341 (naive 3.4598, avg12 2.7080) onset 3.0651157840726757 (n=70) candidate True
+W43_health_base: DEV n 48 RMSE 0.4291 (naive 0.4492, avg12 0.5649) | OOS n 78 RMSE 1.0534 (naive 1.0599, avg12 2.0481) onset 1.5398796766343608 (n=33) candidate True
+W43_health_ppi: DEV n 22 RMSE 0.5094 (naive 0.4708, avg12 0.6841) | OOS n 76 RMSE 1.0601 (naive 1.0577, avg12 2.0702) onset 1.5436064787130295 (n=32) candidate False
+{
+ "W43_shelter_gap_vs_base_dev": {
+  "n": 17,
+  "mean_sqerr_diff_first_minus_second": -0.0003681353396089286,
+  "t": -0.5663165178759506
+ },
+ "W43_shelter_gap_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 1.9504270888438022e-05,
+  "t": 0.010320968677058178
+ },
+ "W43_shelter_dist6_vs_base_dev": {
+  "n": 20,
+  "mean_sqerr_diff_first_minus_second": -0.0003429680157414006,
+  "t": -0.7602017059906938
+ },
+ "W43_shelter_dist6_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.000456961513774449,
+  "t": 0.47214400925824146
+ },
+ "W43_air_ppi_vs_base_dev": {
+  "n": 22,
+  "mean_sqerr_diff_first_minus_second": 0.25982328111884995,
+  "t": 1.0723882408735586
+ },
+ "W43_air_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.9821113902757654,
+  "t": 0.7950412942085168
+ },
+ "W43_lodg_ppi_vs_base_dev": {
+  "n": 22,
+  "mean_sqerr_diff_first_minus_second": 0.006522582958545545,
+  "t": 0.018081767504547392
+ },
+ "W43_lodg_ppi_vs_base_oos": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.44993096788896836,
+  "t": 1.4531394628038206
+ },
+ "W43_health_ppi_vs_base_dev": {
+  "n": 22,
+  "mean_sqerr_diff_first_minus_second": 0.03222437702115882,
+  "t": 0.8825430009934916
+ },
+ "W43_health_ppi_vs_base_oos": {
+  "n": 76,
+  "mean_sqerr_diff_first_minus_second": 0.02718037404776864,
+  "t": 2.4116592438869375
+ }
+}
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave43.py:191: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = oos_df.set_index("origin").join(saved.set_index("origin"), lsuffix="_new", rsuffix="_saved")
+0027 reproduction headline: DEV 0.186659 OOS 0.182873 (published 0.182873) maxdiff vs saved 0.00e+00 OK
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave43.py:191: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = oos_df.set_index("origin").join(saved.set_index("origin"), lsuffix="_new", rsuffix="_saved")
+0027 reproduction core: DEV 0.081183 OOS 0.149723 (published 0.149723) maxdiff vs saved 0.00e+00 OK
+stage2 ['air', 'lodg', 'health']: core DEV 0.0812 OOS 0.1458 (0027: DEV 0.0812 OOS 0.1497) no-adjustment origins 86 candidate True
+2021-04: {'y': 0.9166193485586893, 'pred': 0.3040612034442323, 'y_prev': 0.3385140159601008, 'pred_0027': 0.3040612034442323, 'pred_item_air': 2.485116027169151, 'pred_base_air': 1.4514135600228104, 'surprise_air': None, 'implicit_air': None, 'pred_item_lodg': -0.02619965565770735, 'pred_base_lodg': 0.2443699864789804, 'surprise_lodg': None, 'implicit_lodg': None, 'pred_item_health': -0.43901198177695744, 'pred_base_health': -0.49123672595931356, 'surprise_health': None, 'implicit_health': None}
+E[z2]-2E[ez]: {"air": {"n": 54, "E_z2": 0.00032245101464477803, "E_ez": 0.0004890668879427571, "E_z2_minus_2E_ez": -0.0006556827612407361}, "lodg": {"n": 54, "E_z2": 2.5124244906804186e-05, "E_ez": 0.00015082123541473744, "E_z2_minus_2E_ez": -0.00027651822592267067}, "health": {"n": 52, "E_z2": 0.000457454688882949, "E_ez": 0.0006907160544051713, "E_z2_minus_2E_ez": -0.0009239774199273936}}
+SAVED results_p2_wave43.json

@@ -1,0 +1,219 @@
+S3 headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1857 OOS 0.186814 vs published 0.18681384835341472 OK
+S3 core params {'alpha': 0.01, 'l1_ratio': 0.8} DEV 0.0813 OOS 0.160767 vs published 0.1607673235945932 OK
+W8_claims_v headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1867 OOS 0.182873 vs published 0.18287283070188134 OK
+W8_claims_v core params {'alpha': 0.01, 'l1_ratio': 0.5} DEV 0.0812 OOS 0.149723 vs published 0.1497227502092502 OK
+W6_bu_goodsalpha headline params {'alpha': 0.01, 'l1_ratio': 0.5} DEV n 41 DEV 0.1442 OOS 0.173196 vs published 0.1731956847782269 OK
+W6_bu_goodsalpha core params {'alpha': 0.03, 'l1_ratio': 0.2} DEV n 41 DEV 0.081 OOS 0.174479 vs published 0.1744794896742375 OK
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:69: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  P = pd.concat(ps, axis=1).dropna()
+W17_ens_s3_0027_0020 headline DEV n 41 DEV 0.1454 OOS n 78 OOS 0.177 onset 0.2354 candidate True
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:69: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  P = pd.concat(ps, axis=1).dropna()
+W17_ens_s3_0027_0020 core DEV n 41 DEV 0.0827 OOS n 78 OOS 0.1553 onset 0.3033 candidate True
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+clip diagnostics: {
+ "mh0__mom": {
+  "raw_2020_03": -1.1494252873563093,
+  "clipq01_2020_03": -1.7696788601387694,
+  "clipq99_2020_03": 3.3733872523463004,
+  "clipped_2020_03": -1.1494252873563093,
+  "clipsq_2020_03": 1.3211784912141342,
+  "rawsq_2020_03": 1.3211784912141342
+ },
+ "gasregw__mom": {
+  "raw_2020_03": -8.50941850941852,
+  "clipq01_2020_03": -16.93206882374516,
+  "clipq99_2020_03": 13.078108320913907,
+  "clipped_2020_03": -8.50941850941852,
+  "clipsq_2020_03": 72.41020336843451,
+  "rawsq_2020_03": 72.41020336843451
+ },
+ "dcoilbrenteu__mom": {
+  "raw_2020_03": -42.48456863222303,
+  "clipq01_2020_03": -23.364003522661616,
+  "clipq99_2020_03": 20.429457201289576,
+  "clipped_2020_03": -23.364003522661616,
+  "clipsq_2020_03": 545.8766606069444,
+  "rawsq_2020_03": 1804.938571866069
+ },
+ "icsa__chg1_v": {
+  "raw_2020_03": 378.2142857142857,
+  "clipq01_2020_03": -9.337396406882812,
+  "clipq99_2020_03": 15.317175205212152,
+  "clipped_2020_03": 15.317175205212152,
+  "clipsq_2020_03": 234.61585626716592,
+  "rawsq_2020_03": 143046.04591836737
+ },
+ "oos_clipsq_max": {
+  "mh0__mom__clipsq": 36.22906816658667,
+  "gasregw__mom__clipsq": 286.64565359318175,
+  "dcoilbrenteu__mom__clipsq": 568.0079350629362,
+  "icsa__chg1_v__clipsq": 460.7593510661087
+ },
+ "oos_rawsq_max": {
+  "mh0__mom": 129.26573589995286,
+  "gasregw__mom": 630.5583049737206,
+  "dcoilbrenteu__mom": 3582.618545551262,
+  "icsa__chg1_v": 191716.23039225442
+ }
+}
+W17_nl_clipsq headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1897 OOS 0.1839 onset 0.2376 n_dev 144 n_oos 78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W17_nl_clipsq core params {'alpha': 0.03, 'l1_ratio': 0.5} DEV 0.0815 OOS 0.1651 onset 0.3202 n_dev 144 n_oos 78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W17_nl_clipsq_hinge headline params {'alpha': 0.03, 'l1_ratio': 0.8} DEV 0.1725 OOS 0.1865 onset 0.2423 n_dev 132 n_oos 78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+W17_nl_clipsq_hinge core params {'alpha': 0.03, 'l1_ratio': 0.5} DEV 0.0791 OOS 0.1652 onset 0.3222 n_dev 132 n_oos 78
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+/home/hatch/workspace/cpi-prediction-bot/phase2/run_p2_wave17.py:50: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a.join(b, lsuffix="_a", rsuffix="_b").dropna(subset=["y_a", "y_b", "pred_a", "pred_b"])
+SAVED results_p2_wave17.json
+{
+ "ens3_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.001325564998625727,
+  "t": 0.8371338067592934
+ },
+ "ens3_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.002120161984494294,
+  "t": -2.4469032299932216
+ },
+ "ens3_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0035771037121879704,
+  "t": -3.67811536244729
+ },
+ "ens3_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.006323386942276025,
+  "t": -1.9752147477133237
+ },
+ "ens3_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0017028034444847805,
+  "t": 0.7857125964802827
+ },
+ "ens3_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0017264269610623335,
+  "t": -0.8191116931112784
+ },
+ "W17_nl_clipsq_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.00039433029303206213,
+  "t": 0.3829041255141041
+ },
+ "W17_nl_clipsq_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0038400572761520826,
+  "t": 1.6659661988396761
+ },
+ "W17_nl_clipsq_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0010626114346616144,
+  "t": -0.7499447291220701
+ },
+ "W17_nl_clipsq_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004842027365250216,
+  "t": 1.8559831952875692
+ },
+ "W17_nl_clipsq_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.00318416302151059,
+  "t": -0.9096581663235563
+ },
+ "W17_nl_clipsq_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0014127969597031013,
+  "t": 0.41661059244910625
+ },
+ "W17_nl_clipsq_hinge_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0013319445316371638,
+  "t": 1.2742488025553587
+ },
+ "W17_nl_clipsq_hinge_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004777671514757184,
+  "t": 1.93012921616927
+ },
+ "W17_nl_clipsq_hinge_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.00012499719605651313,
+  "t": -0.09182320302627824
+ },
+ "W17_nl_clipsq_hinge_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.004864485073064157,
+  "t": 1.9245461972979196
+ },
+ "W17_nl_clipsq_hinge_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0031617053136966497,
+  "t": -0.9287215803181257
+ },
+ "W17_nl_clipsq_hinge_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0014352546675170431,
+  "t": 0.4400910795537663
+ },
+ "clipsq_vs_rawsq_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -3.237585504419108,
+  "t": -1.0026576993085667
+ },
+ "clipsq_hinge_vs_clipsq_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0009376142386051012,
+  "t": 1.73114711290992
+ },
+ "clipsq_vs_rawsq_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0011102207693075134,
+  "t": 0.9465640703059709
+ },
+ "clipsq_hinge_vs_clipsq_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 2.2457707813941138e-05,
+  "t": 0.05432177477879934
+ }
+}

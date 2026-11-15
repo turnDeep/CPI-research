@@ -1,0 +1,88 @@
+feature ppi_cg__re0: DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l1: DEV 48/48 OOS 82/82
+feature ppi_cg__mom_l2: DEV 48/48 OOS 82/82
+gate ON in DEV+OOS: 52/130
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+W29_goods_ragged headline DEV n 41 DEV 0.1437 OOS n 78 OOS 0.1772 (naive 0.3459 ) onset 0.2291 goods_cell_OOS 0.4154 candidate True
+W29_goods_ragged core DEV n 41 DEV 0.0823 OOS n 78 OOS 0.1756 (naive 0.1891 ) onset 0.3748 goods_cell_OOS 0.4095 candidate True
+W29_goods_lags headline DEV n 41 DEV 0.1449 OOS n 78 OOS 0.1761 (naive 0.3459 ) onset 0.2293 goods_cell_OOS 0.4166 candidate True
+W29_goods_lags core DEV n 41 DEV 0.0812 OOS n 78 OOS 0.1759 (naive 0.1891 ) onset 0.3775 goods_cell_OOS 0.4111 candidate True
+MZ control_0020: headline OOS b=0.991 corr=0.857 sd_ratio=0.865 | core OOS b=0.879 corr=0.580 sd_ratio=0.659
+MZ W29_goods_ragged: headline OOS b=0.971 corr=0.850 sd_ratio=0.875 | core OOS b=0.870 corr=0.571 sd_ratio=0.656
+MZ W29_goods_lags: headline OOS b=0.979 corr=0.852 sd_ratio=0.870 | core OOS b=0.861 corr=0.571 sd_ratio=0.663
+re0 vs cm2_goods: DEV corr 0.006 OOS corr 0.545
+lag1 vs cm2_goods: DEV corr -0.173 OOS corr 0.551
+SAVED results_p2_wave29.json
+{
+ "W29_goods_ragged_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0014138264125299655,
+  "t": 1.619358626092411
+ },
+ "W29_goods_ragged_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0034888422982837317,
+  "t": -1.5043605251967886
+ },
+ "W29_goods_ragged_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0020319005705900554,
+  "t": -0.8382635619765904
+ },
+ "W29_goods_ragged_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0004056756767426793,
+  "t": 0.38413352222306857
+ },
+ "W29_goods_ragged_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.005002635657956371,
+  "t": 1.6722387361912703
+ },
+ "W29_goods_ragged_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.008431866063503487,
+  "t": 1.6543526596202962
+ },
+ "W29_goods_lags_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0010297425815433319,
+  "t": 1.1236120843581667
+ },
+ "W29_goods_lags_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0038729261292703666,
+  "t": -1.7005306528232096
+ },
+ "W29_goods_lags_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.002415984401576689,
+  "t": -1.0093769724185793
+ },
+ "W29_goods_lags_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0004900622239549632,
+  "t": 0.5080400195948367
+ },
+ "W29_goods_lags_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.005087022205168655,
+  "t": 1.6606807835005784
+ },
+ "W29_goods_lags_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.00851625261071577,
+  "t": 1.637369731877065
+ },
+ "ragged_vs_lags_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0003840838309866337,
+  "t": 1.4774903029426136
+ },
+ "ragged_vs_lags_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -8.438654721228379e-05,
+  "t": -0.24594066387039326
+ }
+}

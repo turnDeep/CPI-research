@@ -1,0 +1,117 @@
+control 0020 headline: DEV 0.144167 OOS 0.173196 (published 0.173196) n=78 OK
+control 0020 core: DEV 0.080974 OOS 0.174479 (published 0.174479) n=78 OK
+refit 0027 headline: origins=126 params={'alpha': 0.03, 'l1_ratio': 0.8}
+refit 0027 core: origins=126 params={'alpha': 0.01, 'l1_ratio': 0.5}
+refit S3 headline: origins=126 params={'alpha': 0.03, 'l1_ratio': 0.8}
+refit S3 core: origins=126 params={'alpha': 0.01, 'l1_ratio': 0.8}
+repro 0027 core: maxdiff vs saved=0.0 OOS 0.149723 (published 0.149723) n=78
+repro check S3 headline: maxdiff vs saved=0.0 (n_common=78)
+repro check S3 core: maxdiff vs saved=0.0 (n_common=78)
+repro check 0027 headline: maxdiff vs saved=0.0 (n_common=78)
+repro check 0027 core: maxdiff vs saved=0.0 (n_common=78)
+W35_cellmz headline DEV n 41 DEV 0.1407 OOS n 78 OOS 0.1979 (naive 0.3459 ) onset 0.2839 recal OOS {'food': 82, 'energy': 82, 'goods': 82, 'serv': 82} candidate True
+W35_cellmz core DEV n 41 DEV 0.0805 OOS n 78 OOS 0.2168 (naive 0.1891 ) onset 0.5407 recal OOS {'goods': 82, 'serv': 82} candidate False
+W35_noavg12 headline DEV n 44 DEV 0.1454 OOS n 78 OOS 0.1732 (naive 0.3459 ) onset 0.2162 candidate True
+noavg12 core feats: 18 params: {'alpha': 0.01, 'l1_ratio': 0.5}
+W35_noavg12 core DEV n 48 DEV 0.0869 OOS n 78 OOS 0.1585 (naive 0.1891 ) onset 0.2681 candidate True
+traj headline food: OOS b mean=0.932 min=0.506 max=1.448 sd=0.164 n_recal=82
+traj headline energy: OOS b mean=0.941 min=0.853 max=0.982 sd=0.032 n_recal=82
+traj headline goods: OOS b mean=0.721 min=0.302 max=1.185 sd=0.138 n_recal=82
+traj headline serv: OOS b mean=0.574 min=-3.399 max=1.188 sd=0.917 n_recal=82
+traj core goods: OOS b mean=0.746 min=0.364 max=1.218 sd=0.130 n_recal=82
+traj core serv: OOS b mean=0.563 min=-4.105 max=1.261 sd=1.065 n_recal=82
+coef noavg12 core: OOS fits= 78
+  cpiaucsl__lag1: fz=0.85 (0027: 0.8461538461538461) med|.|=0.0000 last2026-10=0.0
+  cpiaucsl__lag2: fz=0.67 (0027: 0.7435897435897436) med|.|=0.0000 last2026-10=-0.00838708919068795
+  cpiaucsl__avg3: fz=0.92 (0027: 0.48717948717948717) med|.|=0.0000 last2026-10=0.0
+  cpiaucsl__avg6: fz=0.21 (0027: 0.6538461538461539) med|.|=0.0195 last2026-10=0.018816140906279186
+  cpilfesl__lag1: fz=0.00 (0027: 0.0) med|.|=0.0566 last2026-10=0.054745260623023984
+  cpilfesl__lag2: fz=0.86 (0027: 0.4358974358974359) med|.|=0.0000 last2026-10=-0.00014702804524623
+  cpilfesl__avg3: fz=0.86 (0027: 0.7307692307692307) med|.|=0.0000 last2026-10=-0.0
+  cpilfesl__avg6: fz=0.29 (0027: 0.9102564102564102) med|.|=0.0187 last2026-10=0.02298904372246912
+  gasregw__mom: fz=0.81 (0027: 0.8205128205128205) med|.|=0.0000 last2026-10=-0.0
+  gasregw__mom3: fz=0.97 (0027: 0.8846153846153846) med|.|=0.0000 last2026-10=-1.599028831335714e-05
+  dcoilbrenteu__mom: fz=0.53 (0027: 0.7435897435897436) med|.|=0.0000 last2026-10=0.008828776688528679
+  dcoilbrenteu__mom3: fz=0.76 (0027: 0.5512820512820513) med|.|=0.0000 last2026-10=0.0
+  mh0__mom: fz=0.17 (0027: 0.2564102564102564) med|.|=0.0138 last2026-10=0.0016143501367231249
+  mh0__mom_l1: fz=0.09 (0027: 0.08974358974358974) med|.|=0.0113 last2026-10=0.007731039944179101
+  mh0__avg3: fz=0.09 (0027: 0.08974358974358974) med|.|=0.0230 last2026-10=0.03342867449382009
+  icsa__chg1_v: fz=0.00 (0027: 0.0) med|.|=0.0252 last2026-10=-0.020428362384988647
+  icsa__peakdrop12_v: fz=0.15 (0027: 0.2692307692307692) med|.|=0.0018 last2026-10=-0.006883908819659083
+  icsa__dev36_v: fz=0.10 (0027: 0.038461538461538464) med|.|=0.0019 last2026-10=-0.008939101370685985
+MZ control_0020: headline OOS b=0.991 corr=0.857 sd_ratio=0.865 | core OOS b=0.951 corr=0.723 sd_ratio=0.760
+MZ W35_cellmz: headline OOS b=0.995 corr=0.809 sd_ratio=0.813 | core OOS b=0.466 corr=0.345 sd_ratio=0.741
+MZ W35_noavg12: headline OOS b=1.023 corr=0.859 sd_ratio=0.840 | core OOS b=0.995 corr=0.703 sd_ratio=0.706
+SAVED results_p2_wave35.json
+{
+ "W35_cellmz_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.009154911112962693,
+  "t": 1.271061105382573
+ },
+ "W35_cellmz_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.00425224240214899,
+  "t": 0.6179817903548993
+ },
+ "W35_cellmz_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.005709184129842672,
+  "t": 0.8067950279823576
+ },
+ "W35_cellmz_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.0165795210106263,
+  "t": 1.169761171770341
+ },
+ "W35_cellmz_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.021176480991839993,
+  "t": 1.531974490654896
+ },
+ "W35_cellmz_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.024605711397387105,
+  "t": 1.6306722931215099
+ },
+ "W35_noavg12_vs_0020_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 6.362864769376407e-06,
+  "t": 0.005447046444978477
+ },
+ "W35_noavg12_vs_S3_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0048963058460443215,
+  "t": -1.9794286792647526
+ },
+ "W35_noavg12_vs_0027_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0034393641183506443,
+  "t": -1.388131372068598
+ },
+ "W35_noavg12_vs_0020_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.005319049594924909,
+  "t": -1.0003123821542903
+ },
+ "W35_noavg12_vs_S3_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": -0.0007220896137112171,
+  "t": -0.17420178854857066
+ },
+ "W35_noavg12_vs_0027_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.002707140791835896,
+  "t": 2.2756348862703057
+ },
+ "cellmz_vs_noavg12_headline": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.009148548248193314,
+  "t": 1.2198466732422313
+ },
+ "cellmz_vs_noavg12_core": {
+  "n": 78,
+  "mean_sqerr_diff_first_minus_second": 0.021898570605551216,
+  "t": 1.4364719013027742
+ }
+}

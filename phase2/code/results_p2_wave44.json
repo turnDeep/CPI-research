@@ -1,0 +1,117 @@
+{
+ "wave": 44,
+ "exp2": "EXP2-0141",
+ "report": {
+  "wave": 44,
+  "exp": "EXP2-0141",
+  "alfred_recheck": {
+   "CUSR0000SETE@2016-02-01": "empty",
+   "CUSR0000SETE@2024-02-01": "empty",
+   "CUUR0000SETE@2016-02-01": "empty",
+   "CUUR0000SETE@2024-02-01": "empty"
+  },
+  "coverage": {
+   "all": {
+    "n_total": 142,
+    "n_ok": 139,
+    "coverage": 0.9788732394366197
+   },
+   "dev2": {
+    "n_total": 48,
+    "n_ok": 48,
+    "coverage": 1.0
+   },
+   "oos": {
+    "n_total": 82,
+    "n_ok": 79,
+    "coverage": 0.9634146341463414
+   }
+  },
+  "vs_current_vintage": {
+   "n": 139,
+   "mean_abs_diff": 0.23956313110792976,
+   "corr": 0.9491565308949936,
+   "max_abs_diff": 2.7370735325653124,
+   "max_abs_diff_month": "2021-08-01"
+  },
+  "unadj_crosscheck": {
+   "n": 138,
+   "mean_abs_diff_vs_fred_nsa_mom": 0.023027328689431376,
+   "max_abs_diff": 0.04991456929487326,
+   "level_max_abs_diff": 0.0
+  },
+  "shutdown_extracted": {
+   "2025-10-01": null,
+   "2025-11-01": null
+  },
+  "missing_months": [
+   "2025-12-01"
+  ],
+  "gate_oos_coverage_ge_90pct": true,
+  "seasonal_factor_trial": {
+   "2024": {
+    "status": "ok",
+    "title": "Consumer Price Index: Seasonal adjustment factors for use with the 2024 All Urban Consumer Indexes",
+    "factors": {
+     "1": 99.967,
+     "2": 100.657,
+     "3": 100.728,
+     "4": 100.326,
+     "5": 100.187,
+     "6": 100.063,
+     "7": 99.759,
+     "8": 99.587,
+     "9": 99.453,
+     "10": 99.87,
+     "11": 99.759,
+     "12": 99.62
+    },
+    "n_compare": 12,
+    "mean_abs_diff_a_vs_b": 0.04775723509981528,
+    "max_abs_diff_a_vs_b": 0.3342780701793404
+   },
+   "2025": {
+    "status": "ok",
+    "title": "Consumer Price Index: Seasonal adjustment factors for use with the 2025 All Urban Consumer Indexes",
+    "factors": {
+     "1": 99.893,
+     "2": 100.561,
+     "3": 100.695,
+     "4": 100.296,
+     "5": 99.948,
+     "6": 99.872,
+     "7": 99.824,
+     "8": 99.632,
+     "9": 99.637,
+     "10": 100.143,
+     "11": 99.863,
+     "12": 99.672
+    },
+    "n_compare": 9,
+    "mean_abs_diff_a_vs_b": 0.03516223597480208,
+    "max_abs_diff_a_vs_b": 0.0645108196557036
+   },
+   "2026": {
+    "status": "ok",
+    "title": "Consumer Price Index: Seasonal adjustment factors for use with the 2026 All Urban Consumer Indexes",
+    "factors": {
+     "1": 99.902,
+     "2": 100.781,
+     "3": 100.79,
+     "4": 100.33,
+     "5": 100.109,
+     "6": 99.969,
+     "7": 99.978,
+     "8": 99.811,
+     "9": 99.496,
+     "10": 99.785,
+     "11": 99.503,
+     "12": 99.507
+    },
+    "n_compare": 10,
+    "mean_abs_diff_a_vs_b": 0.0356388516915007,
+    "max_abs_diff_a_vs_b": 0.12641948706496564
+   }
+  }
+ }
+}

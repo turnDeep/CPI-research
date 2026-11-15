@@ -1,0 +1,538 @@
+{
+ "wave": 46,
+ "date": "2026-11-15",
+ "baseline": {
+  "headline": "EXP2-0020",
+  "headline_oos": 0.1732,
+  "core": "EXP2-0027",
+  "core_oos": 0.1497
+ },
+ "exp2_0146_methodology": {
+  "source_bls_improvements": "https://www.bls.gov/cpi/additional-resources/improvements-cpi-health-insurance-index.htm",
+  "source_bls_medical_care": "https://www.bls.gov/cpi/factsheets/medical-care.htm",
+  "source_bls_notice_2018": "https://www.bls.gov/cpi/notices/2018/methodology-changes-2018.htm",
+  "source_bls_notice_2021": "https://www.bls.gov/cpi/notices/2021/methodology-changes-2021.htm",
+  "retrieved": "2026-11-15",
+  "main_re_sources": [
+   "NAIC U.S. Health Insurance Industry Analysis Report (annual + mid-year)",
+   "California Department of Managed Health Care (DMHC) data"
+  ],
+  "second_re_sources": [
+   "NAIC Accident and Health Policy Experience Report (LTC + Medicare Part D)"
+  ],
+  "update_months": "April and October from April 2024 (semiannual). October only before (annual).",
+  "formula": "Retained earnings = premiums - benefits. Price = ratio of retained earnings to (real) benefits. Monthly relative = 6th root of the sequential trailing-12-month relative of the retained-earnings-to-benefits ratio, smoothed with a 2-year simple moving average, spread over 6 months. April 2024 update incorporated 2023 first-half data; October 2024 update incorporated full-year 2023 data (2nd half = full year - 1st half). California H1 contribution imputed from NAIC changes. LTC/Part D still updates annually in October.",
+  "transition": "October 2023 update incorporated 2022 annual data as an adjusted smoothed relative spread over 6 months."
+ },
+ "exp2_0147_gate": {
+  "gate_rule": "更新月の CPI 締切 (origin = 公表日の前営業日) 時点で、更新に使う当該期の財務データが無料公開で取得可能であること",
+  "naic_update_gate": [
+   {
+    "update_month": "2024-04",
+    "need": "2023年上半期データ (mid-year レポート)",
+    "report_key": "midyear_2023",
+    "publication_date_evidence": "2023-10-17",
+    "publication_evidence": "PDF CreationDate (Wayback 初回 capture 2023-11-14)",
+    "cpi_origin": "2024-05-14",
+    "cpi_origin_note": "",
+    "margin_days": 210,
+    "pass": true
+   },
+   {
+    "update_month": "2024-10",
+    "need": "2023年通年データ (annual レポート)",
+    "report_key": "annual_2023",
+    "publication_date_evidence": "2024-05-28",
+    "publication_evidence": "pattern (2024・2025年次版の5月下旬公表パターン。直接の証拠なし)",
+    "cpi_origin": "2024-11-12",
+    "cpi_origin_note": "",
+    "margin_days": 168,
+    "pass": true
+   },
+   {
+    "update_month": "2025-04",
+    "need": "2024年上半期データ (mid-year レポート)",
+    "report_key": "midyear_2024",
+    "publication_date_evidence": "2024-10-23",
+    "publication_evidence": "検索エンジン Last Updated (2026-11-15 の 753日前)。Wayback 初回 capture 2024-12-08",
+    "cpi_origin": "2025-05-12",
+    "cpi_origin_note": "",
+    "margin_days": 201,
+    "pass": true
+   },
+   {
+    "update_month": "2025-10",
+    "need": "2024年通年データ (annual レポート)",
+    "report_key": "annual_2024",
+    "publication_date_evidence": "2025-05-28",
+    "publication_evidence": "PDF CreationDate (Wayback 初回 capture 2025-06-07)",
+    "cpi_origin": "2025-11-12",
+    "cpi_origin_note": "当初予定公表日 2025-11-13 の前営業日 (公表は取消)",
+    "margin_days": 168,
+    "pass": true
+   },
+   {
+    "update_month": "2026-04",
+    "need": "2025年上半期データ (mid-year レポート)",
+    "report_key": "midyear_2025",
+    "publication_date_evidence": "2025-10-17",
+    "publication_evidence": "pattern (同種レポートの10月公表パターン。直接の証拠なし)",
+    "cpi_origin": "2026-05-11",
+    "cpi_origin_note": "",
+    "margin_days": 206,
+    "pass": true
+   },
+   {
+    "update_month": "2026-10",
+    "need": "2025年通年データ (annual レポート)",
+    "report_key": "annual_2025",
+    "publication_date_evidence": "2026-05-21",
+    "publication_evidence": "PDF CreationDate (Wayback 初回 capture 2026-06-12)",
+    "cpi_origin": "2026-11-09",
+    "cpi_origin_note": "",
+    "margin_days": 172,
+    "pass": true
+   }
+  ],
+  "naic_verdict": "通過 (全6更新月で公表日が締切より前)",
+  "other_sources": {
+   "naic_snapshots": {
+    "verdict": "通過 (補助的)",
+    "note": "四半期 Industry Snapshots (Health Entities) は Table 1 と同じ集計値 (net earned premium, total hospital & medical expenses) を含む。Q1 2024 版は 2024-05-16 時点、Q3 2024 版は 2024-11-18 時点のデータから作成され、四半期末から約7週間で公開されるパターン。Q2 版 (上半期データ) の公開日は未確認だが、mid-year レポート単独でゲートを通過するため補助的な位置づけ。"
+   },
+   "dmhc": {
+    "verdict": "未確認",
+    "note": "カリフォルニア DMHC の年次報告は会計年度末 (12/31) から120日以内に提出 (28 CCR 1300.84.1) され、提出された財務情報は DMHC ウェブサイトに掲載される。10月更新の締切 (11月中旬) には提出期限 (~4/30) から半年以上の余裕があるが、集計値として公開取得できるかは未試行 (計画単位の届出を集計する必要がある)。4月更新は BLS がカリフォルニア上半期分を NAIC の変化から代入するため DMHC は不要。10月更新ではカリフォルニア年次集計の構築が次波の課題 (または NAIC 変化からの代入を事前固定で選ぶ)。"
+   },
+   "ah_policy_experience": {
+    "verdict": "未確認",
+    "note": "NAIC Accident and Health Policy Experience Report は ISBN 付きの有料出版物 (2024年版 ©2025、ISBN 978-1-64179-517-3) で、無料公開は未確認。副計算 (LTC・Part D) 用であり主計算より重みは小さい。年次健康保険レポート自体の 'Accident and Health' セクションに A&H earned premium の集計値が含まれる (2024年版: +7.4% ($96bn)、2025年版: +8.7% ($121bn)) ため部分的な代替はある。"
+   },
+   "cms_nhea": {
+    "verdict": "不通過",
+    "note": "CMS NHEA は年次データのみで半年更新の入力にならず、かつ 12月公表のパターン (2024年分は 2026年1月半ばまでに公開済みと確認) のため、10月更新の締切 (11月中旬) には当該年分が間に合わない。BLS の使用データでもない。"
+   },
+   "kff": {
+    "verdict": "未使用 (二次情報)",
+    "note": "KFF の健康保険財務実績分析は NAIC データ (Mark Farrah Associates 経由) の二次分析であり、NAIC への直接取得が確認できたため本波では候補にしない。"
+   }
+  },
+  "decision": "主計算の主源 (NAIC) が通過したため P2 は保留せず次波へ進む。DMHC・A&H Policy Experience Report は未確認のまま次波の課題として残す。"
+ },
+ "exp2_0148_acquisition": {
+  "file": "p2_naic/naic_health_aggregates.csv",
+  "n_rows": 32,
+  "h1_years": "2019-2024 (版別に重複あり)",
+  "fy_years": "2014-2025 (版別に重複あり)",
+  "provenance": {
+   "midyear_2023": {
+    "url": "https://content.naic.org/sites/default/files/inline-files/Health%202023%20Mid-Year%20Industry%20Report.pdf",
+    "file": "p2_naic/naic_2023_midyear.pdf (Wayback 2023-11-14 capture)",
+    "table": "Table 1 (テキスト層から pdftotext で抽出)"
+   },
+   "midyear_2024": {
+    "url": "https://content.naic.org/sites/default/files/health-2024mid-year-industry-report.pdf",
+    "file": "ブラウザ抽出 (2026-11-15)。Wayback capture 2024-12-08 あり",
+    "table": "Table 1"
+   },
+   "annual_2024": {
+    "url": "https://content.naic.org/sites/default/files/2024-annual-health-industry-commentary.pdf",
+    "file": "p2_naic/naic_2024_annual.pdf (Wayback 2025-06-07 capture)",
+    "table": "Table 1 (画像表のため第1ページを描画して読み取り)"
+   },
+   "annual_2025": {
+    "url": "https://content.naic.org/sites/default/files/2025-annual-health-industry-commentary.pdf",
+    "file": "p2_naic/naic_2025_annual.pdf (Wayback 2026-06-12 capture)",
+    "table": "Table 1 (画像表のため第1ページを描画して読み取り)"
+   }
+  },
+  "pending": "H1 2025・H1 2026 の水準は未取得 (2025・2026 mid-year レポートから次波で取得)。2026 mid-year の本文増加率のみ記録: H1 2026 vs H1 2025: net earned premium +0.9% (+$6.2bn)、total hospital & medical expenses -1.6% (-$9.7bn)、underwriting gain +181.8% ($16.2bn) to $25.1bn、net income +127.6% to $27.7bn。Table 1 の水準は本波では未抽出。",
+  "cross_checks": {
+   "h1_2023_revision_2023v_vs_2024v": {
+    "net_earned_premium_m": {
+     "v2023": 539571.0,
+     "v2024": 548107.0,
+     "diff": 8536.0
+    },
+    "total_hosp_med_exp_m": {
+     "v2023": 465662.0,
+     "v2024": 473189.0,
+     "diff": 7527.0
+    },
+    "direct_written_premium_m": {
+     "v2023": 543812.0,
+     "v2024": 557138.0,
+     "diff": 13326.0
+    },
+    "retained_earnings_m": {
+     "v2023": 73909.0,
+     "v2024": 74918.0,
+     "diff": 1009.0
+    },
+    "re_to_benefits": {
+     "v2023": 0.15871812602273752,
+     "v2024": 0.15832574299064434,
+     "diff": -0.00039238303209318537
+    }
+   },
+   "fy_2024_revision_2024v_vs_2025v": {
+    "net_earned_premium_m": 0.0,
+    "total_hosp_med_exp_m": 0.0,
+    "retained_earnings_m": 0.0,
+    "cash_flow_ops_m": -719.0,
+    "net_income_m": 0.0
+   },
+   "loss_ratio_vs_benefits_over_premium": [
+    {
+     "period": "H1",
+     "year": 2019,
+     "vintage": 2023,
+     "loss_ratio_reported": 84.7,
+     "benefits_over_premium": 85.13,
+     "gap_pp": -0.43
+    },
+    {
+     "period": "H1",
+     "year": 2020,
+     "vintage": 2023,
+     "loss_ratio_reported": 80.2,
+     "benefits_over_premium": 80.18,
+     "gap_pp": 0.02
+    },
+    {
+     "period": "H1",
+     "year": 2021,
+     "vintage": 2023,
+     "loss_ratio_reported": 85.3,
+     "benefits_over_premium": 85.66,
+     "gap_pp": -0.36
+    },
+    {
+     "period": "H1",
+     "year": 2022,
+     "vintage": 2023,
+     "loss_ratio_reported": 85.0,
+     "benefits_over_premium": 85.47,
+     "gap_pp": -0.47
+    },
+    {
+     "period": "H1",
+     "year": 2023,
+     "vintage": 2023,
+     "loss_ratio_reported": 85.6,
+     "benefits_over_premium": 86.3,
+     "gap_pp": -0.7
+    },
+    {
+     "period": "H1",
+     "year": 2020,
+     "vintage": 2024,
+     "loss_ratio_reported": 80.2,
+     "benefits_over_premium": 80.18,
+     "gap_pp": 0.02
+    },
+    {
+     "period": "H1",
+     "year": 2021,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.3,
+     "benefits_over_premium": 85.66,
+     "gap_pp": -0.36
+    },
+    {
+     "period": "H1",
+     "year": 2022,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.0,
+     "benefits_over_premium": 85.47,
+     "gap_pp": -0.47
+    },
+    {
+     "period": "H1",
+     "year": 2023,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.6,
+     "benefits_over_premium": 86.33,
+     "gap_pp": -0.73
+    },
+    {
+     "period": "H1",
+     "year": 2024,
+     "vintage": 2024,
+     "loss_ratio_reported": 87.1,
+     "benefits_over_premium": 88.02,
+     "gap_pp": -0.92
+    },
+    {
+     "period": "FY",
+     "year": 2014,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.3,
+     "benefits_over_premium": 85.57,
+     "gap_pp": -0.27
+    },
+    {
+     "period": "FY",
+     "year": 2015,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.6,
+     "benefits_over_premium": 86.06,
+     "gap_pp": -0.46
+    },
+    {
+     "period": "FY",
+     "year": 2016,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.4,
+     "benefits_over_premium": 85.79,
+     "gap_pp": -0.39
+    },
+    {
+     "period": "FY",
+     "year": 2017,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.4,
+     "benefits_over_premium": 84.11,
+     "gap_pp": 1.29
+    },
+    {
+     "period": "FY",
+     "year": 2018,
+     "vintage": 2024,
+     "loss_ratio_reported": 84.0,
+     "benefits_over_premium": 84.43,
+     "gap_pp": -0.43
+    },
+    {
+     "period": "FY",
+     "year": 2019,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.8,
+     "benefits_over_premium": 86.04,
+     "gap_pp": -0.24
+    },
+    {
+     "period": "FY",
+     "year": 2020,
+     "vintage": 2024,
+     "loss_ratio_reported": 82.7,
+     "benefits_over_premium": 82.75,
+     "gap_pp": -0.05
+    },
+    {
+     "period": "FY",
+     "year": 2021,
+     "vintage": 2024,
+     "loss_ratio_reported": 86.8,
+     "benefits_over_premium": 87.16,
+     "gap_pp": -0.36
+    },
+    {
+     "period": "FY",
+     "year": 2022,
+     "vintage": 2024,
+     "loss_ratio_reported": 85.8,
+     "benefits_over_premium": 86.25,
+     "gap_pp": -0.45
+    },
+    {
+     "period": "FY",
+     "year": 2023,
+     "vintage": 2024,
+     "loss_ratio_reported": 86.7,
+     "benefits_over_premium": 87.09,
+     "gap_pp": -0.39
+    },
+    {
+     "period": "FY",
+     "year": 2024,
+     "vintage": 2024,
+     "loss_ratio_reported": 89.0,
+     "benefits_over_premium": 89.61,
+     "gap_pp": -0.61
+    },
+    {
+     "period": "FY",
+     "year": 2015,
+     "vintage": 2025,
+     "loss_ratio_reported": 85.6,
+     "benefits_over_premium": 86.06,
+     "gap_pp": -0.46
+    },
+    {
+     "period": "FY",
+     "year": 2016,
+     "vintage": 2025,
+     "loss_ratio_reported": 85.4,
+     "benefits_over_premium": 85.79,
+     "gap_pp": -0.39
+    },
+    {
+     "period": "FY",
+     "year": 2017,
+     "vintage": 2025,
+     "loss_ratio_reported": 85.4,
+     "benefits_over_premium": 84.11,
+     "gap_pp": 1.29
+    },
+    {
+     "period": "FY",
+     "year": 2018,
+     "vintage": 2025,
+     "loss_ratio_reported": 84.0,
+     "benefits_over_premium": 84.43,
+     "gap_pp": -0.43
+    },
+    {
+     "period": "FY",
+     "year": 2019,
+     "vintage": 2025,
+     "loss_ratio_reported": 85.8,
+     "benefits_over_premium": 86.04,
+     "gap_pp": -0.24
+    },
+    {
+     "period": "FY",
+     "year": 2020,
+     "vintage": 2025,
+     "loss_ratio_reported": 82.7,
+     "benefits_over_premium": 82.75,
+     "gap_pp": -0.05
+    },
+    {
+     "period": "FY",
+     "year": 2021,
+     "vintage": 2025,
+     "loss_ratio_reported": 86.8,
+     "benefits_over_premium": 87.16,
+     "gap_pp": -0.36
+    },
+    {
+     "period": "FY",
+     "year": 2022,
+     "vintage": 2025,
+     "loss_ratio_reported": 85.8,
+     "benefits_over_premium": 86.25,
+     "gap_pp": -0.45
+    },
+    {
+     "period": "FY",
+     "year": 2023,
+     "vintage": 2025,
+     "loss_ratio_reported": 86.7,
+     "benefits_over_premium": 87.09,
+     "gap_pp": -0.39
+    },
+    {
+     "period": "FY",
+     "year": 2024,
+     "vintage": 2025,
+     "loss_ratio_reported": 89.0,
+     "benefits_over_premium": 89.61,
+     "gap_pp": -0.61
+    },
+    {
+     "period": "FY",
+     "year": 2025,
+     "vintage": 2025,
+     "loss_ratio_reported": 90.3,
+     "benefits_over_premium": 90.91,
+     "gap_pp": -0.61
+    }
+   ],
+   "re_to_benefits_latest_vintage": [
+    {
+     "period": "FY",
+     "year": 2014,
+     "re_to_benefits": 0.1686
+    },
+    {
+     "period": "FY",
+     "year": 2015,
+     "re_to_benefits": 0.162
+    },
+    {
+     "period": "FY",
+     "year": 2016,
+     "re_to_benefits": 0.1657
+    },
+    {
+     "period": "FY",
+     "year": 2017,
+     "re_to_benefits": 0.1889
+    },
+    {
+     "period": "FY",
+     "year": 2018,
+     "re_to_benefits": 0.1845
+    },
+    {
+     "period": "FY",
+     "year": 2019,
+     "re_to_benefits": 0.1622
+    },
+    {
+     "period": "FY",
+     "year": 2020,
+     "re_to_benefits": 0.2085
+    },
+    {
+     "period": "FY",
+     "year": 2021,
+     "re_to_benefits": 0.1474
+    },
+    {
+     "period": "FY",
+     "year": 2022,
+     "re_to_benefits": 0.1594
+    },
+    {
+     "period": "FY",
+     "year": 2023,
+     "re_to_benefits": 0.1483
+    },
+    {
+     "period": "FY",
+     "year": 2024,
+     "re_to_benefits": 0.116
+    },
+    {
+     "period": "FY",
+     "year": 2025,
+     "re_to_benefits": 0.1
+    },
+    {
+     "period": "H1",
+     "year": 2019,
+     "re_to_benefits": 0.1747
+    },
+    {
+     "period": "H1",
+     "year": 2020,
+     "re_to_benefits": 0.2472
+    },
+    {
+     "period": "H1",
+     "year": 2021,
+     "re_to_benefits": 0.1674
+    },
+    {
+     "period": "H1",
+     "year": 2022,
+     "re_to_benefits": 0.1701
+    },
+    {
+     "period": "H1",
+     "year": 2023,
+     "re_to_benefits": 0.1583
+    },
+    {
+     "period": "H1",
+     "year": 2024,
+     "re_to_benefits": 0.1361
+    }
+   ]
+  }
+ },
+ "forward_prediction": "11月分 CPI (12/10 公表予定、origin 12/9) のフォワード予測は本波では計算しない (panel は 2026-10 までのため。第45弾と同じ)。"
+}
