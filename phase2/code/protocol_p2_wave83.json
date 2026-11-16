@@ -1,0 +1,16 @@
+{
+  "experiment": "EXP2-0233",
+  "wave": 83,
+  "date": "2026-11-17",
+  "status": "registered_before_formal_rerun",
+  "prior_result_known": true,
+  "prior_commit": "be5bde30b67c2af2573276b1ccec16cc7ebff4ff",
+  "purpose": "formal reproduction and validation of archived Michigan sentiment lag1 correction, not new independent OOS evidence",
+  "additional_checks": [
+    "OOS same-month naive RMSE",
+    "independent implementation of expanding beta and loss",
+    "zero corrections during warmup",
+    "published saved predictions vs rerun every row"
+  ],
+  "adoption": "diagnostic only; no parameter search; DEV independently unverified; no baseline or ranking change"
+}
