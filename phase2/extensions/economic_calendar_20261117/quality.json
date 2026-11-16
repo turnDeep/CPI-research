@@ -1,0 +1,433 @@
+{
+  "independent_checks": {
+    "result_rows": 464,
+    "maximum_pearson_difference": 2.8356761383463436e-12,
+    "baseline_rmse": 0.14972275020925022,
+    "date_duplicates": 0,
+    "reference_period_gaps": 0
+  },
+  "source_rows_verified": 3142,
+  "normalized_csv_roundtrip": true,
+  "series": [
+    {
+      "series_id": "PCEPILFE",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "PI",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "PCE",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "PCEC96",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "JTSJOL",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "JTSQUR",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "RSAFS",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "TCU",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "DGORDER",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "NEWORDER",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "HSN1F",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "EXHOSLUSM495S",
+      "frequency": "Monthly",
+      "rows": 13,
+      "nulls": 0,
+      "first": "2025-10-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "TTLCONS",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "BOPGSTB",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "IR",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 1,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "IQ",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 1,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "UMCSENT",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "ADPMNUSNERSA",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "GACDFSA066MSFRBPHI",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "GDPC1",
+      "frequency": "Quarterly",
+      "rows": 35,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-07-01",
+      "gaps": []
+    },
+    {
+      "series_id": "GDPDEF",
+      "frequency": "Quarterly",
+      "rows": 35,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-07-01",
+      "gaps": []
+    },
+    {
+      "series_id": "ECIALLCIV",
+      "frequency": "Quarterly",
+      "rows": 35,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-07-01",
+      "gaps": []
+    },
+    {
+      "series_id": "ULCNFB",
+      "frequency": "Quarterly",
+      "rows": 35,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-07-01",
+      "gaps": []
+    },
+    {
+      "series_id": "OPHNFB",
+      "frequency": "Quarterly",
+      "rows": 35,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-07-01",
+      "gaps": []
+    },
+    {
+      "series_id": "CCSA",
+      "frequency": "Weekly, Ending Saturday",
+      "rows": 5,
+      "nulls": 0,
+      "first": "2026-10-03",
+      "last": "2026-10-31",
+      "gaps": []
+    },
+    {
+      "series_id": "CIVPART",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 1,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "U6RATE",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 1,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "RSFSXMV",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "AMTMNO",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "TOTALSL",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "GACDISA066MSFRBNY",
+      "frequency": "Monthly",
+      "rows": 107,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-11-01",
+      "gaps": []
+    },
+    {
+      "series_id": "CFNAI",
+      "frequency": "Monthly",
+      "rows": 105,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-09-01",
+      "gaps": []
+    },
+    {
+      "series_id": "AWHAETP",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "PPIFIS",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    },
+    {
+      "series_id": "PPIFES",
+      "frequency": "Monthly",
+      "rows": 106,
+      "nulls": 0,
+      "first": "2018-01-01",
+      "last": "2026-10-01",
+      "gaps": []
+    }
+  ],
+  "skipped": [
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 0,
+      "target": "headline",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 0,
+      "target": "core",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 0,
+      "target": "e27",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 1,
+      "target": "headline",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 1,
+      "target": "core",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 1,
+      "target": "e27",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 2,
+      "target": "headline",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 2,
+      "target": "core",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 2,
+      "target": "e27",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 3,
+      "target": "headline",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 3,
+      "target": "core",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "EXHOSLUSM495S",
+      "transform": "pct_change",
+      "lag": 3,
+      "target": "e27",
+      "n": 9,
+      "reason": "fewer than 24 matched reference periods"
+    },
+    {
+      "id": "CCSA",
+      "reason": "weekly history insufficient; no monthly aggregation"
+    }
+  ],
+  "quarterly_target_periods": 25,
+  "monthly_target_periods": 78,
+  "analyzed_series": 33
+}

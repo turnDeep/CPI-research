@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "created_date_jst": "2026-11-17",
+  "stage": "fixed_before_correlation_computation",
+  "scope": "US national economic-calendar families; bounded public-source coverage audit, not every provider or release component",
+  "source_window": "2018-01-01 through latest retrieved observation (not later than 2026-11-17)",
+  "target_window": "existing in_oos78 == True; first-release CPI from pinned repository CSV",
+  "monthly_lags": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "quarterly_lags": [
+    0,
+    1
+  ],
+  "lag_meaning": "reference-period lag; NOT verified release-time gate",
+  "level_and_change_ids": [
+    "JTSQUR",
+    "TCU",
+    "UMCSENT",
+    "GACDFSA066MSFRBPHI",
+    "GACDISA066MSFRBNY",
+    "CIVPART",
+    "U6RATE",
+    "AWHAETP",
+    "CFNAI"
+  ],
+  "other_transforms": "positive levels: 100*(x/previous_period-1); ADP monthly change in thousands; trade balance monthly change in billions",
+  "quarterly_targets": "compound three first-release monthly rates only when all 3 are in OOS; do not forward-fill or treat 3 months as independent copies",
+  "metrics": [
+    "Pearson",
+    "Spearman",
+    "2020-2022 Pearson",
+    "2023+ Pearson",
+    "leave-one-out Pearson range"
+  ],
+  "minimum_pairs": 24,
+  "targets": [
+    "headline first release",
+    "core first release",
+    "0027 core residual (monthly only)"
+  ],
+  "not_available": [
+    "market consensus history",
+    "first-release history for added predictors",
+    "full historical publication timestamps",
+    "0082 and 0139 saved prediction files"
+  ],
+  "constraints": "all correlations retrospective current-vintage diagnostic; no significance/predictive claims; no model fitting or baseline changes; all predefined transformations and lags retained, no best-lag selection"
+}
