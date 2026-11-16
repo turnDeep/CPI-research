@@ -1,0 +1,14 @@
+{
+  "fixed_before_outcome_computation": true,
+  "date": "2026-11-17",
+  "feature": "x_t=UMCSENT(t-1)-UMCSENT(t-2), both values available before origin; prefer archived final releases for those months; do not substitute current values for absent evidence",
+  "target": "existing 78 month OOS and e27; no changes to baseline",
+  "coefficient": "expanding OLS without intercept: beta=sum(x*e27)/sum(x*x); only past OOS origins with CPI release date strictly earlier than current origin; minimum24 pairs; earlier or unavailable months z=0",
+  "prediction": "pred27+beta*x; no clipping or tuning",
+  "assessment": "all78 with zero fallback and active subset on identical months; RMSE deltaMSE paired squared-loss t descriptive; chronological period summaries; no unseen OOS claim",
+  "vintage_missing": "record missing and no correction; do not interpret a mostly inactive trial as test of feature",
+  "vintage_rule": "Freeze each feature at the t-1 month's final report snapshot; use its current and previous-month values together. Later revisions, even if already known by origin, are not retroactively applied. This is an available-information strategy, not the latest-full-information vintage.",
+  "availability_gate": "conservative report date + 28 calendar days must be strictly earlier than origin date; FAQ public embargo; no same-day timestamp assumptions",
+  "training_feature_policy": "keep the historical report snapshot used at each training origin, never rewrite it with later revised estimates",
+  "preregistration_note": "Fixed within this analysis session before outcome calculation; not an externally timestamped preregistration. Candidate was selected on the previously inspected OOS."
+}

@@ -1,0 +1,69 @@
+{
+  "baseline_reproduced": true,
+  "report_count": 82,
+  "all_report_tables_have_13_months": true,
+  "oos_rows": 78,
+  "feature_available_rows": 78,
+  "min_rule_based_availability_margin_days": 10,
+  "independent_beta_max_difference": 0,
+  "vintage_feature_differences": [
+    {
+      "month": "2022-12",
+      "archived_x": -3.1000000000000014,
+      "current_x": -3.1999999999999957
+    },
+    {
+      "month": "2023-01",
+      "archived_x": 2.9000000000000057,
+      "current_x": 3.0999999999999943
+    },
+    {
+      "month": "2023-02",
+      "archived_x": 5.200000000000003,
+      "current_x": 5.1000000000000085
+    },
+    {
+      "month": "2023-03",
+      "archived_x": 2.0999999999999943,
+      "current_x": 2
+    },
+    {
+      "month": "2023-04",
+      "archived_x": -5,
+      "current_x": -4.900000000000006
+    },
+    {
+      "month": "2023-05",
+      "archived_x": 1.5,
+      "current_x": 1.7000000000000028
+    },
+    {
+      "month": "2023-06",
+      "archived_x": -4.299999999999997,
+      "current_x": -4.700000000000003
+    },
+    {
+      "month": "2023-08",
+      "archived_x": 7.199999999999989,
+      "current_x": 7.299999999999997
+    },
+    {
+      "month": "2023-10",
+      "archived_x": -1.4000000000000057,
+      "current_x": -1.6000000000000085
+    },
+    {
+      "month": "2023-11",
+      "archived_x": -4.1000000000000085,
+      "current_x": -4
+    },
+    {
+      "month": "2025-02",
+      "archived_x": -2.9000000000000057,
+      "current_x": -2.299999999999997
+    }
+  ],
+  "final_value_revision_count": 10,
+  "causality_gate": "every coefficient uses only prior CPI releases strictly before current origin",
+  "public_delivery_timestamp_status": "individual historical website upload timestamps not verified; dated official reports plus 28-day embargo rule used"
+}
