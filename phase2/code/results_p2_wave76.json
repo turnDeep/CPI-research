@@ -1,0 +1,51 @@
+{
+ "gates": {
+  "cell_recon_max_abs_diff": 0.0,
+  "rmse_0020_headline_oos": 0.1731956847782269,
+  "rmse_0027_core_oos": 0.1497227502092502,
+  "strict_two_forms_max_abs_diff": 2.220446049250313e-16
+ },
+ "oos": {
+  "n": 78,
+  "rmse_0020": 0.1731956847782269,
+  "rmse_strict": 0.16417482626934593,
+  "paired_strict_vs_0020": {
+   "n": 78,
+   "mean_sqerr_diff_base_minus_new": 0.0030433716452290217,
+   "t": 1.8821327750101555,
+   "p": 0.06359631289175156
+  },
+  "rmse_oracle_diag": 0.12517626874279758,
+  "paired_oracle_vs_0020_diag": {
+   "n": 78,
+   "mean_sqerr_diff_base_minus_new": 0.014327646969429857,
+   "t": 2.6737925929574735,
+   "p": 0.009153794897320286
+  },
+  "onset_n": 23,
+  "onset_rmse_0020": 0.22522529867863167,
+  "onset_rmse_strict": 0.21051258789230792,
+  "core_share_mean": 0.7600778486830081,
+  "core_share_min": 0.7127175927053305,
+  "core_share_max": 0.7759969328635231,
+  "implied_core_rmse_vs_core_y": 0.17440828464278688,
+  "corr_implied_vs_0027_pred": 0.8292799250332816,
+  "corr_resid_implied_vs_0027": 0.851953095614489,
+  "corr_headline_resid_0020_vs_strict": 0.9199099385740708,
+  "mz_corr_strict": 0.8754309037411856,
+  "mz_corr_0020": 0.8571973378165947
+ },
+ "dev_reference": {
+  "n": 41,
+  "rmse_0020": 0.14416652026110616,
+  "rmse_strict": 0.15203001009286513,
+  "paired_strict_vs_0020": {
+   "n": 41,
+   "mean_sqerr_diff_base_minus_new": -0.0023291384046407386,
+   "t": -2.3195608100007643,
+   "p": 0.025553761148861032
+  },
+  "rmse_0027_core": 0.08490101705734936,
+  "implied_core_rmse_vs_core_y": 0.08186291943278626
+ }
+}
