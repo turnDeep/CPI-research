@@ -1,0 +1,46 @@
+{
+ "wave": 80,
+ "exp": "EXP2-0230",
+ "type": "obtainability verification (diagnostic)",
+ "no31_ledger_definition": {
+  "rows_total": 160,
+  "ppa_rows": 117,
+  "premium_usd_finite": 12,
+  "policyholders_finite": 12,
+  "ppa_pct_and_premium": 11,
+  "ppa_pct_premium_eff_months": 10,
+  "premium_rows_scope": "all CA; insurers Allstate/State Farm/Progressive only; OH rows have no premium_usd at all",
+  "verdict": "過去系列は定義不可 (単位の揃った重み+定義された適用範囲の月次系列は作れない)。前方分は新規届出の取得時に pct と保険料ベースを同時記録すれば exposure 加重で定義可能"
+ },
+ "no11_airfare_panel_live_check": {
+  "source": "Google Flights",
+  "query": "JFK-LAX round trip, economy, 1 adult, dep Tue 2026-12-08, ret Thu 2026-12-10",
+  "prices_displayed": true,
+  "cheapest_total_jpy": 50473,
+  "cheapest_detail": "JetBlue B6 1723 / B6 2124, nonstop both ways",
+  "taxes_fees": "required taxes + fees included in displayed total",
+  "access_problems": "none (no bot wall, no sign-in)",
+  "note": "表示は Location Japan / 通貨 JPY。収集仕様では通貨 USD で固定して記録すること",
+  "verdict": "取得可能"
+ },
+ "no16_lodging_panel_live_check": {
+  "source": "Hilton official site (Booking.com showed unavailable for these dates)",
+  "query": "Hilton Chicago, 2026-12-08 -> 2026-12-09, 1 room 2 adults, 1 King Bed",
+  "price_displayed": true,
+  "price_from_usd": 186,
+  "taxes_fees": "includes $25/night mandatory destination charge; taxes and government charges excluded (separately recordable)",
+  "access_problems": "none (no bot wall, no sign-in required)",
+  "verdict": "取得可能 (経路は公式サイト)"
+ },
+ "no3_zillow_concessions": {
+  "verdict": "取得可能 (月次レポート記事を公開日時つきで追記保存する前方収集。第70弾で仕様固定済み、埋め戻しなし)"
+ },
+ "serff_warff_forward": {
+  "verdict": "取得可能 (ブラウザ経路。第71・72弾で 2026-11-15/16 に実証。curl は 403)"
+ },
+ "desk_classification": {
+  "later_priority": "中古車 No.21・26・29、医療 No.37・38・39、コア財ほか9件: 原理的には Web 取得可能だが、固定パネルの SKU・施設レベルの確定と BLS 項目への対応付けが未固定のため後順位 (本弾では実地確認せず)",
+  "hold": "No.33 固定条件の保険料見積 (見積フローに個人条件の入力が必要)、J.D. Power 月初評価額 (公開取得経路なし、第70弾で確認済み)"
+ },
+ "not_done": "定常収集の開始も B0/B1 の実行も本弾では行わない。比較基準は据え置き"
+}
