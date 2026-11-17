@@ -1,7 +1,7 @@
 """第83弾 (EXP2-0233、診断): ミシガン景況感・当時版前月差による 0027 残差補正の正式再実行。
 仕様は PHASE2.md 第83弾事前固定と GitHub 登録 protocol_p2_wave83.json (commit c5170f8) のとおり。
 先行検証 (commit be5bde3) とは独立に、公式確報スナップショット (release_snapshots.json) と
-ローカルの monthly_error_table.csv から再計算し、先行の月別保存と全行照合する。
+固定保存済みの targets_snapshot.csv から再計算し、先行の月別保存と全行照合する。
 結果既知の再計算であり、未見 OOS の確認ではない。DEV は登録どおり実施しない。
 """
 import json
@@ -12,7 +12,8 @@ import pandas as pd
 from scipy import stats
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-EXT = os.path.expanduser("~/workspace/cpi-research/phase2/extensions/michigan_asof_20261117")
+PHASE2 = os.path.dirname(BASE)
+EXT = os.path.join(PHASE2, "extensions", "michigan_asof_20261117")
 
 # --- 入力1: 公式確報スナップショット (82本) ---
 snap = json.load(open(os.path.join(EXT, "release_snapshots.json")))
@@ -27,8 +28,8 @@ for r in snap["release_records"]:
                    value=float(r["value"]), prev=float(r["previous_value_same_report"]))
 assert len(recs) == 82, len(recs)
 
-# --- 入力2: ローカルの月別誤差表 (正解・0027予測・origin・公表日) ---
-met = pd.read_csv(os.path.join(BASE, "monthly_error_table.csv"), parse_dates=["month", "origin_date", "cpi_release_date"])
+# --- 入力2: 固定保存済みの月別誤差表 (正解・0027予測・origin・公表日) ---
+met = pd.read_csv(os.path.join(EXT, "targets_snapshot.csv"), parse_dates=["month", "origin_date", "cpi_release_date"])
 oos = met[met["in_oos78"] == True].copy().sort_values("month").reset_index(drop=True)  # noqa: E712
 assert len(oos) == 78, len(oos)
 
@@ -115,7 +116,12 @@ res["prior_agg_check"] = {
         "paired_p_diff": abs(res[k]["paired_p"] - pr[k]["paired_p_two_sided"])}
     for k in ["all", "active", "late2023_on", "early2020_2022"]}
 
-df.to_csv(os.path.join(BASE, "wave83_monthly.csv"), index=False)
+assert all(v < 1e-12 for k, v in res["prior_row_check"].items() if k != "n_rows")
+assert all(v < 1e-12 for checks in res["prior_agg_check"].values() for v in checks.values())
+assert np.allclose(df["y"] - df["pred27"], df["e27"], atol=1e-12, rtol=0)
+assert (df.loc[df["train_n"] < 24, "z"] == 0).all()
+
+df.to_csv(os.path.join(PHASE2, "wave83_monthly.csv"), index=False)
 json.dump(res, open(os.path.join(BASE, "results_p2_wave83.json"), "w"), ensure_ascii=False, indent=1)
 print(json.dumps({k: res[k] for k in ["gate", "corr_x_e27", "all", "active", "late2023_on",
                                       "prior_row_check", "prior_agg_check"]}, ensure_ascii=False, indent=1))
