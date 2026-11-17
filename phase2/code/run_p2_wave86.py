@@ -17,7 +17,7 @@ from scipy import stats
 BASE = os.path.dirname(os.path.abspath(__file__))
 RESEARCH = os.path.expanduser("~/workspace/cpi-research/phase2")
 EXT = os.path.join(RESEARCH, "extensions/michigan_asof_20261117")
-EXT_DEV = os.path.join(RESEARCH, "extensions/michigan_asof_dev_20261117")
+EXT_DEV = os.path.join(RESEARCH, "extensions/michigan_pre2020_20261117")
 PY = os.path.expanduser("~/workspace/sp500-daily/venv/bin/python")
 
 
@@ -41,7 +41,7 @@ def load_snapshots(path, expect_n):
 recs = load_snapshots(os.path.join(EXT, "release_snapshots.json"), 82)
 
 # --- 入力2: DEV 期の公式確報スナップショット (2007-12〜2019-11) ---
-snap_dev_path = os.path.join(EXT_DEV, "release_snapshots_dev.json")
+snap_dev_path = os.path.join(EXT_DEV, "release_snapshots.json")
 snap_dev = json.load(open(snap_dev_path))
 dev_recs = {}
 for r in snap_dev["release_records"]:
