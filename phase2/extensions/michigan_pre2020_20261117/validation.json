@@ -1,0 +1,10 @@
+{
+  "max_abs_beta_diff_independent_lstsq": 9.90960785651751e-17,
+  "dev_corr": -0.039615371410315285,
+  "dev_beta": -0.0008215777599589673,
+  "min_dev_gate_margin_days": 10,
+  "active_months": 78,
+  "nonzero_corrections": 77,
+  "reports": 144,
+  "dev_rmse": 0.08118300543802125
+}

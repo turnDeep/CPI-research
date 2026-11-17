@@ -1,0 +1,1153 @@
+observation_date,report_url,index_url,docid,sha256,report_date,conservative_available_date,value,previous_value_same_report,x,table_values,source_numeric_line,source_header,status,month,origin_date,cpi_release_date,gate_ok,margin_days
+2007-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=35930,https://data.sca.isr.umich.edu/reports.php?year=2007,35930,27651312705800f33cb2687c684530209b07b502adcb673251bc0fc510d2862b,2007-12-21,2008-01-18,75.5,76.1,-0.5999999999999943,"[91.7, 96.9, 91.3, 88.4, 87.1, 88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5]",Index of Consumer Sentiment          91.7   96.9 91.3      88.4    87.1   88.3 85.3      90.4     83.4    83.4   80.9    76.1    75.5,"Monitoring trends for over 50 years
+
+Subject: December 2007 survey results.                                                     December 21, 2007
+ From: Richard Curtin, Director
+T’was the night before Christmas, and in every house,           Consumer confidence strengthened in late December, although it still
+Home values kept falling, making everyone grouse.               posted a small loss for the month as a whole. The recent strength was
+Whenever the bubble did burst, they would feign surprise:       centered in an improvement in longer term economic prospects, but the
+Who knew the risks? It’s the new moral hazzard disguise!        near term outlook was still quite pessimistic. Importantly, consumers",parsed,2008-01-01,2008-02-19,2008-02-20,True,32
+2008-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=36281,https://data.sca.isr.umich.edu/reports.php?year=2008,36281,f96f48d6b1b33fe451290895b202416526863d1078159db672ec06010ebdbc21,2008-02-01,2008-02-29,78.4,75.5,2.9000000000000057,"[96.9, 91.3, 88.4, 87.1, 88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4]",Index of Consumer Sentiment        96.9 91.3     88.4   87.1   88.3 85.3     90.4    83.4   83.4   80.9   76.1 75.5      78.4,"Monitoring trends for over 50 years
+
+Subject: January 2008 survey results.                                                       February 1, 2008
+  From: Richard Curtin, Director
+Consumer confidence fell in late January, erasing some of the gains recorded earlier in the month. The entire January gain was
+recorded among households with incomes below $75,000 (+3.5 Index points) as the Sentiment Index declined slightly among
+higher income households (-1.7 points). The declines among higher income households were mainly due to smaller income
+gains and larger losses in stocks and real estate. The small gains among lower income households were due to more favorable",parsed,2008-02-01,2008-03-13,2008-03-14,True,13
+2008-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=36404,https://data.sca.isr.umich.edu/reports.php?year=2008,36404,bca15cdbbdd1a468b70c631938a53b6a994fdd940182155981f0dbac1ea77955,2008-02-29,2008-03-28,70.8,78.4,-7.6000000000000085,"[91.3, 88.4, 87.1, 88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8]",Index of Consumer Sentiment       91.3   88.4   87.1    88.3 85.3     90.4   83.4    83.4   80.9   76.1 75.5   78.4     70.8,"Monitoring trends for over 50 years
+
+Subject: February 2008 survey results.                                                    February 29, 2008
+  From: Richard Curtin, Director
+Consumer confidence remained at the same low level that was recorded during the recession periods of the mid 1970's, the
+early 1980's, and the early 1990's. The minuscule gain from the mid month reading did not alter the basic fact that the extent
+of the recent decline has consistently been associated with a subsequent recession period. Expectations for personal finances
+as well as for the entire economy are now as pessimistic as anytime during the past quarter century. Half of all consumers",parsed,2008-03-01,2008-04-15,2008-04-16,True,18
+2008-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=36646,https://data.sca.isr.umich.edu/reports.php?year=2008,36646,d1ef145de2c36fef975fd9acf71992c85f6aee8f95e5a640a15e686d13893ea6,2008-03-28,2008-04-25,69.5,70.8,-1.2999999999999972,"[88.4, 87.1, 88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5]",Index of Consumer Sentiment       88.4   87.1    88.3 85.3    90.4    83.4   83.4   80.9   76.1 75.5    78.4   70.8    69.5,"Monitoring trends for over 50 years
+
+Subject: March 2008 survey results.                                                          March 28, 2008
+  From: Richard Curtin, Director
+Consumer confidence slipped due to growing concerns about weakening prospects for the economy as well as anticipated
+increases in unemployment and inflation during the year ahead. The Sentiment Index has declined by 28% since the January
+2007 peak, and the Expectations Index, a component of the Index of Leading Economic Indicators, has declined by 31%. A
+recession has occurred whenever the level of the Sentiment Index has declined to this extent, including the recessions spanning",parsed,2008-04-01,2008-05-13,2008-05-14,True,18
+2008-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=36924,https://data.sca.isr.umich.edu/reports.php?year=2008,36924,7e21a83c781a17afe7d932f0381bc117e46e78ca81cdcb17bb36e477c9ac89c5,2008-04-25,2008-05-23,62.6,69.5,-6.899999999999999,"[87.1, 88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6]",Index of Consumer Sentiment        87.1    88.3 85.3     90.4    83.4    83.4   80.9   76.1 75.5    78.4   70.8    69.5    62.6,"Monitoring trends for over 50 years
+
+Subject: April 2008 survey results.                                                            April 25, 2008
+ From: Richard Curtin, Director
+Consumer confidence fell slightly from the quarter century low recorded at mid month. More consumers reported that their
+personal financial situation had worsened than any time since late 1982 due to high fuel and food prices as well as shrinking
+income gains and widespread reports of declines in home values. Moreover, the unemployment rate was anticipated to rise
+to 6.0% by year-end as record numbers of consumers expected the economic downturn to continue. The heightened uncertainty",parsed,2008-05-01,2008-06-12,2008-06-13,True,20
+2008-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37048,https://data.sca.isr.umich.edu/reports.php?year=2008,37048,abb96744dc58ec351172266513438a0e1297b6832f94ba0041708ed9fea83d5d,2008-05-30,2008-06-27,59.8,62.6,-2.8000000000000043,"[88.3, 85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8]",Index of Consumer Sentiment       88.3 85.3     90.4   83.4    83.4   80.9   76.1 75.5   78.4   70.8   69.5    62.6    59.8,"Monitoring trends for over 50 years
+
+Subject: May 2008 survey results.                                                              May 30, 2008
+  From: Richard Curtin, Director
+Consumer confidence remained virtually unchanged at the same lower level recorded earlier in May. The primary concerns
+of consumers remain surging food and fuel prices as well as fears that the economic downturn will result in slower income
+growth and rising unemployment. The Sentiment Index remains at its lowest level since 1980, with only five other surveys
+since 1952 recording a lower level of confidence. The Expectations Index, a component of the Index of Leading Economic",parsed,2008-06-01,2008-07-15,2008-07-16,True,18
+2008-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37220,https://data.sca.isr.umich.edu/reports.php?year=2008,37220,5c8ea15453b0d94e3186dcd0ac198926348710ede130278d0ea3ddda4d4f62fe,2008-06-27,2008-07-25,56.4,59.8,-3.3999999999999986,"[85.3, 90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4]",Index of Consumer Sentiment        85.3   90.4    83.4    83.4   80.9   76.1 75.5    78.4   70.8    69.5   62.6    59.8    56.4,"Monitoring trends for over 50 years
+
+Subject: June 2008 survey results.                                                              June 27, 2008
+ From: Richard Curtin, Director
+Consumer confidence remained unchanged from mid June just above its fifty year low due to surging prices and mounting
+job losses. There have been only two lower readings in the Sentiment Index since it was first introduced in 1952, in April
+1980 (52.7) and May 1980 (51.7). These bleak assessments may seem unjustified on an absolute basis since the current
+inflation and unemployment rates are less than half of the 1980 levels. Consumers, however, make comparisons relative to",parsed,2008-07-01,2008-08-13,2008-08-14,True,19
+2008-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37344,https://data.sca.isr.umich.edu/reports.php?year=2008,37344,6c266438f4e35653a44ec74f8691fb776d8d290715c1a837fc4d88158cc56f95,2008-07-25,2008-08-22,61.2,56.4,4.800000000000004,"[90.4, 83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2]",Index of Consumer Sentiment         90.4    83.4   83.4   80.9   76.1 75.5   78.4   70.8    69.5   62.6   59.8    56.4   61.2,"Monitoring trends for over 50 years
+
+Subject: July 2008 survey results.                                                             July 25, 2008
+ From: Richard Curtin, Director
+Consumer confidence rose by a surprising amount in late July, with gains posted across all income and age groups as well as
+among all regions of the country. While it could signal that consumers simply overestimated the extent of the damage or even
+that they now sense that the end of the economy’s decline is on the distant horizon, it is more likely to represent a “dead cat
+bounce.” This phenomena has been repeatedly observed over the past fifty years; following a steep decline in confidence a",parsed,2008-08-01,2008-09-15,2008-09-16,True,24
+2008-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37473,https://data.sca.isr.umich.edu/reports.php?year=2008,37473,c3f048e43ada4ee189abb0bf7af479ae46413d725fc62c2af0c853ecedb1d35a,2008-08-29,2008-09-26,63.0,61.2,1.7999999999999972,"[83.4, 83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0]",Index of Consumer Sentiment        83.4    83.4   80.9   76.1 75.5     78.4   70.8   69.5    62.6   59.8    56.4   61.2    63.0,"Monitoring trends for over 50 years
+
+Subject: August 2008 survey results.                                                          August 29, 2008
+ From: Richard Curtin, Director
+Consumer confidence edged upward in late August due to more favorable prospects for the overall economy even though the
+outlook for personal finances and buying plans remained unchanged at quite negative levels. While the Sentiment Index
+posted its second monthly increase in August, the cumulative gain of 6.6 Index points did not come near to offsetting the prior
+loss of 40.5 Index points recorded since January of 2007. Overall, the data still indicate that the pace of growth in consumer",parsed,2008-09-01,2008-10-15,2008-10-16,True,19
+2008-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37650,https://data.sca.isr.umich.edu/reports.php?year=2008,37650,b6aee4e1d6c27b1233dd27c3be3705b3b2427192c5ddad9d673cfec8dceba362,2008-09-26,2008-10-24,70.3,63.0,7.299999999999997,"[83.4, 80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3]",Index of Consumer Sentiment       83.4   80.9   76.1 75.5    78.4   70.8    69.5   62.6    59.8   56.4   61.2   63.0     70.3,"Monitoring trends for over 50 years
+
+Subject: September 2008 survey results.                                                   September 26, 2008
+ From: Richard Curtin, Director
+The rebound in consumer confidence ended amid heightened concerns about the growing financial crisis, although these
+concerns arose too late in the month to completely erase the earlier gains. In the last week of the survey, from September 18th
+to the 25th, accounting for about 20% of the cases, the Sentiment Index was 6.6 Index points lower than earlier in the month,
+a remarkably small decline given the events of the past week. Nearly all of the downward revisions were in how consumers",parsed,2008-10-01,2008-11-18,2008-11-19,True,25
+2008-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37772,https://data.sca.isr.umich.edu/reports.php?year=2008,37772,6cc24bd7a62857ea2ff0b810e1dc14eba95bea2f8641458490df861a078c7ab3,2008-10-31,2008-11-28,57.6,70.3,-12.699999999999996,"[80.9, 76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6]",Index of Consumer Sentiment        80.9   76.1 75.5    78.4   70.8   69.5    62.6   59.8    56.4   61.2   63.0    70.3    57.6,"Monitoring trends for over 50 years
+
+Subject: October 2008 survey results.                                                       October 31, 2008
+ From: Richard Curtin, Director
+Although consumer confidence remained at the same depressed level in late October, it does not indicate that the decline is
+over. Confidence is likely to post significant additional declines in the months ahead. To be sure, consumer confidence has
+already declined more than prior to any past recession and indicates continued cutbacks in spending during the months ahead.
+Indeed, the October decline was the largest monthly decline in the history of the surveys. There have only been four other",parsed,2008-11-01,2008-12-15,2008-12-16,True,17
+2008-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=37893,https://data.sca.isr.umich.edu/reports.php?year=2008,37893,c24843ed280e2fc3333b5c81fdc203dd33c71d6c42570b6e7860827e18c98a7e,2008-11-26,2008-12-24,55.3,57.6,-2.3000000000000043,"[76.1, 75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3]",Index of Consumer Sentiment        76.1 75.5    78.4   70.8    69.5    62.6   59.8    56.4    61.2   63.0   70.3    57.6    55.3,"Monitoring trends for over 50 years
+
+Subject: November 2008 survey results.                                                       November 26, 2008
+ From: Richard Curtin, Director
+
+Consumers have expressed the most pessimistic economic outlook in the past quarter century just as the holiday shopping
+season gets underway. Consumer confidence fell in the last half of November due to mounting job losses, falling incomes,
+and the evaporation of household wealth. There have been only two surveys during the past half century that found consumers",parsed,2008-12-01,2009-01-15,2009-01-16,True,22
+2008-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38065,https://data.sca.isr.umich.edu/reports.php?year=2008,38065,953104b4bade9e2970113f61e72eec78295cb25dd45650f1dea041c85c0d9dc2,2008-12-23,2009-01-20,60.1,55.3,4.800000000000004,"[75.5, 78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1]",Index of Consumer Sentiment          75.5   78.4   70.8    69.5    62.6    59.8    56.4   61.2    63.0     70.3    57.6    55.3    60.1,"Monitoring trends for over 50 years
+
+Subject: December 2008 survey results.                                                            December 23, 2008
+ From: Richard Curtin, Director
+T’was the night before Christmas, and in every house,           Consumer confidence strengthened in December due to declining prices,
+Jobs and wealth had vanished, making everyone grouse.           although complaints about job losses and falling incomes remained at
+Their faded dreams were hung by the chimney with care,          record levels. Absent the gain due to unusually steep pre-holiday price
+Hoping a better life wouldn’t also vanish into thin air.        discounts, the Sentiment Index would be virtually unchanged. There was",parsed,2009-01-01,2009-02-19,2009-02-20,True,30
+2009-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38185,https://data.sca.isr.umich.edu/reports.php?year=2009,38185,a5671f0ade8137423e6805f5b5882468c46432255f7d5e297a2c7bff451664cc,2009-01-30,2009-02-27,61.2,60.1,1.1000000000000014,"[78.4, 70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2]",Index of Consumer Sentiment       78.4   70.8   69.5    62.6   59.8   56.4   61.2   63.0   70.3   57.6   55.3   60.1    61.2,"Monitoring trends for over 50 years
+
+Subject: January 2009 survey results.                                                January 30, 2009
+ From: Richard Curtin, Director
+Consumer confidence is at a watershed. It could continue to hover near its half century low and indicate that consumers expect
+the recession will eventually yield to corrective economic policies. Or consumer confidence could resume its decline and
+indicate that consumers anticipate a more serious downturn, more comparable to the 1930's. To be sure, nearly all consumers
+now anticipate the deepest and longest recession in the post WWII era, but consumers do not expect the economy to sink into",parsed,2009-02-01,2009-03-17,2009-03-18,True,18
+2009-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38306,https://data.sca.isr.umich.edu/reports.php?year=2009,38306,70c1c0f50202bec54f566fd3b13a22284230ac3eadf0f25caed422d058a63cc2,2009-02-27,2009-03-27,56.3,61.2,-4.900000000000006,"[70.8, 69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3]",Index of Consumer Sentiment       70.8   69.5    62.6   59.8   56.4   61.2   63.0   70.3   57.6   55.3   60.1   61.2    56.3,"Monitoring trends for over 50 years
+
+Subject: February 2009 survey results.                                                February 27, 2009
+  From: Richard Curtin, Director
+Confidence remained unchanged at the same low level recorded at mid month as consumers found no reason to expect that
+the recession would end during 2009 and reported record declines in their personal finances and job prospects. Moreover,
+nearly two-thirds of all consumers thought it would be at least five years before the full restoration of favorable economic
+conditions. Job losses dominated the news consumers heard in February to a greater extent than anytime in the prior half",parsed,2009-03-01,2009-04-14,2009-04-15,True,18
+2009-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38480,https://data.sca.isr.umich.edu/reports.php?year=2009,38480,49f43212abf510e8986df5a8c742a6e985507f7e93c6a6c5180d966a77b7ab23,2009-03-27,2009-04-24,57.3,56.3,1.0,"[69.5, 62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3]",Index of Consumer Sentiment        69.5    62.6   59.8   56.4   61.2    63.0   70.3   57.6   55.3   60.1   61.2   56.3    57.3,"Monitoring trends for over 50 years
+
+Subject: March 2009 survey results.                                                           March 27, 2009
+  From: Richard Curtin, Director
+Consumer confidence posted an insignificant gain of just 1.0 Index point in the March survey from one month ago, remaining
+near its all-time low. Although the data indicate that the downward momentum in confidence ended in the closing months
+of 2008, there is no evidence that consumers expect their finances to improve any time soon. The entire March gain was due
+to a less pessimistic outlook for the overall economy during the year ahead, even though three-in-four consumers still expected",parsed,2009-04-01,2009-05-14,2009-05-15,True,20
+2009-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38602,https://data.sca.isr.umich.edu/reports.php?year=2009,38602,98318d3b7be2c1f12b950d2e047e77718e8c659d6cf0ae972e95b0d5c0ec9ac0,2009-05-01,2009-05-29,65.1,57.3,7.799999999999997,"[62.6, 59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1]",Index of Consumer Sentiment       62.6   59.8   56.4   61.2   63.0   70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1,"Monitoring trends for over 50 years
+
+Subject: April 2009 survey results.                                                          May 1, 2009
+ From: Richard Curtin, Director
+Consumer confidence continued to rise in late April, posting the first year-to-year increase since July 2007. The improvement
+was concentrated in expectations for the future, especially the longer term outlook for the economy, while consumers’
+assessments of current economic conditions posted only marginal gains. The entire gain can be attributed to favorable
+assessments of President Obama’s stimulus policies. Consumers who thought the policies would be effective in improving",parsed,2009-05-01,2009-06-16,2009-06-17,True,18
+2009-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38723,https://data.sca.isr.umich.edu/reports.php?year=2009,38723,65f261a8f66f0f942b3a084727c735b57aa6fdf0168a280cc4491a0a51cc4330,2009-05-29,2009-06-26,68.7,65.1,3.6000000000000085,"[59.8, 56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7]",Index of Consumer Sentiment       59.8   56.4   61.2   63.0   70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1   68.7,"Monitoring trends for over 50 years
+
+Subject: May 2009 survey results.                                                            May 29, 2009
+   From: Richard Curtin, Director
+Consumer confidence continued to inch upward in late May due to the widespread expectation that President Obama’s
+stimulus program will improve conditions in the overall economy. The Sentiment Index has gained 11.4 points in the past
+two months, an impressive 20% gain, with most of the gain recorded in the April survey. A psychological sign that the
+cyclical bottom has been reached is when the base of comparison used by people shifts from the prior peak to the recent",parsed,2009-06-01,2009-07-14,2009-07-15,True,18
+2009-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=38902,https://data.sca.isr.umich.edu/reports.php?year=2009,38902,30f6995d6130e481c924b0e966b68072d51673a989a3ed04d55e789c6b7fe4b0,2009-06-26,2009-07-24,70.8,68.7,2.0999999999999943,"[56.4, 61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8]",Index of Consumer Sentiment        56.4   61.2   63.0    70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1   68.7     70.8,"Monitoring trends for over 50 years
+
+Subject: June 2009 survey results.                                                              June 26, 2009
+  From: Richard Curtin, Director
+Consumer confidence inched upward in late June with all of the gain concentrated in assessments of current economic
+conditions and among households with incomes of less than $75,000. Expectations about future economic prospects remained
+unchanged as did overall confidence among higher income households. Since the November 2008 low, the Sentiment Index
+has gained a total of 15.5 points, reversing about one-third of the loss recorded since the cyclical peak in January 2007. Such",parsed,2009-07-01,2009-08-13,2009-08-14,True,20
+2009-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39028,https://data.sca.isr.umich.edu/reports.php?year=2009,39028,e15f74e88cb5cf09726ecf7e448d3d563f2dba989c5494c8987a6d75b592f5b3,2009-07-24,2009-08-21,66.0,70.8,-4.799999999999997,"[61.2, 63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0]",Index of Consumer Sentiment       61.2    63.0   70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1   68.7   70.8    66.0,"Monitoring trends for over 50 years
+
+Subject: July 2009 survey results.                                                            July 24, 2009
+ From: Richard Curtin, Director
+Although the loss in confidence narrowed by the end of July, consumers still expected the economic downturn to last longer
+and their personal finances to improve more slowly than they had anticipated in the prior three months. Spending plans have
+declined and saving plans have increased as consumers react to lower income and less favorable job prospects in the year
+ahead as well as the need to restore their depleted retirement accounts over the longer term. While consumers were pleased",parsed,2009-08-01,2009-09-15,2009-09-16,True,25
+2009-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39246,https://data.sca.isr.umich.edu/reports.php?year=2009,39246,29c0891794a7d864fe70307e4adb103b2ce97c9ff839f159b7ce28391172139b,2009-08-28,2009-09-25,65.7,66.0,-0.29999999999999716,"[63.0, 70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7]",Index of Consumer Sentiment       63.0    70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1   68.7   70.8   66.0    65.7,"Monitoring trends for over 50 years
+
+Subject: August 2009 survey results.                                                       August 28, 2009
+  From: Richard Curtin, Director
+Confidence rebounded in late August as consumers increasingly expected improved conditions in the national economy even
+as they reported the worst assessments of their finances since the surveys began in 1946. Consumers were more likely to hear
+positive news of recent economic developments in August and more likely to expect the economy to improve during the year
+ahead. Nonetheless, consumers continued to report dismal evaluations of their finances, with these grim assessments as",parsed,2009-09-01,2009-10-14,2009-10-15,True,19
+2009-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39422,https://data.sca.isr.umich.edu/reports.php?year=2009,39422,de16142f68e2f0ef5219b3d2a370c3f5ae2808f5e9fad19940e2ca0c20c5c54f,2009-09-25,2009-10-23,73.5,65.7,7.799999999999997,"[70.3, 57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5]",Index of Consumer Sentiment       70.3   57.6   55.3   60.1   61.2   56.3   57.3   65.1     68.7   70.8   66.0   65.7   73.5,"Monitoring trends for over 50 years
+
+Subject: September 2009 survey results.                                                   September 25, 2009
+ From: Richard Curtin, Director
+The same pace of gains in confidence continued in late September as the economic news reaching consumers grew even more
+positive. Consumers reported that the economy had already begun to improve and anticipated further gains in the year ahead.
+While assessments of their own personal finances also improved, these gains were more modest as consumers expected that
+it would be some time before their finances would be restored. The small gains in personal financial expectations were due",parsed,2009-10-01,2009-11-17,2009-11-18,True,25
+2009-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39547,https://data.sca.isr.umich.edu/reports.php?year=2009,39547,6063a037a01e99857cc5d2cfcde4b326172dd7d7aa33d5d710bc534692301f05,2009-10-30,2009-11-27,70.6,73.5,-2.9000000000000057,"[57.6, 55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6]",Index of Consumer Sentiment       57.6   55.3   60.1   61.2   56.3   57.3   65.1   68.7    70.8   66.0   65.7   73.5   70.6,"Monitoring trends for over 50 years
+
+Subject: October 2009 survey results.                                                      October 30, 2009
+ From: Richard Curtin, Director
+The overall level of consumer confidence has substantially improved in the past year. The Sentiment Index fell to a low of
+55.3 in the November 2008 survey, a decline of 43% from its January 2007 peak of 96.9. By October 2009, the Sentiment
+Index was 28% above that lowpoint, with consumers judging prospects for the national economy much more favorably and
+thinking that the unemployment rate was close to its cyclical peak. Unfortunately, these gains were not shared across all",parsed,2009-11-01,2009-12-15,2009-12-16,True,18
+2009-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39666,https://data.sca.isr.umich.edu/reports.php?year=2009,39666,d41e0ad16f8aa6b39b8c428d4dc2bd09df372b0557d1c13815096459ce643d36,2009-11-25,2009-12-23,67.4,70.6,-3.1999999999999886,"[55.3, 60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4]",Index of Consumer Sentiment       55.3   60.1   61.2   56.3   57.3   65.1    68.7   70.8    66.0   65.7   73.5   70.6   67.4,"Monitoring trends for over 50 years
+
+Subject: November 2009 survey results.                                                 November 25, 2009
+ From: Richard Curtin, Director
+
+Confidence improved in the second half of November but not enough to completely offset the declines earlier in the month.
+The decline in consumer confidence was due to grim assessments by consumers of their finances, the worst ever recorded in
+the sixty-year history of the surveys, a somewhat weaker near-term outlook for the national economy, and a shift toward more",parsed,2009-12-01,2010-01-14,2010-01-15,True,22
+2009-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39840,https://data.sca.isr.umich.edu/reports.php?year=2009,39840,25a7deb77e8eddf8561cf1fc17c9d381557f15b8729d7cd07a628e43e2feb266,2009-12-23,2010-01-20,72.5,67.4,5.099999999999994,"[60.1, 61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5]",Index of Consumer Sentiment         60.1   61.2      56.3   57.3    65.1    68.7     70.8    66.0    65.7   73.5   70.6    67.4     72.5,"Monitoring trends for over 60 years
+
+Subject: December 2009 survey results.                                                              December 23, 2009
+ From: Richard Curtin, Director
+T’was the night before Christmas, and across the nation,      Consumer confidence improved in December from November, although
+The worst was over, but that caused no great elation.         it was a bit weaker than the mid month reading. The December gain was
+Unemployment and incomes falling were still the curse,        widespread across age and income subgroups, with declines recorded
+That kept record numbers reporting an empty purse.            only among W estern residents (mostly California). Compared with a",parsed,2010-01-01,2010-02-18,2010-02-19,True,29
+2010-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=39974,https://data.sca.isr.umich.edu/reports.php?year=2010,39974,aeb619e426f715d1591aa2f2f3d150e8391d0b92e6b0c7ae7d01bc87fc845e2e,2010-01-29,2010-02-26,74.4,72.5,1.9000000000000057,"[61.2, 56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4]",Index of Consumer Sentiment       61.2   56.3   57.3   65.1    68.7   70.8    66.0   65.7   73.5   70.6   67.4   72.5   74.4,"Monitoring trends for over 60 years
+
+Subject: January 2010 survey results.                                                       January 29, 2010
+  From: Richard Curtin, Director
+Consumer confidence rose in late January to its highest level in two years due to a more favorable outlook for the national
+economy. Despite the expected gains in the economy, consumers still anticipate no improvement in their overall personal
+financial situation. In past economic cycles, consumers typically expected gains in their own finances to be as rapid as gains
+in the overall economy. This is not the case currently for substantial reasons. Consumers are overwhelmingly convinced that",parsed,2010-02-01,2010-03-17,2010-03-18,True,19
+2010-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40096,https://data.sca.isr.umich.edu/reports.php?year=2010,40096,f44fb8dff1a5e125731faff02e2331ddf71a7cbd847853b01fc7aa4c398b2a18,2010-02-26,2010-03-26,73.6,74.4,-0.8000000000000114,"[56.3, 57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6]",Index of Consumer Sentiment       56.3   57.3   65.1   68.7    70.8   66.0   65.7   73.5   70.6   67.4   72.5 74.4     73.6,"Monitoring trends for over 60 years
+
+Subject: February 2010 survey results.                                                    February 26, 2010
+  From: Richard Curtin, Director
+Consumer confidence finished February at a level that was nearly identical to the mid month reading and meaninglessly lower
+than last month. Although the gains over the cyclical lows recorded in late 2008 and early 2009 came to a halt during the past
+few months, the Sentiment Index remained 30% above the year-earlier reading. The halt in improvement has been due to the
+widespread recognition among consumers that job and income prospects will remain grim throughout the year ahead.",parsed,2010-03-01,2010-04-13,2010-04-14,True,18
+2010-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40267,https://data.sca.isr.umich.edu/reports.php?year=2010,40267,9989986b11a50d499d8fca9555e874e56ca86acd7c310f6f4622d4e1fdbc6fba,2010-03-26,2010-04-23,73.6,73.6,0.0,"[57.3, 65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6]",Index of Consumer Sentiment       57.3   65.1    68.7   70.8    66.0   65.7   73.5   70.6   67.4   72.5 74.4 73.6      73.6,"Monitoring trends for over 60 years
+
+Subject: March 2010 survey results.                                                          March 26, 2010
+ From: Richard Curtin, Director
+Consumer confidence ended March at exactly the same level recorded in February and nearly identical to the level set six
+months ago. Following substantial gains from the recession lows of more than a year ago, sentiment has languished at those
+improved levels during the past six months, moving sidewards with only small monthly variations. While strong upward
+momentum has typically characterized past recoveries, a pause is not uncommon: it simply indicates that expectations about",parsed,2010-04-01,2010-05-18,2010-05-19,True,25
+2010-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40389,https://data.sca.isr.umich.edu/reports.php?year=2010,40389,cda261326ca9df5473584ec9122140df20247d1b9c8fb5d8d5b01502e3f245a3,2010-04-30,2010-05-28,72.2,73.6,-1.3999999999999915,"[65.1, 68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2]",Index of Consumer Sentiment       65.1    68.7   70.8    66.0   65.7   73.5   70.6   67.4   72.5 74.4 73.6 73.6       72.2,"Monitoring trends for over 60 years
+
+Subject: April 2010 survey results.                                                            April 30, 2010
+  From: Richard Curtin, Director
+Consumer confidence improved in late April, although it still posted a small loss for the month as a whole. The data indicate
+that consumers think the recovery is well underway, although most think it will be distressingly slow and have little immediate
+impact on their personal finances in the year ahead. Despite being more optimistic about the near-term outlook, consumers
+have become less optimistic about long-term prospects for the overall economy. Confidence in the economic policies and",parsed,2010-05-01,2010-06-16,2010-06-17,True,19
+2010-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40511,https://data.sca.isr.umich.edu/reports.php?year=2010,40511,2e51cd70e2c91675b8b2d7a528780b92acf02de150f808bb47fd4684e52f93da,2010-05-28,2010-06-25,73.6,72.2,1.3999999999999915,"[68.7, 70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6]",Index of Consumer Sentiment       68.7   70.8    66.0   65.7   73.5   70.6   67.4   72.5 74.4 73.6 73.6 72.2          73.6,"Monitoring trends for over 60 years
+
+Subject: May 2010 survey results.                                                               May 28, 2010
+  From: Richard Curtin, Director
+Consumer confidence has remained largely unchanged during the past three months at the same improved level first recorded
+last September. Although the overall level has not changed, there have been significant shifts in the components of confidence
+as well as across population subgroups. Consumers’ evaluations of current economic conditions have improved compared
+with last September, while expectations about future economic prospects have weakened somewhat. Although fears of",parsed,2010-06-01,2010-07-15,2010-07-16,True,20
+2010-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40683,https://data.sca.isr.umich.edu/reports.php?year=2010,40683,7f67b999f6569bd3aaec37b23ffb63d22f7361fd01e335f49259c44fab9cc524,2010-06-25,2010-07-23,76.0,73.6,2.4000000000000057,"[70.8, 66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0]",Index of Consumer Sentiment       70.8   66.0   65.7   73.5   70.6   67.4    72.5   74.4   73.6 73.6 72.2        73.6   76.0,"Monitoring trends for over 60 years
+
+Subject: June 2010 survey results.                                                                June 25, 2010
+ From: Richard Curtin, Director
+Consumer confidence continued its slow rise in late June, pushing the Sentiment Index to its highest level since January 2008.
+The slow rebound has restored half of the total decline from the peak of 96.9 in January 2007. The Expectations Index, a
+component of the Index of Leading Economic Indicators, also peaked in January 2007 and reached it lowpoint eighteen
+months later in June of 2008. The Expectations Index increased by 41% by June 2009, but since then has remained largely",parsed,2010-07-01,2010-08-12,2010-08-13,True,20
+2010-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=40805,https://data.sca.isr.umich.edu/reports.php?year=2010,40805,b9ec5b881165cd7feb1dcabbc6b934775350633f352402fe3735ed70d4f8899c,2010-07-30,2010-08-27,67.8,76.0,-8.200000000000003,"[66.0, 65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8]",Index of Consumer Sentiment       66.0   65.7   73.5   70.6   67.4   72.5     74.4   73.6 73.6 72.2     73.6     76.0   67.8,"Monitoring trends for over 60 years
+
+Subject: July 2010 survey results.                                                              July 30, 2010
+  From: Richard Curtin, Director
+Although confidence improved slightly in late July, the decline for the entire month was substantial, leaving confidence at
+its lowest level since last November. Importantly, the data provided no evidence that the late July gain signaled a reversal
+was now underway. The basic message remains the same: consumers view their income and job prospects as extraordinarily
+weak and those bleak prospects have made consumers more cautious spenders. Rather than an economy gaining strength,",parsed,2010-08-01,2010-09-16,2010-09-17,True,20
+2010-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41039,https://data.sca.isr.umich.edu/reports.php?year=2010,41039,51c0a97c6e448acbf9d6db9abacdea0c5bbb44058522bf136a9c6284754950d5,2010-08-27,2010-09-24,68.9,67.8,1.1000000000000085,"[65.7, 73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9]",Index of Consumer Sentiment       65.7   73.5    70.6   67.4   72.5   74.4    73.6 73.6 72.2     73.6   76.0     67.8    68.9,"Monitoring trends for over 60 years
+
+Subject: August 2010 survey results.                                                          August 27, 2010
+  From: Richard Curtin, Director
+The August survey recorded no significant change in consumer confidence. That’s the good news and the bad news. The
+good news is that consumers have shown some resilience in the face of slowing economic growth and the media’s double-dip
+drumbeat. The bad news is that consumers expect lackluster income and job growth for an extended period of time, and as
+a consequence, consumers will continue to pare down their debts and increase their reserve funds. The data indicate a",parsed,2010-09-01,2010-10-14,2010-10-15,True,20
+2010-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41214,https://data.sca.isr.umich.edu/reports.php?year=2010,41214,7b694928f13d450a69d4cabd2ae648da966ebe18ebaff9e502e343927f9230a1,2010-10-01,2010-10-29,68.2,68.9,-0.7000000000000028,"[73.5, 70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2]",Index of Consumer Sentiment       73.5   70.6   67.4   72.5   74.4   73.6    73.6   72.2   73.6   76.0   67.8    68.9   68.2,"Monitoring trends for over 60 years
+
+Subject: September 2010 survey results.                                                        October 1, 2010
+ From: Richard Curtin, Director
+The overall level of consumer confidence improved slightly in late September, offsetting nearly all of the small decline
+recorded earlier in the month. The entire late September gain, however, was among households with incomes under $75,000
+while upper income households reported much less favorable economic prospects. The Sentiment Index among households
+with incomes under $75,000 increased by 4.0 points, while among upper income households, the Sentiment Index fell by 6.0",parsed,2010-10-01,2010-11-16,2010-11-17,True,18
+2010-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41340,https://data.sca.isr.umich.edu/reports.php?year=2010,41340,705938f1eec2850e5e98a2e40429287b9b178a885909e8a500b6fe24acd6aa37,2010-10-29,2010-11-26,67.7,68.2,-0.5,"[70.6, 67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7]",Index of Consumer Sentiment       70.6   67.4   72.5   74.4   73.6 73.6 72.2      73.6   76.0   67.8   68.9     68.2   67.7,"Monitoring trends for over 60 years
+
+Subject: October 2010 survey results.                                                     October 29, 2010
+   From: Richard Curtin, Director
+There has been no discernable change in the overall level of consumer confidence during the past four months. At its current
+level, the Sentiment Index is about 20 index-points below its all-time mean, ranking barely above the bottom decile of all
+monthly surveys. Not only has the Sentiment recovery been slow and shallow, confidence has declined since the start of 2010
+mainly due to a weaker outlook for economic growth during the years ahead. Consumers never anticipated that economic",parsed,2010-11-01,2010-12-14,2010-12-15,True,18
+2010-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41460,https://data.sca.isr.umich.edu/reports.php?year=2010,41460,becbd7cebf4fe62072f37faf988525cd5d577134a8e77cb572225a3cce820976,2010-11-24,2010-12-22,71.6,67.7,3.8999999999999915,"[67.4, 72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6]",Index of Consumer Sentiment       67.4   72.5   74.4   73.6 73.6 72.2      73.6   76.0   67.8   68.9   68.2     67.7    71.6,"Monitoring trends for over 60 years
+
+Subject: November 2010 survey results.                                                     November 24, 2010
+  From: Richard Curtin, Director
+Confidence edged upward in late November due to the early arrival of holiday discounts as well as a slightly more positive
+outlook for the economy. Although confidence has now risen to its most favorable level since June, it nonetheless remains
+below the level recorded in every month in the first half of 2010. It is clearly too early to declare this uptick in confidence
+a turning point since it marks the third time that the Sentiment Index has reached this level since the cyclical low was recorded",parsed,2010-12-01,2011-01-13,2011-01-14,True,22
+2010-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41633,https://data.sca.isr.umich.edu/reports.php?year=2010,41633,4bc446c726f65caed630bb4ff7c4e035f7f1a24f71c3315fed1e0db8b7ec5ed3,2010-12-23,2011-01-20,74.5,71.6,2.9000000000000057,"[72.5, 74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5]",Index of Consumer Sentiment            72.5    74.4       73.6 73.6 72.2      73.6    76.0    67.8   68.9    68.2    67.7     71.6      74.5,"Monitoring trends for over 60 years
+
+Subject: December 2010 survey results.                                                                December 23, 2010
+ From: Richard Curtin, Director
+T’was the night before Christmas and across the states,                Confidence remained largely unchanged at the improved level recorded
+The House was reconfigured with sixty new mates.                       at mid month. During the past two months, the Sentiment Index rose 6.8
+Obama’s new ways had morphed into the pork of old,                     points primarily due to more favorable buying attitudes, and secondarily,
+Putting his fate and Pelosi’s out into the cold.                       to an improved outlook for the national economy. The common element",parsed,2011-01-01,2011-02-16,2011-02-17,True,27
+2011-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41752,https://data.sca.isr.umich.edu/reports.php?year=2011,41752,87d26f18fdd3b231a4ab6544b47b9e700346a78d46cd312a84727d7d498b4c08,2011-01-28,2011-02-25,74.2,74.5,-0.29999999999999716,"[74.4, 73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2]",Index of Consumer Sentiment        74.4   73.6 73.6 72.2     73.6   76.0    67.8   68.9   68.2   67.7    71.6    74.5    74.2,"Monitoring trends for over 60 years
+
+Subject: January 2011 survey results.                                                        January 28, 2011
+ From: Richard Curtin, Director
+Consumer confidence rebounded in late January to recoup nearly all its losses earlier in the month. The favorable impact on
+personal financial prospects for the year ahead from the extension of the tax cuts, as well as the 2% reduction in taxes on
+wages, was largely offset by concerns with rising prices, especially food and fuel prices. The tax cuts, nonetheless, helped
+to improve overall prospects for the national economy, including job prospects. Importantly, concerns about price increases",parsed,2011-02-01,2011-03-16,2011-03-17,True,19
+2011-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=41874,https://data.sca.isr.umich.edu/reports.php?year=2011,41874,86cd581e88e5625a11fc0240d6fdbefda7961d633981a1de8ce4c1760586bf5b,2011-02-25,2011-03-25,77.5,74.2,3.299999999999997,"[73.6, 73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5]",Index of Consumer Sentiment       73.6 73.6 72.2     73.6   76.0   67.8    68.9   68.2   67.7   71.6    74.5    74.2   77.5,"Monitoring trends for over 60 years
+
+Subject: February 2011 survey results.                                                     February 25, 2011
+ From: Richard Curtin, Director
+Confidence continued to climb in late February, rising to its highest level in three years. The February gain was entirely due
+to upper income households. The Sentiment Index rose 9.7% in February among households with incomes above $75,000,
+but fell from January by -1.4% among lower income households. The February gain was due to much more favorable news
+about recent economic developments, despite the increase in food and fuel prices. Importantly, consumers’ assessments of",parsed,2011-03-01,2011-04-14,2011-04-15,True,20
+2011-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42046,https://data.sca.isr.umich.edu/reports.php?year=2011,42046,fd1152bf1f24e22463a698f51b800dce654f70bec9f5958fa7d1f5d800773c38,2011-03-25,2011-04-22,67.5,77.5,-10.0,"[73.6, 72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5]",Index of Consumer Sentiment       73.6   72.2   73.6   76.0   67.8   68.9    68.2   67.7   71.6   74.5   74.2    77.5   67.5,"Monitoring trends for over 60 years
+
+Subject: March 2011 survey results.                                                           March 25, 2011
+  From: Richard Curtin, Director
+Consumer confidence largely stabilized in late March at the lower levels recorded at mid month. While further declines may
+well occur in the months ahead, consumers have not adopted the same deep pessimism that was prevalent a few years ago.
+Nonetheless, the March drop was record setting; it was the 10th largest monthly change ever recorded. Most of the decline
+was in the Expectations Index, which recorded its 5th largest monthly decline. While most of the early March decline was",parsed,2011-04-01,2011-05-12,2011-05-13,True,20
+2011-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42165,https://data.sca.isr.umich.edu/reports.php?year=2011,42165,9e213d8578fece766683612d1141b5d4a89ff1e9a665a87a4adf193262c6f108,2011-04-29,2011-05-27,69.8,67.5,2.299999999999997,"[72.2, 73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8]",Index of Consumer Sentiment       72.2   73.6   76.0   67.8   68.9   68.2    67.7   71.6   74.5    74.2   77.5    67.5   69.8,"Monitoring trends for over 60 years
+
+Subject: April 2011 survey results.                                                               April 29, 2011
+ From: Richard Curtin, Director
+
+Confidence remained unchanged in the last half of April at the improved level recorded at mid month. The completed April
+survey confirmed that consumers widely believe that the rapid increase in fuel prices had largely ended, although they still
+anticipated some additional increases in the months ahead. Small expected wage gains partially offset increasing fuel and",parsed,2011-05-01,2011-06-14,2011-06-15,True,18
+2011-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42282,https://data.sca.isr.umich.edu/reports.php?year=2011,42282,39d37906d04c97871a5d5c54a39b6bf4f66a91281bf0a46428347b3980fd6337,2011-05-27,2011-06-24,74.3,69.8,4.5,"[73.6, 76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3]",Index of Consumer Sentiment       73.6   76.0   67.8   68.9   68.2   67.7    71.6   74.5   74.2     77.5   67.5   69.8   74.3,"Monitoring trends for over 60 years
+
+Subject: May 2011 survey results.                                                                  May 27, 2011
+ From: Richard Curtin, Director
+Consumer confidence continued to rise in late May, posting a 6.4% increase over April. The improvement was due to job
+gains that more than offset rising prices. Importantly, news of job gains accelerated in late May while inflation expectations
+diminished. Nonetheless, inflation-adjusted income expectations remained at all-time record lows. More importantly, sagging
+real incomes have made consumers more cautious spenders, with rising gas prices especially troublesome for younger and",parsed,2011-06-01,2011-07-14,2011-07-15,True,20
+2011-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42562,https://data.sca.isr.umich.edu/reports.php?year=2011,42562,c4510bd2676cbc350d473818d7519d5c5d3ca6ff2787c775c9eaa4caba5af8f3,2011-07-01,2011-07-29,71.5,74.3,-2.799999999999997,"[76.0, 67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5]",Index of Consumer Sentiment       76.0   67.8   68.9   68.2   67.7   71.6     74.5   74.2   77.5   67.5   69.8    74.3   71.5,"Monitoring trends for over 60 years
+
+Subject: June 2011 survey results                                                                   July 1, 2011
+ From: Richard Curtin, Director
+Consumer confidence slipped in June due to renewed concerns about the outlook for the economy. Falling gas prices acted
+to stabilize consumers’ assessments of current economic conditions, but heightened concerns about the outlook for the overall
+economy caused the Expectations Index (a component of the Index of Leading Indicators) to post a monthly decline of 6.9%.
+The Expectations Index in June 2011 (64.7) is barely different than it was in June of 2010 (69.8) or June 2009 (69.2). The",parsed,2011-07-01,2011-08-17,2011-08-18,True,19
+2011-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42791,https://data.sca.isr.umich.edu/reports.php?year=2011,42791,73421bfc44ff4708b069d2fb358203e05943490ef34545d8c6206f06e484e3bb,2011-07-29,2011-08-26,63.7,71.5,-7.799999999999997,"[67.8, 68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7]",Index of Consumer Sentiment        67.8   68.9   68.2   67.7   71.6   74.5     74.2   77.5   67.5     69.8   74.3   71.5   63.7,"Monitoring trends for over 60 years
+
+Subject: July 2011 survey results                                                                    July 29, 2011
+ From: Richard Curtin, Director
+Consumers voiced the same heightened concerns about the future course of the economy at month’s end as they had at mid
+month. Prospects for growth in the economy tumbled. Rising unemployment was expected twice as frequently as declines.
+Personal financial expectations slipped as the majority of consumers anticipated no income increases. Although inflation
+expectations fell in July, just one-in-ten consumers anticipated inflation-adjusted income gains during the year ahead. As",parsed,2011-08-01,2011-09-14,2011-09-15,True,19
+2011-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=42908,https://data.sca.isr.umich.edu/reports.php?year=2011,42908,7037a2356a2986078d673a9c7424cbeaff0e5048a58447e5c5c038cedb1858a6,2011-08-26,2011-09-23,55.8,63.7,-7.900000000000006,"[68.9, 68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8]",Index of Consumer Sentiment       68.9   68.2   67.7   71.6   74.5   74.2     77.5   67.5   69.8   74.3   71.5   63.7   55.8,"Monitoring trends for over 60 years
+
+Subject: August 2011 survey results                                                        August 26, 2011
+  From: Richard Curtin, Director
+Although confidence edged slightly above the mid-month low, consumer confidence remained at a level only consistent with
+the troughs of the worst two recessions in the past half century. In the past three months, the Sentiment Index fell by 25%,
+the second largest three-month decline on record. The Sentiment Index was lower in just three surveys, in April and May 1980
+and in November 2008. The Index of Consumer Expectations, a component of the Index of Leading Economic Indicators,",parsed,2011-09-01,2011-10-18,2011-10-19,True,25
+2011-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43189,https://data.sca.isr.umich.edu/reports.php?year=2011,43189,d5816d09750a4cb9814e2f663b9994e1216c11bd6d4ec7969d6238d6e7b00cf2,2011-09-30,2011-10-28,59.5,55.8,3.700000000000003,"[68.2, 67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5]",Index of Consumer Sentiment       68.2   67.7   71.6   74.5   74.2   77.5    67.5   69.8   74.3   71.5   63.7    55.8   59.5,"Monitoring trends for over 60 years
+
+Subject: September 2011 survey results.                                                   September 30, 2011
+   From: Richard Curtin, Director
+Consumer confidence continued to inch upward in late September to post a significant monthly gain over the August low.
+The data indicate that consumers have shifted from anticipating deeper declines to the growing belief that the economy will
+stagnate at its currently depressed level. To be sure, consumer expectations did not rise enough to signal that the economy
+would avoid some negative quarters in the year ahead. Indeed, most of the September gain was in evaluations of current",parsed,2011-10-01,2011-11-15,2011-11-16,True,18
+2011-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43309,https://data.sca.isr.umich.edu/reports.php?year=2011,43309,4b7afe160ca90e370acf02582b3b39b835b8c61b770cd958572f47893a2f5b36,2011-10-28,2011-11-25,60.8,59.5,1.2999999999999972,"[67.7, 71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8]",Index of Consumer Sentiment       67.7   71.6   74.5   74.2   77.5   67.5    69.8   74.3   71.5   63.7   55.8    59.5   60.8,"Monitoring trends for over 60 years
+
+Subject: October 2011 survey results.                                                        October 28, 2011
+ From: Richard Curtin, Director
+Consumer confidence posted a strong gain in late October, completely offsetting the weakness recorded in early October.
+While the 5.0 point gain in the October Sentiment Index from the August low is encouraging, the gain still leaves confidence
+lower than any other time since early 2009. Moreover, the gains were concentrated in more favorable prospects for the overall
+economy while personal financial expectations remained largely unchanged at quite negative levels. This repeats a familiar",parsed,2011-11-01,2011-12-15,2011-12-16,True,20
+2011-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43429,https://data.sca.isr.umich.edu/reports.php?year=2011,43429,a043057b684a9d8f31bcb92f115f37915f9b51729d2f79e2fb798b0c447f571a,2011-11-23,2011-12-21,63.7,60.8,2.9000000000000057,"[71.6, 74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7]",Index of Consumer Sentiment       71.6   74.5   74.2   77.5   67.5   69.8     74.3   71.5    63.7   55.8   59.5   60.8   63.7,"Monitoring trends for over 60 years
+
+Subject: November 2011 survey results.                                                       November 23, 2011
+ From: Richard Curtin, Director
+Consumer confidence remained unchanged in late November from its strong gain in early November. Only a trivial number
+of interviews were conducted following the super committee’s deadlock announcement. Although such a result was widely
+anticipated, nothing in the recent improvement in prospects for the national economy suggest that consumers have
+incorporated that failure into their economic expectations. Nonetheless, confidence in the ability of current fiscal and",parsed,2011-12-01,2012-01-18,2012-01-19,True,28
+2011-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43603,https://data.sca.isr.umich.edu/reports.php?year=2011,43603,43562152fc481a0098abd699773c8e2d53970ff3dcf56b097e694a836d83cc43,2011-12-22,2012-01-19,69.9,63.7,6.200000000000003,"[74.5, 74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9]",Index of Consumer Sentiment           74.5     74.2   77.5    67.5     69.8   74.3     71.5   63.7    55.8    59.5    60.8    63.7     69.9,"Monitoring trends for over 60 years
+
+Subject: December 2011 survey results.                                                                December 22, 2011
+ From: Richard Curtin, Director
+T’was the night before Christmas and across the nation,               Confidence continued to rise in late December, posting its highest level
+Consumers were upbeat despite widespread privation.                   since June. The gain was concentrated in the Expectations Index,
+The economy gained, but finances remained dismal.                     largely due to improved prospects for the national economy during the
+Jobs scarce, home equity down, they still felt abysmal.               year ahead. Nearly all of the data were collected prior to the",parsed,2012-01-01,2012-02-16,2012-02-17,True,28
+2012-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43722,https://data.sca.isr.umich.edu/reports.php?year=2012,43722,dd1b023dfebb8f9d62e6465324851ce7665258a0be04bfe62b8c417e909ea59d,2012-01-27,2012-02-24,75.0,69.9,5.099999999999994,"[74.2, 77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0]",Index of Consumer Sentiment           74.2    77.5   67.5    69.8    74.3   71.5         63.7          55.8 r     59.5 r      60.8 r      63.7 r      69.9   75.0,"Monitoring trends for over 60 years
+
+Subject: January 2012 survey results.                                                        January 27, 2012
+  From: Richard Curtin, Director
+Consumer confidence continued to inch higher in late January due to positive news about potential employment gains. The
+improvement in confidence over the past five months has been substantial, with the Sentiment Index rising by one-third over
+the depressed August low caused by the Congressional debt debate debacle. Despite this nascent trend toward optimism, the
+majority of consumers remain deeply skeptical about the prospective strength of the economy. Although twice as many",parsed,2012-02-01,2012-03-15,2012-03-16,True,20
+2012-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=43845,https://data.sca.isr.umich.edu/reports.php?year=2012,43845,018502c36fcba2c10947d3e1beb739b4cc3aed78b8a1ead6dffee63ca9cf5b83,2012-02-24,2012-03-23,75.3,75.0,0.29999999999999716,"[77.5, 67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3]",Index of Consumer Sentiment       77.5   67.5   69.8   74.3   71.5   63.7     55.8   59.5    60.8    63.7   69.9 75.0   75.3,"Monitoring trends for over 60 years
+
+Subject: February 2012 survey results.                                                        February 24, 2012
+ From: Richard Curtin, Director
+Confidence regained the entire loss recorded in the first half of February as consumers shrugged off earlier doubts about the
+ability of the economy to overcome temporary setbacks. This resilience constitutes a basic property of a sustainable recovery.
+It is not that surging oil prices, instability in the Mideast, the European crisis or uncertainties about future tax and spending
+policies could not ultimately derail the recovery, but that consumers expect the pace of overall economic growth to continue",parsed,2012-03-01,2012-04-12,2012-04-13,True,20
+2012-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=44016,https://data.sca.isr.umich.edu/reports.php?year=2012,44016,1f365d904691aeb37fec991e60281551e229871ec50077d3e92e8baf2e3d5b07,2012-03-30,2012-04-27,76.2,75.3,0.9000000000000057,"[67.5, 69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2]",Index of Consumer Sentiment       67.5   69.8   74.3   71.5   63.7   55.8      59.5   60.8   63.7   69.9   75.0   75.3   76.2,"Monitoring trends for over 60 years
+
+Subject: March 2012 survey results.                                                            March 30, 2012
+ From: Richard Curtin, Director
+Consumer confidence edged upward as more favorable income and job trends offset rising gas prices. Only among lower
+income households did higher gas prices marginally overwhelm increases in incomes and jobs—the Sentiment Index fell by
+just 0.5 Index points among those with incomes under $75,000. Overall, the March Sentiment Index was the second highest
+since the start of 2008. While the Sentiment Index has remained largely unchanged in the first three months of 2012, the",parsed,2012-04-01,2012-05-14,2012-05-15,True,17
+2012-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=44134,https://data.sca.isr.umich.edu/reports.php?year=2012,44134,b3abc550ac6be6f015269b26ea428c4d6c0cfb523eba52ca877d1e12e36d8212,2012-04-27,2012-05-25,76.4,76.2,0.20000000000000284,"[69.8, 74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4]",Index of Consumer Sentiment       69.8   74.3   71.5   63.7   55.8   59.5     60.8   63.7   69.9   75.0   75.3   76.2   76.4,"Monitoring trends for over 60 years
+
+Subject: April 2012 survey results.                                                             April 27, 2012
+ From: Richard Curtin, Director
+Consumer confidence was nearly identical in April to the March reading. The good news is that consumers anticipated
+continued slow improvement in the overall economy; the bad news is that consumers reported renewed weakness in their
+personal financial situations. Higher gasoline prices, a major reason for the recent financial setbacks, are expected by
+consumers to moderate during the coming months. Over the longer term, however, higher gas prices are still widely expected",parsed,2012-05-01,2012-06-13,2012-06-14,True,19
+2012-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=46326,https://data.sca.isr.umich.edu/reports.php?year=2012,46326,16b8e65442f9984a2f0d4fd4025608aaf4818938b9aff12d2245c717275942d8,2012-05-25,2012-06-22,79.3,76.4,2.8999999999999915,"[74.3, 71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3]",Index of Consumer Sentiment       74.3   71.5   63.7   55.8   59.5   60.8   63.7   69.9 75.0     75.3   76.2   76.4   79.3,"Monitoring trends for over 60 years
+
+Subject: May 2012 survey results                                                                May 25, 2012
+ From: Richard Curtin, Director
+Consumer confidence has improved in each of the past nine monthly surveys, rising to its highest level since October 2007.
+Importantly, most of the May gain in the Sentiment Index was among households with incomes above $75,000 (up 5.5 points
+from April), while lower income households posted only minimal gains (up 0.8 Index points). Higher income households
+reported larger income gains during the past year and expected larger increases in their incomes during the year ahead. To",parsed,2012-06-01,2012-07-16,2012-07-17,True,24
+2012-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=45510,https://data.sca.isr.umich.edu/reports.php?year=2012,45510,0b5cbef7af31e7f52e9e9bc0306fd85bc30fa55731b05713b5ab2aa45656263c,2012-06-29,2012-07-27,73.2,79.3,-6.099999999999994,"[71.5, 63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2]",Index of Consumer Sentiment        71.5   63.7   55.8   59.5    60.8   63.7   69.9 75.0    75.3     76.2   76.4   79.3   73.2,"Monitoring trends for over 60 years
+
+Subject: June 2012 survey results.                                                                 June 29, 2012
+ From: Richard Curtin, Director
+Confidence slipped a bit more in late June, although most of the decline was recorded by mid month. Most of the loss for the
+month as a whole was in prospects for the national economy. Perhaps of greater importance, the entire June decline was
+among households with incomes above $75,000 (down 15.7 Index points from May), while among lower income households
+the Sentiment Index was virtually unchanged (off just 0.1 Index points). Higher income households reported sharply lower",parsed,2012-07-01,2012-08-14,2012-08-15,True,18
+2012-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=45646,https://data.sca.isr.umich.edu/reports.php?year=2012,45646,12ea91475dc1bf83f9f9fc14e8ca85962f72600b3b9c18a0cbfa03227cbdf404,2012-07-27,2012-08-24,72.3,73.2,-0.9000000000000057,"[63.7, 55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3]",Index of Consumer Sentiment        63.7   55.8   59.5   60.8   63.7   69.9 75.0    75.3   76.2     76.4   79.3   73.2   72.3,"Monitoring trends for over 60 years
+
+Subject: July 2012 survey results                                                                 July 27, 2012
+ From: Richard Curtin, Director
+Confidence stabilized in late July, although the Sentiment Index still posted a slight loss for the month as a whole, falling to
+its lowest level in 2012. Importantly, rising food prices have begun to weaken the financial situation of consumers as well
+as increase near term inflation expectations. While consumers do not anticipate an economy wide recessionary decline, they
+do not expect a pace of economic growth that could satisfactorily revive job and income prospects. Moreover, consumers have",parsed,2012-08-01,2012-09-13,2012-09-14,True,20
+2012-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=45782,https://data.sca.isr.umich.edu/reports.php?year=2012,45782,9f1c52f5cee270497be5498ded51ff6ef81e7d57db8b88924be339c4e12bd398,2012-08-31,2012-09-28,74.3,72.3,2.0,"[55.8, 59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3]",Index of Consumer Sentiment        55.8   59.5   60.8    63.7   69.9   75.0     75.3   76.2   76.4   79.3   73.2   72.3   74.3,"Monitoring trends for over 60 years
+
+Subject: August 2012 survey results                                                             August 31, 2012
+  From: Richard Curtin, Director
+Consumer confidence continued to slowly improve in late August due to a slightly improved household balance sheet.
+Perhaps the most significant August finding was that consumers held the least favorable economic expectations and the most
+favorable assessments of current economic conditions since the start of the year. While the overall average level of the
+Sentiment Index in 2012 was higher than in 2008 to 2011, prior to this, the last time the yearly average was lower was thirty",parsed,2012-09-01,2012-10-15,2012-10-16,True,17
+2012-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=45918,https://data.sca.isr.umich.edu/reports.php?year=2012,45918,6d11570b956ab8c3c958ee7335262ab9595cc091f760adc912444e67fd5e4de8,2012-09-28,2012-10-26,78.3,74.3,4.0,"[59.5, 60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3]",Index of Consumer Sentiment        59.5   60.8   63.7   69.9   75.0   75.3     76.2   76.4    79.3   73.2   72.3   74.3   78.3,"Monitoring trends for over 60 years
+
+Subject: September 2012 survey results                                                        September 28, 2012
+  From: Richard Curtin, Director
+Although consumer confidence eased in late September it still ended the month substantially higher than in August. Most
+of the late September slippage was in how consumers evaluated current economic conditions as the Expectations Index was
+virtually unchanged at improved levels. While rising home values and stock prices have increased c onfidence over the past
+few months, the Sentiment Index among households with incomes below $75,000 is at its highest level in five years, among",parsed,2012-10-01,2012-11-14,2012-11-15,True,19
+2012-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=46054,https://data.sca.isr.umich.edu/reports.php?year=2012,46054,f13c72309bf602e63c9b9647d840175812be7cc048affa31cf2028b76b5c2b39,2012-10-26,2012-11-23,82.6,78.3,4.299999999999997,"[60.8, 63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6]",Index of Consumer Sentiment        60.8   63.7   69.9   75.0   75.3   76.2     76.4   79.3   73.2   72.3   74.3    78.3   82.6,"Monitoring trends for over 60 years
+
+Subject: October 2012 survey results                                                            October 26, 2012
+  From: Richard Curtin, Director
+Although the rapid upward surge in consumer confidence has ended, nearly all of the improvement was maintained at the end
+of October. Consumers were more optimistic about prospects for their own personal financ es, anticipated continued
+improvement in the national economy, and expected the unemployment rate to decline significantly during the year ahead.
+Overall, consumers were more confident about economic prospects in October than any other time during the past five years.",parsed,2012-11-01,2012-12-13,2012-12-14,True,20
+2012-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=46190,https://data.sca.isr.umich.edu/reports.php?year=2012,46190,8e43d32f176972f8baae2911b6030a80fd59cb1a028a3571432a37297a7969d6,2012-11-21,2012-12-19,82.7,82.6,0.10000000000000853,"[63.7, 69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7]",Index of Consumer Sentiment       63.7   69.9 75.0    75.3   76.2   76.4    79.3   73.2   72.3   74.3   78.3     82.6   82.7,"Monitoring trends for over 60 years
+
+Subject: November 2012 survey results                                                      November 21, 2012
+ From: Richard Curtin, Director
+Although consumer confidence retreated in late November, it still remained at its highest level in more than five years. Most
+of the late month falloff was in the Expectations Index, which ended November slightly lower than in October, although sitll
+higher than any prior month dating back to July of 2007. The late month retreat was accompanied by more economic
+uncertainty about future federal taxes and spending programs and the inability of the political parties to reach a settlement.",parsed,2012-12-01,2013-01-15,2013-01-16,True,27
+2012-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=46694,https://data.sca.isr.umich.edu/reports.php?year=2012,46694,03002aa9456dcede6cf60f5b29bbbe4784fe3cd15d58a5d67128f31b7996e464,2012-12-22,2013-01-19,72.9,82.7,-9.799999999999997,"[69.9, 75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9]",Index of Consumer Sentiment         69.9 75.0        75.3   76.2   76.4    79.3    73.2   72.3   74.3   78.3    82.6    82.7      72.9,"Monitoring trends for over 60 years
+
+Subject: December 2012 survey results.                                                            December 22, 2012
+ From: Richard Curtin, Director
+T’was the month before Christmas, and in the Capital House,         Consumer confidence continued to fall in late December as record
+The voters decided who played cat, and who was the mouse.           numbers of consumers spontaneously mentioned their concerns that no
+No timely bridge expected across the fiscal cliff,                  resolutions to the fiscal cliff would be reached before year end. The
+Since last minute deals were the politicians best riff!             largest declines were recorded in expectations for the national economy",parsed,2013-01-01,2013-02-20,2013-02-21,True,32
+2013-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=46863,https://data.sca.isr.umich.edu/reports.php?year=2013,46863,5881295b115d07ec1b7b87514751323b1b245120ca5d3b64c248e68adb1a11d5,2013-02-01,2013-03-01,73.8,72.9,0.8999999999999915,"[75.0, 75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8]",Index of Consumer Sentiment       75.0   75.3   76.2   76.4   79.3   73.2     72.3   74.3   78.3   82.6   82.7    72.9   73.8,"Monitoring trends for over 60 years
+
+Subject: January 2013 survey results.                                                          February1, 2013
+ From: Richard Curtin, Director
+Consumer confidence improved in late January as consumers became convinced that the resolution to the fiscal crisis would
+avoid a downturn in the economy. No interviews were conducted following BEA’s announcement of the decline in GDP
+during the 4th quarter. It is unlikely that this will cause a significant downward revision among consumers; a more plausible
+candidate is the automatic federal spending reductions scheduled to start on March 1. More importantly, the payroll tax",parsed,2013-02-01,2013-03-14,2013-03-15,True,13
+2013-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47031,https://data.sca.isr.umich.edu/reports.php?year=2013,47031,094abe51125887e3f25892dfb25fcb5fbc346a471ac17065e53a58fe9937d146,2013-03-01,2013-03-29,77.6,73.8,3.799999999999997,"[75.3, 76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6]",Index of Consumer Sentiment       75.3   76.2   76.4   79.3   73.2   72.3     74.3   78.3   82.6     82.7   72.9   73.8   77.6,"Monitoring trends for over 60 years
+
+Subject: February 2013 survey results.                                                              March 1, 2013
+ From: Richard Curtin, Director
+Consumer confidence continued to improve in late February due to expected gains in employment. While expected job gains
+have partially offset concerns about higher payroll taxes and the impending reduction in federal spending, to maintain the
+upward momentum in confidence requires that robust job gains materialize. Unfortunately, those gains will be harder to
+accomplish with higher payroll taxes and declines in federal spending. Expected gains in take-home pay were already",parsed,2013-03-01,2013-04-15,2013-04-16,True,17
+2013-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47227,https://data.sca.isr.umich.edu/reports.php?year=2013,47227,dd4706d1b79a1caf04505792ce016e7c02cb26e89d841d009cbbfb6778aae697,2013-03-29,2013-04-26,78.6,77.6,1.0,"[76.2, 76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6]",Index of Consumer Sentiment       76.2   76.4   79.3   73.2   72.3   74.3     78.3   82.6   82.7   72.9   73.8 77.6     78.6,"Monitoring trends for over 60 years
+
+Subject: March 2013 survey results.                                                            March 29, 2013
+ From: Richard Curtin, Director
+Consumer confidence rose sharply in the second half of March erasing the entire decline in the first half of the month. Since
+the upward shift in Sentiment began exactly and abruptly at mid month, it magnified the difference from the preliminary
+estimate. The difference between the prelim and final estimate was by far the largest ever recorded; the 6.8 difference was
+a large multiple of the 0.3 point mean absolute difference and the 1.0 point median absolute difference from 1991 to present.",parsed,2013-04-01,2013-05-15,2013-05-16,True,19
+2013-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47397,https://data.sca.isr.umich.edu/reports.php?year=2013,47397,4b54fe2453e92266855661b5cf7468d0de4e4256493229dc6faff9a4848c2abb,2013-04-26,2013-05-24,76.4,78.6,-2.1999999999999886,"[76.4, 79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4]",Index of Consumer Sentiment       76.4   79.3   73.2   72.3   74.3   78.3     82.6   82.7   72.9     73.8 77.6 78.6       76.4,"Monitoring trends for over 60 years
+
+Subject: April 2013 survey results.                                                                 April 26, 2013
+ From: Richard Curtin, Director
+Consumer confidence was not negatively affected by the Boston marathon bombing. Indeed, consumer confidence began
+to improve immediately following the prelim and gained strength throughout the rest of the month. Even when consumers
+were asked to describe in their own words their economic situation and that of the nation as a whole, there were virtually no
+references to the Boston marathon bombing. Of course, this does not mean that people did not grieve at the human tragedy",parsed,2013-05-01,2013-06-17,2013-06-18,True,24
+2013-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47565,https://data.sca.isr.umich.edu/reports.php?year=2013,47565,9fe821f8a97e60b33e718656cbfdc20307fe9b526ed3935b0769343e61198193,2013-05-31,2013-06-28,84.5,76.4,8.099999999999994,"[79.3, 73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5]",Index of Consumer Sentiment       79.3   73.2   72.3   74.3   78.3   82.6     82.7   72.9   73.8 77.6 78.6        76.4   84.5,"Monitoring trends for over 60 years
+
+Subject: May 2013 survey results                                                                   May 31, 2013
+ From: Richard Curtin, Director
+Consumer confidence inched upward from the preliminary reading to end the month at its highest level since July 2007. While
+the overall May gain continued to be paced by upper income households, confidence among middle and lower income
+households also began to improve in late May. A rising stock market as well as higher home prices prompted consumers to
+report their most improved financial situation in more than five years as well as the most improved economic outlook since",parsed,2013-06-01,2013-07-15,2013-07-16,True,17
+2013-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47798,https://data.sca.isr.umich.edu/reports.php?year=2013,47798,a954d436d854626538e8c49188735a464f417ee26cfd371128462b5ea0c7c6be,2013-06-28,2013-07-26,84.1,84.5,-0.4000000000000057,"[73.2, 72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1]",Index of Consumer Sentiment       73.2   72.3   74.3   78.3   82.6   82.7    72.9   73.8 77.6 78.6      76.4     84.5   84.1,"Monitoring trends for over 60 years
+
+Subject: June 2013 survey results.                                                               June 28, 2013
+ From: Richard Curtin, Director
+Consumer confidence rebounded in late June to nearly regain the favorable level recorded in May (which was the highest
+level since July of 2007). The entire June strength in the Sentiment Index was among higher income households (+4.8 points)
+while declines were recorded among households with incomes below $75,000 (-4.2 points). Indeed, households in the top
+third of the income distribution were the most optimistic since the June 2007 survey. Higher income households reported",parsed,2013-07-01,2013-08-14,2013-08-15,True,19
+2013-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=47971,https://data.sca.isr.umich.edu/reports.php?year=2013,47971,f10fdd99d066cf7b32f16a3273216b93fc4214115389d7a94ef210326b308377,2013-07-26,2013-08-23,85.1,84.1,1.0,"[72.3, 74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1]",Index of Consumer Sentiment       72.3   74.3   78.3   82.6   82.7   72.9     73.8 77.6 78.6      76.4   84.5 84.1      85.1,"Monitoring trends for over 60 years
+
+Subject: July 2013 survey results                                                                 July 26, 2013
+ From: Richard Curtin, Director
+Consumer confidence inched upward in late July to reach its highest level during the past six years. The recent monthly
+variations in the overall level of Consumer Sentiment have been quite minor (within 1.0 Index-point), with each of the past
+three monthly figures higher than any prior month since the July 2007 survey. This high level of confidence points toward
+a continued expansion of consumer spending in the year ahead. Moreover, the data suggest a growing resilience among",parsed,2013-08-01,2013-09-16,2013-09-17,True,24
+2013-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=48264,https://data.sca.isr.umich.edu/reports.php?year=2013,48264,86658a181225322364f4fbf7b9a797ce297cf5c4bf6106fcf27587a6f77f849b,2013-08-30,2013-09-27,82.1,85.1,-3.0,"[74.3, 78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1]",Index of Consumer Sentiment       74.3   78.3   82.6   82.7   72.9   73.8 77.6 78.6       76.4   84.5 84.1 85.1    82.1,"Monitoring trends for over 60 years
+
+Subject: August 2013 survey results                                                         August 30, 2013
+  From: Richard Curtin, Director
+Consumer confidence rebounded in late August, although the gains were not sufficient to offset the losses recorded earlier
+in the month. Nearly all of the August decline was recorded among households with incomes below $75,000. Most of the
+late August gain was due to more favorable income expectations, with consumers expecting the largest income gains in nearly
+five years—although the median expected increase was just 0.9%, less than the expected rate of inflation. Interest rates were",parsed,2013-09-01,2013-10-29,2013-10-30,True,32
+2013-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=48461,https://data.sca.isr.umich.edu/reports.php?year=2013,48461,8c71837af89c9927f5b0e2195088a25f9f6918b817740ba4ccebbee31578b093,2013-09-27,2013-10-25,77.5,82.1,-4.599999999999994,"[78.3, 82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5]",Index of Consumer Sentiment       78.3   82.6   82.7   72.9   73.8 77.6 78.6      76.4   84.5 84.1 85.1     82.1      77.5,"Monitoring trends for over 60 years
+
+Subject: September 2013 survey results.                                                   September 27, 2013
+ From: Richard Curtin, Director
+Consumer confidence improved slightly in the second half of the month, but it was not enough to erase the September decline.
+While few consumers expected a federal shutdown, complaints about government policies have risen, and more importantly,
+prospects for job growth have diminished. Despite the unexpected delay in tapering, two-thirds of all consumers still
+anticipated higher interest rates during the year ahead as well as a diminished pace of economic growth. Moreover, cooling",parsed,2013-10-01,2013-11-19,2013-11-20,True,25
+2013-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=48632,https://data.sca.isr.umich.edu/reports.php?year=2013,48632,07e2ed0750082385ffecf218fc968bd50daee806ced0c4665440692348289c6c,2013-10-25,2013-11-22,73.2,77.5,-4.299999999999997,"[82.6, 82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2]",Index of Consumer Sentiment       82.6   82.7   72.9   73.8 77.6 78.6        76.4   84.5 84.1 85.1    82.1   77.5     73.2,"Monitoring trends for over 60 years
+
+Subject: October 2013 survey results.                                                        October 25, 2013
+ From: Richard Curtin, Director
+Confidence continued to decline in late October as consumers became more convinced that the shutdown as well as other
+restrictions on government spending would slow the overall pace of economic growth over the next several months. Overall,
+the Sentiment Index fell to its lowest level since the fiscal cliff crisis, and the Expectations Index is now at its lowest level
+since late 2011. Perhaps the most significant finding is that consumers have increasingly moved toward the view that the",parsed,2013-11-01,2013-12-16,2013-12-17,True,24
+2013-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=48862,https://data.sca.isr.umich.edu/reports.php?year=2013,48862,6d7567cbb575aec7b74948fd90cbd5057e2b80110e6f100ae4918b53fd761c7b,2013-11-27,2013-12-25,75.1,73.2,1.8999999999999915,"[82.7, 72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1]",Index of Consumer Sentiment       82.7   72.9   73.8 77.6 78.6     76.4    84.5 84.1 85.1     82.1   77.5   73.2     75.1,"Monitoring trends for over 60 years
+
+Subject: November 2013 survey results.                                                   November 27, 2013
+ From: Richard Curtin, Director
+Confidence rebounded in the last half of November, shaking off the last remnants of the federal shutdown. The late
+November gains were due to an improved outlook for the economy, with the gains primarily among upper income households.
+Gains in household income and wealth were reflected in more optimistic personal financial assessments among those in the
+upper third of the income distribution, whereas households in the bottom third reported declines in their incomes as well as",parsed,2013-12-01,2014-01-15,2014-01-16,True,21
+2013-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49061,https://data.sca.isr.umich.edu/reports.php?year=2013,49061,c1768628a02211cbbcd52add15d1428ba7b898d1fcb0098b1684068bda5f12ba,2013-12-23,2014-01-20,82.5,75.1,7.400000000000006,"[72.9, 73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5]",Index of Consumer Sentiment           72.9     73.8 77.6 78.6        76.4    84.5 84.1 85.1      82.1    77.5   73.2    75.1        82.5,"Monitoring trends for over 60 years
+
+Subject: December 2013 survey results.                                                             December 23, 2013
+ From: Richard Curtin, Director
+T’was the night before Christmas, when the question was posed:       Consumer confidence remained unchanged in the last half of December
+How many more government bloopers would be exposed?                  at the same improved level recorded at mid month. The entire monthly
+The stockings were sagging, stuffed full with unwanted gifts,        gain was due to households with incomes below $75,000 (+11.0 Index
+Snooping! Shutdowns! Obamacare! Falling off the Cliffs!              points), as confidence of higher income households fell slightly (-0.3) in",parsed,2014-01-01,2014-02-19,2014-02-20,True,30
+2014-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49232,https://data.sca.isr.umich.edu/reports.php?year=2014,49232,32767ab87a3325581cbb8ac75c69b92c9b0e641c240b583acde156f756a0c193,2014-01-31,2014-02-28,81.2,82.5,-1.2999999999999972,"[73.8, 77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2]",Index of Consumer Sentiment       73.8 77.6 78.6      76.4   84.5 84.1 85.1     82.1   77.5   73.2   75.1   82.5     81.2,"Monitoring trends for over 60 years
+
+Subject: January 2014 survey results.                                                       January 31, 2014
+  From: Richard Curtin, Director
+Consumer confidence rose slightly in the second half of January, narrowing the overall loss from December. The basic
+findings remained the same, with upper income households posting a monthly gain (+4.0%) and households with incomes
+of less than $75,000 recording a loss (-4.7%). The year-to-year gain of 10.0% was more heavily weighted toward upper
+income households (+14.6%) compared with those with lower incomes (+5.0%). Most of the gain from last January across",parsed,2014-02-01,2014-03-17,2014-03-18,True,17
+2014-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49409,https://data.sca.isr.umich.edu/reports.php?year=2014,49409,b5d095e0571037f057f2c53d7cff218b9af25239300f97c527606051ea7a8a72,2014-02-28,2014-03-28,81.6,81.2,0.3999999999999915,"[77.6, 78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6]",Index of Consumer Sentiment       77.6   78.6   76.4   84.5   84.1   85.1    82.1   77.5   73.2   75.1   82.5   81.2   81.6,"Monitoring trends for over 60 years
+
+Subject: February 2014 survey results.                                                     February 28, 2014
+  From: Richard Curtin, Director
+Despite the harsh winter, consumer confidence has remained virtually unchanged in the last three months. The Sentiment
+Index was 81.6 in February, barely different from the 81.2 in January or December’s 82.5. The weather has had the greatest
+negative impact on consumers over age 65 (largely due to the costs of utilities), and the least impact on those under age 35
+(largely due to offsetting gains in income and employment). The harsh weather did diminish consumers’ evaluations of",parsed,2014-03-01,2014-04-14,2014-04-15,True,17
+2014-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49608,https://data.sca.isr.umich.edu/reports.php?year=2014,49608,864e0c605a630a60a819d9287fa0d8e653e33fb8736f5b38ef58f9cb7e3dd442,2014-03-28,2014-04-25,80.0,81.6,-1.5999999999999943,"[78.6, 76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0]",Index of Consumer Sentiment       78.6   76.4   84.5   84.1   85.1   82.1    77.5   73.2   75.1   82.5   81.2    81.6   80.0,"Monitoring trends for over 60 years
+
+Subject: March 2014 survey results.                                                           March 28, 2014
+ From: Richard Curtin, Director
+Consumer confidence posted an insignificant decline in March from the prior two months, with the loss mainly due to less
+favorable prospects for the overall economy. Personal finances remained strong despite the rising costs of home heating, as
+the highest proportion of households in nearly five years expected an improved financial situation. The largest decline was
+recorded in the five-year outlook for the economy, with more than half of all consumers anticipating a downturn sometime",parsed,2014-04-01,2014-05-14,2014-05-15,True,19
+2014-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49780,https://data.sca.isr.umich.edu/reports.php?year=2014,49780,b4ca1764c98e4d68b2cb50829def22bd38931267204c1305934e3e0ee8d26a39,2014-04-25,2014-05-23,84.1,80.0,4.099999999999994,"[76.4, 84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1]",Index of Consumer Sentiment       76.4   84.5   84.1   85.1   82.1   77.5    73.2   75.1   82.5    81.2   81.6    80.0   84.1,"Monitoring trends for over 60 years
+
+Subject: April 2014 survey results.                                                               April 25, 2014
+ From: Richard Curtin, Director
+Consumer confidence continued to slowly improve in late April. The Sentiment Index has been higher in only two months
+since 2007, with the two readings being barely higher at 85.1 in July 2013 and 84.5 in May 2013. The current level of
+consumer sentiment will support a growth rate of 2.6% in personal consumption expenditures during 2014. Perhaps the more
+important question is whether consumer confidence will show greater resistance to the backslides that have repeatedly",parsed,2014-05-01,2014-06-16,2014-06-17,True,24
+2014-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=49951,https://data.sca.isr.umich.edu/reports.php?year=2014,49951,0c56a41badef68bb93c00891c4d170895856f0173250ae8209f5e3fa17792e48,2014-05-30,2014-06-27,81.9,84.1,-2.1999999999999886,"[84.5, 84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9]",Index of Consumer Sentiment        84.5   84.1   85.1   82.1   77.5   73.2    75.1   82.5   81.2   81.6   80.0    84.1    81.9,"Monitoring trends for over 60 years
+
+Subject: May 2014 survey results.                                                                May 30, 2014
+  From: Richard Curtin, Director
+The slippage in consumer confidence came to a halt in late May. Although the May Sentiment Index declined by 2.2 points
+from April, the May level was nearly identical to the average during the first four months of the year (81.7). While the latest
+GDP report was the weakest in three years, the dismal state of the economy in the 1st quarter was largely ignored by
+consumers as primarily due to the harsh winter. Indeed, the May Expectations Index was slightly ahead of the average in the",parsed,2014-06-01,2014-07-21,2014-07-22,True,24
+2014-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=50153,https://data.sca.isr.umich.edu/reports.php?year=2014,50153,1f76474ca8e5ef87e7c343496f2328f660cffab94b8d117849e7e03461d641f3,2014-06-27,2014-07-25,82.5,81.9,0.5999999999999943,"[84.1, 85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5]",Index of Consumer Sentiment       84.1   85.1   82.1   77.5   73.2   75.1    82.5   81.2   81.6     80.0   84.1   81.9   82.5,"Monitoring trends for over 60 years
+
+Subject: June 2014 survey results.                                                                 June 27, 2014
+ From: Richard Curtin, Director
+Did consumers expect such a negative report on GDP growth? No. Will the report cause a sudden drop in consumer
+confidence? No. Consumers believe the 1st quarter decline in economic activity was due to the harsh winter weather, and
+that the economy has already returned to positive economic growth. The dismissal of the economy’s poor performance was
+made possible by healthy job growth. Indeed, the June survey recorded the largest proportion of households that reported",parsed,2014-07-01,2014-08-18,2014-08-19,True,24
+2014-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=50688,https://data.sca.isr.umich.edu/reports.php?year=2014,50688,f5c850db97a68a6258430f684406c3ba5e45b5550370be73637de6ede45802b9,2014-08-01,2014-08-29,81.8,82.5,-0.7000000000000028,"[85.1, 82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8]",Index of Consumer Sentiment       85.1   82.1   77.5   73.2   75.1   82.5    81.2   81.6   80.0   84.1   81.9    82.5   81.8,"Monitoring trends for over 60 years
+
+Subject: July 2014 survey results.                                                             August 1, 2014
+ From: Richard Curtin, Director
+Consumer confidence remained largely unchanged at favorable levels in late July. Indeed, since the start of 2014 confidence
+has shown only minor month-to-month variations, with the average for the 1st half of 2014 nearly identical to the July reading
+(81.9 versus 81.8). There was never any doubt in consumers’ minds that the 1st quarter drop in GDP was due to harsh winter
+weather, just as the news of the widely expected snap back in the 2nd quarter GDP will not spark more optimism. What has",parsed,2014-08-01,2014-09-16,2014-09-17,True,18
+2014-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=50866,https://data.sca.isr.umich.edu/reports.php?year=2014,50866,03da0624a84799f62264a52bcf239a8e7f049713dd07466a27ed4a46e596f9b1,2014-08-29,2014-09-26,82.5,81.8,0.7000000000000028,"[82.1, 77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5]",Index of Consumer Sentiment       82.1   77.5   73.2   75.1   82.5   81.2    81.6   80.0   84.1   81.9   82.5 81.8      82.5,"Monitoring trends for over 60 years
+
+Subject: August 2014 survey results.                                                          August 29, 2014
+ From: Richard Curtin, Director
+Consumer confidence rebounded in late August due to a positive reassessment of prospects for the national economy. The
+level of the Sentiment Index has remained in the narrow range between 80.0 and 82.5 for the past nine months, with gains
+among higher income households offsetting losses among households with incomes below $75,000. High income households
+reported much more favorable past and prospective trends in their incomes as well as in their wealth holdings. The unchanged",parsed,2014-09-01,2014-10-21,2014-10-22,True,25
+2014-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=51149,https://data.sca.isr.umich.edu/reports.php?year=2014,51149,f4036d61081f54e1ae4583c568ecacb8e7d6ab978a1d8da8acb4b28b06a6297c,2014-09-26,2014-10-24,84.6,82.5,2.0999999999999943,"[77.5, 73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6]",Index of Consumer Sentiment       77.5   73.2   75.1   82.5   81.2   81.6    80.0    84.1     81.9   82.5 81.8 82.5    84.6,"Monitoring trends for over 60 years
+
+Subject: September 2014 survey results.                                                      September 26, 2014
+ From: Richard Curtin, Director
+Confidence remained unchanged in late September at the improved level recorded in the first half of the month. The main
+factor promoting greater confidence in September was more favorable prospects for the domestic economy as well as more
+favorable personal income expectations. The September reading, the second highest in the last seven years, points toward
+renewed strength in consumer spending over the next four quarters, which can be expected to grow at 2.7%. The more",parsed,2014-10-01,2014-11-19,2014-11-20,True,26
+2014-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=51334,https://data.sca.isr.umich.edu/reports.php?year=2014,51334,66d18d2c92d242bb9efad815812b16a98693fa5615cb9408412d467c44157ffa,2014-10-31,2014-11-28,86.9,84.6,2.3000000000000114,"[73.2, 75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9]",Index of Consumer Sentiment       73.2   75.1   82.5   81.2   81.6   80.0     84.1   81.9   82.5 81.8 82.5       84.6    86.9,"Monitoring trends for over 60 years
+
+Subject: October 2014 survey results.                                                        October 31, 2014
+ From: Richard Curtin, Director
+Consumer Sentiment rose a bit more in late October, reaching its highest level since July of 2007; the current Sentiment
+reading was just above its long-term average of 85.7, calculated over the more than sixty years since it was first measured
+in 1952. The October gain was due to improved personal finances and a more favorable outlook for the overall economy.
+Indeed, consumers reported the most favorable personal financial expectations as well as the most favorable year-ahead",parsed,2014-11-01,2014-12-16,2014-12-17,True,18
+2014-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=51567,https://data.sca.isr.umich.edu/reports.php?year=2014,51567,b00ca95b131101c7a77e20f73ea3952a8341cd100b73e81045e72151b2087bfa,2014-11-26,2014-12-24,88.8,86.9,1.8999999999999915,"[75.1, 82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8]",Index of Consumer Sentiment       75.1   82.5   81.2   81.6   80.0   84.1   81.9   82.5 81.8 82.5     84.6    86.9    88.8,"Monitoring trends for over 60 years
+
+Subject: November 2014 survey results.                                                    November 26, 2014
+ From: Richard Curtin, Director
+Although the gains in consumer confidence eased in late November, the Sentiment Index at 88.8 was still the highest in 88
+months—since July 2007. The overall Sentiment Index has now risen by 61% in the six years since the Great Recession
+lowpoint was recorded in the November 2008 survey. The Sentiment Index, however, remains 9.1% below the last cyclical
+peak of 96.9 recorded in January 2007—which was a year in advance of NBER’s cyclical peak in December 2007. Nearly",parsed,2014-12-01,2015-01-15,2015-01-16,True,22
+2014-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=51834,https://data.sca.isr.umich.edu/reports.php?year=2014,51834,555946b03816d05b44b5df68f6e2005cfb1cf661ddf7d3e6c1e67e4464a20fd2,2014-12-23,2015-01-20,93.6,88.8,4.799999999999997,"[82.5, 81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6]",Index of Consumer Sentiment          82.5    81.2 81.6 80.0       84.1    81.9 82.5 81.8       82.5   84.6   86.9   88.8        93.6,"Monitoring trends for over 60 years
+
+Subject: December 2014 survey results.                                                           December 23, 2014
+ From: Richard Curtin, Director
+T’was the night before Christmas, when all across the land,       Consumer confidence remained at the highest level recorded since the
+Optimism was soaring to the beat of the big job band.             last cyclical peak in January 2007. The gains over the past several
+Stockings were hung by the chimney with care,                     months have been primarily due to improving job and wage prospects,
+In hopes that a wage increase would soon be there.                and more recently, to falling gasoline prices. Consumers held the most",parsed,2015-01-01,2015-02-25,2015-02-26,True,36
+2015-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=52006,https://data.sca.isr.umich.edu/reports.php?year=2015,52006,846d4562ae35d9e33278ec49417334e98731968b8e843c14d6f71b867726d50c,2015-01-30,2015-02-27,98.1,93.6,4.5,"[81.2, 81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1]",Index of Consumer Sentiment       81.2   81.6   80.0   84.1   81.9   82.5 81.8 82.5      84.6   86.9   88.8   93.6    98.1,"Monitoring trends for over 60 years
+
+Subject: January 2015 survey results.                                                        January 30, 2015
+ From: Richard Curtin, Director
+Consumer optimism did not waver in late January remaining virtually unchanged from mid month at the highest level in the
+past decade—since 103.8 was recorded in January 2004. Most of the runup was due to consecutive gains in each of the past
+six months, with the Sentiment Index improving by 20% since July of 2014. Importantly, the gains were as large among
+households with incomes under $75,000 as over that amount. The improvement has been due to more favorable trends in",parsed,2015-02-01,2015-03-23,2015-03-24,True,24
+2015-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=52187,https://data.sca.isr.umich.edu/reports.php?year=2015,52187,8b384b3bd53ea6a34d61c9b76dc516add7ff516d5024afa442827c689f7708fc,2015-02-27,2015-03-27,95.4,98.1,-2.6999999999999886,"[81.6, 80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4]",Index of Consumer Sentiment       81.6   80.0   84.1   81.9   82.5 81.8 82.5      84.6   86.9   88.8   93.6      98.1     95.4,"Monitoring trends for over 60 years
+
+Subject: February 2015 survey results.                                                      February 27, 2015
+   From: Richard Curtin, Director
+Consumer optimism regained some of its early February losses by the end of the month. Although still below the January
+peak, consumer sentiment was higher in February than at any other time since January 2007. It is hard not to attribute some
+of the diminished confidence to the harsh winter weather. The Sentiment Index among residents of the Northeast fell by 10.1
+Index-points in February and the decline among residents of the Midwest was by 8.9 Index-points, while among Southerners",parsed,2015-03-01,2015-04-16,2015-04-17,True,20
+2015-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=52389,https://data.sca.isr.umich.edu/reports.php?year=2015,52389,b354373387de4e1d4dedfe7fb5ee0f46c17bf1353b8f1121b342f3d0af358ca9,2015-03-27,2015-04-24,93.0,95.4,-2.4000000000000057,"[80.0, 84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0]",Index of Consumer Sentiment       80.0   84.1   81.9   82.5 81.8 82.5     84.6   86.9   88.8   93.6   98.1     95.4   93.0,"Monitoring trends for over 60 years
+
+Subject: March 2015 survey results.                                                           March 27, 2015
+  From: Richard Curtin, Director
+Consumer optimism reached a ten-year peak of 95.5 in the 1st quarter of 2015—its highest level since the 3rd quarter of 2004.
+The January surge in confidence was partly due to falling gasoline prices and the small retreat since then was partly due to
+the unusually harsh winter. Importantly, most of the recent variation was among lower income households, whose budgets
+are more sensitive to higher utility costs and disruptions in work hours. Households with incomes in the middle and top thirds",parsed,2015-04-01,2015-05-21,2015-05-22,True,27
+2015-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=52559,https://data.sca.isr.umich.edu/reports.php?year=2015,52559,d527719f8a6ee5894cbf35d95a9d8ac27d822d2cfd88fbc7a7586bf00eb33285,2015-05-01,2015-05-29,95.9,93.0,2.9000000000000057,"[84.1, 81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9]",Index of Consumer Sentiment       84.1   81.9   82.5 81.8 82.5     84.6   86.9   88.8   93.6    98.1   95.4     93.0   95.9,"Monitoring trends for over 60 years
+
+Subject: April 2015 survey results.                                                                 May 1, 2015
+  From: Richard Curtin, Director
+Consumer confidence remained unchanged in late April at its second highest level since 2007. The data provide no indication
+of falling confidence; indeed, the Sentiment Index has recorded a higher average level during the last five months than anytime
+since May 2004. The very small changes recorded in late April involved slightly less favorable assessments of current
+economic conditions and slightly more favorable expectations for future economic conditions. Overall, however unwillingly,",parsed,2015-05-01,2015-06-17,2015-06-18,True,19
+2015-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=52844,https://data.sca.isr.umich.edu/reports.php?year=2015,52844,3f8c5c3b83526296268aa3ff3fb1b097f6741e145e37bd19ffa6c46f939df681,2015-05-29,2015-06-26,90.7,95.9,-5.200000000000003,"[81.9, 82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7]",Index of Consumer Sentiment       81.9   82.5 81.8 82.5      84.6   86.9   88.8   93.6   98.1   95.4   93.0   95.9     90.7,"Monitoring trends for over 60 years
+
+Subject: May 2015 survey results.                                                                May 29, 2015
+ From: Richard Curtin, Director
+Although the loss in confidence narrowed in late May, the decline for the month as a whole was still substantial as consumers
+have adopted more modest prospects for a rebound following the economy’s dismal 1st quarter performance. The decline was
+widespread among all age and income subgroups as well as across all regions of the country. Despite the May decline, in
+the first five months of 2015, the Sentiment Index has averaged 94.6. The last year that the average level of the Sentiment",parsed,2015-06-01,2015-07-16,2015-07-17,True,20
+2015-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=53039,https://data.sca.isr.umich.edu/reports.php?year=2015,53039,92c9b489603c3a2e4cbc8f6a0af8728750dafe25dceba72c16466b6e31037061,2015-06-26,2015-07-24,96.1,90.7,5.3999999999999915,"[82.5, 81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1]",Index of Consumer Sentiment       82.5 81.8 82.5      84.6   86.9   88.8   93.6   98.1   95.4   93.0   95.9   90.7      96.1,"Monitoring trends for over 60 years
+
+Subject: June 2015 survey results                                                                June 26, 2015
+ From: Richard Curtin, Director
+Consumer confidence continued to rise in late June due to a more favorable outlook for the national economy and buying
+conditions for household durables. Aside from the January 2015 survey, when consumer sentiment was boosted by
+plummeting gas prices, the June reading was higher than at any other time since the prior cyclical peak in January 2007.
+Indeed, consumer confidence has been higher on average during the first six months of 2015 than in the first half of any other",parsed,2015-07-01,2015-08-18,2015-08-19,True,25
+2015-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=53226,https://data.sca.isr.umich.edu/reports.php?year=2015,53226,f05fca9de1de0d228511c3e65439ebb543580590c7ad9ab29f8ee5cd122c26e9,2015-07-31,2015-08-28,93.1,96.1,-3.0,"[81.8, 82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1]",Index of Consumer Sentiment       81.8 82.5    84.6   86.9   88.8   93.6   98.1   95.4   93.0   95.9   90.7      96.1   93.1,"Monitoring trends for over 60 years
+
+Subject: July 2015 survey results                                                                July 31, 2015
+ From: Richard Curtin, Director
+Consumer confidence remained largely unchanged in the last half of July, still indicating a small overall decline of 3.0 Index-
+points for the month as a whole. Importantly, the data provide no indication of a break in the prevailing positive trend. Indeed,
+the Sentiment Index has averaged 94.5 since December 2014, the highest eight month average since 2004. Although one-in-
+ten consumers, when asked to identify any recent economic developments they heard, referred negatively to the situation in",parsed,2015-08-01,2015-09-15,2015-09-16,True,18
+2015-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=53397,https://data.sca.isr.umich.edu/reports.php?year=2015,53397,13cea0594a2df9218b74e2f37fc8d4eef40d422fccd7559ff8ebd6b65a1f10de,2015-08-28,2015-09-25,91.9,93.1,-1.1999999999999886,"[82.5, 84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9]",Index of Consumer Sentiment       82.5   84.6   86.9   88.8   93.6   98.1    95.4   93.0   95.9   90.7   96.1     93.1   91.9,"Monitoring trends for over 60 years
+
+Subject: August 2015 survey results                                                            August 28, 2015
+ From: Richard Curtin, Director
+How will consumers react to volatile stock prices? Will it cause consumers to lose confidence and delay discretionary
+spending? Although the University of Michigan surveys extended interviewing to include 64 additional cases since August
+23rd, gauging behavioral reactions in the midst of an economic crisis is never easy even with a statistically adequate sample.
+Some benchmark is needed for comparison. The Black Mondays of October 17, 1987 and August 24, 2015 represent two",parsed,2015-09-01,2015-10-14,2015-10-15,True,19
+2015-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=53621,https://data.sca.isr.umich.edu/reports.php?year=2015,53621,755e093c677ff433fbf0cc078ad865c64fa3a62536e4aff6db41d6282838b7a3,2015-09-25,2015-10-23,87.2,91.9,-4.700000000000003,"[84.6, 86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2]",Index of Consumer Sentiment       84.6   86.9   88.8   93.6   98.1   95.4    93.0   95.9   90.7    96.1   93.1    91.9   87.2,"Monitoring trends for over 60 years
+
+Subject: September 2015 survey results                                                   September 25, 2015
+  From: Richard Curtin, Director
+The decline in optimism continued to narrow in late September as consumers increasingly concluded that the stock market
+declines had more to do with international conditions than the domestic economy. While the September Sentiment Index was
+at the lowest level in eleven months, it was still higher than in any prior month since May 2007. Moreover, while upper
+income households recorded the largest initial declines, they also recorded the largest rebound. Among households in the",parsed,2015-10-01,2015-11-16,2015-11-17,True,24
+2015-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=53834,https://data.sca.isr.umich.edu/reports.php?year=2015,53834,2a566ee1036a4293587ee294c947beb6554648b8c30029ab95d0e913e83e895c,2015-10-30,2015-11-27,90.0,87.2,2.799999999999997,"[86.9, 88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0]",Index of Consumer Sentiment       86.9   88.8   93.6   98.1   95.4   93.0    95.9   90.7    96.1   93.1   91.9    87.2   90.0,"Monitoring trends for over 60 years
+
+Subject: October 2015 survey results                                                        October 30, 2015
+  From: Richard Curtin, Director
+Confidence retreated in late October largely due to less favorable assessments of buying conditions than earlier in the month.
+Nonetheless, the October reading was above the September level, which was pulled down by the plunge in stock prices in
+late August. Overall, the average Sentiment level thus far in 2015 (93.1) is higher than any year since 2004 (95.2). The
+largest October gain was among households in the bottom third of the income distribution, with their confidence reading",parsed,2015-11-01,2015-12-14,2015-12-15,True,17
+2015-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=54088,https://data.sca.isr.umich.edu/reports.php?year=2015,54088,c49dbab8fa40c40d7650f60e55bf830b37fb9372f37b0558dd3ddd49b4203a2d,2015-11-25,2015-12-23,91.3,90.0,1.2999999999999972,"[88.8, 93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3]",Index of Consumer Sentiment       88.8   93.6   98.1   95.4   93.0   95.9    90.7    96.1    93.1   91.9   87.2   90.0   91.3,"Monitoring trends for over 60 years
+
+Subject: November 2015 survey results.                                                       November 25, 2015
+ From: Richard Curtin, Director
+Although some of the gains recorded earlier in the month evaporated in late November, consumer confidence remained quite
+favorable, just below the average for the past six months (91.6). Other than for the past twelve months, the Sentiment Index
+was higher in November than any time since the start of 2007. Nonetheless, the data indicate that consumers have become
+increasingly aware of economic cross-currents. Importantly, these concerns were not directly related to the recent terrorism",parsed,2015-12-01,2016-01-19,2016-01-20,True,27
+2015-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=54371,https://data.sca.isr.umich.edu/reports.php?year=2015,54371,5bc8e3d0d32427ccd5c3ff838112557eaccbaa71cb9b3216e928609d51502a3d,2015-12-23,2016-01-20,92.6,91.3,1.2999999999999972,"[93.6, 98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6]",Index of Consumer Sentiment          93.6   98.1    95.4 93.0     95.9   90.7    96.1   93.1   91.9 87.2 90.0 91.3             92.6,"Monitoring trends for over 60 years
+
+Subject: December 2015 survey results.                                                           December 23, 2015
+ From: Richard Curtin, Director
+T’was the week before Christmas, all eyes turned to Yellen,     Consumer confidence rose to its highest level since July, with the
+The zero rate liftoff! That’s what the Fed was sellin.          December reading nearly equal to the 2015 average of 92.9, which was
+Was the takeoff too soon or too late? Who knew,                 the highest since 2004. Importantly, the gain was concentrated in
+If their inflation forecasts would finally come true.           current rather than expected conditions. The latest gain was largely due",parsed,2016-01-01,2016-02-18,2016-02-19,True,29
+2016-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=54560,https://data.sca.isr.umich.edu/reports.php?year=2016,54560,9d0b80871d7d9d9b1397f8ba1ed72cb813a0bb27f5fea0635db58a70d001774b,2016-01-29,2016-02-26,92.0,92.6,-0.5999999999999943,"[98.1, 95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0]",Index of Consumer Sentiment       98.1   95.4   93.0   95.9   90.7   96.1     93.1   91.9   87.2   90.0   91.3   92.6   92.0,"Monitoring trends for over 60 years
+
+Subject: January 2016 survey results.                                                        January 29, 2016
+ From: Richard Curtin, Director
+Although consumer confidence backtracked in the second half of the month, the January reading was just 0.6 Index-points
+below last month’s level. Most of the downward revisions that occurred in late January were due to stock market declines,
+reflected in the erosion of household wealth as well as weakened prospects for the national economy. The interviews
+conducted from last Friday until early this week provide no evidence that the East Coast blizzard influenced the data. To be",parsed,2016-02-01,2016-03-15,2016-03-16,True,18
+2016-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=54794,https://data.sca.isr.umich.edu/reports.php?year=2016,54794,a3ce42908fa859533f29da93f5bf7dbc6ba1119714d1446dacace01fb5e6cd66,2016-02-26,2016-03-25,91.7,92.0,-0.29999999999999716,"[95.4, 93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7]",Index of Consumer Sentiment       95.4    93.0   95.9   90.7    96.1   93.1    91.9   87.2   90.0   91.3   92.6    92.0   91.7,"Monitoring trends for over 60 years
+
+Subject: February 2016 survey results.                                                        February 26, 2016
+ From: Richard Curtin, Director
+Consumer confidence nearly recovered the entire small loss it recorded at mid month, with the Sentiment Index finishing
+February just 0.3 Index-points below January. Although consumers are not as optimistic as at the start of last year, the
+Sentiment Index is just 6.5% below the cyclical peak of 98.1 set in January 2015. Such a small decline is hardly consistent
+with the onset of a downturn in consumer spending. By way of contrast, in January 2007, the Sentiment Index reached a",parsed,2016-03-01,2016-04-13,2016-04-14,True,19
+2016-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=55407,https://data.sca.isr.umich.edu/reports.php?year=2016,55407,457fca405d77aecab4553e8f2638fc146b3472e875aeddf171a514c121c2fa60,2016-04-01,2016-04-29,91.0,91.7,-0.7000000000000028,"[93.0, 95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0]",Index of Consumer Sentiment        93.0   95.9   90.7   96.1   93.1   91.9   87.2   90.0   91.3     92.6   92.0   91.7    91.0,"Monitoring trends for over 60 years
+
+Subject: March 2016 survey results                                                                 April 1, 2016
+ From: Richard Curtin, Director
+Consumer confidence inched upward in late March due to somewhat more favorable economic expectations, but the gain still
+left the Sentiment Index sightly below last month’s level. Despite the recent small monthly variations, the overall level of
+confidence has remained largely unchanged during the past nine months: the Sentiment Index in the 1st quarter of 2016
+averaged 91.6, barely different from the 91.3 in the 4th quarter or the 90.7 in the 3rd quarter of 2015. The overall stability",parsed,2016-04-01,2016-05-16,2016-05-17,True,17
+2016-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=55586,https://data.sca.isr.umich.edu/reports.php?year=2016,55586,38b4b84b2b4dd3318c6f56f04c184e9873963288d24428783761f9c97eaf69ea,2016-04-29,2016-05-27,89.0,91.0,-2.0,"[95.9, 90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0]",Index of Consumer Sentiment       95.9    90.7    96.1   93.1   91.9   87.2    90.0   91.3   92.6    92.0   91.7 91.0     89.0,"Monitoring trends for over 60 years
+
+Subject: April 2016 survey results                                                                  April 29, 2016
+ From: Richard Curtin, Director
+Consumer sentiment continued its slow decline in late April due to weakening expectations for future growth, although their
+views of current economic conditions remained positive. All of the April decline was in the Expectations component, which
+fell by 4.8% from one month ago and by 12.6% from a year ago and by 14.7% from its January 2015 peak. The retreat from
+the 2015 peaks was clearly evident across a wide range of expectations about prospects for the economy, and the size of the",parsed,2016-05-01,2016-06-15,2016-06-16,True,19
+2016-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=55758,https://data.sca.isr.umich.edu/reports.php?year=2016,55758,567adc51446c0044f654043f0ba5301de7dc01da40f22634653e52e7f404b853,2016-05-27,2016-06-24,94.7,89.0,5.700000000000003,"[90.7, 96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7]",Index of Consumer Sentiment        90.7   96.1   93.1   91.9   87.2   90.0   91.3   92.6   92.0    91.7 91.0 89.0      94.7,"Monitoring trends for over 60 years
+
+Subject: May 2016 survey results                                                                  May 27, 2016
+ From: Richard Curtin, Director
+Consumers were a bit less optimistic in late May than earlier in the month, but sentiment was still substantially higher than
+last month. The late month falloff was due to a slightly less favorable outlook for the overall economy, although economic
+prospects were still more favorable than any time during the past nine months. There have only been four prior months since
+the January 2007 peak in which the Sentiment Index was higher than in May, all recorded at the start of 2015. Despite the",parsed,2016-06-01,2016-07-14,2016-07-15,True,20
+2016-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=55962,https://data.sca.isr.umich.edu/reports.php?year=2016,55962,e0628182a8648e2a6531e1cdc27bc2914739f98d5ebf7ce5b08263739eb154c9,2016-06-24,2016-07-22,93.5,94.7,-1.2000000000000028,"[96.1, 93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5]",Index of Consumer Sentiment        96.1   93.1   91.9   87.2   90.0   91.3     92.6   92.0   91.7 91.0 89.0     94.7   93.5,"Monitoring trends for over 70 years
+
+Subject: June 2016 survey results                                                                   June 24, 2016
+ From: Richard Curtin, Director
+Consumers were a bit less optimistic in late June due to rising concerns about prospects for the national economy. While no
+recession is anticipated, consumers increasingly expect a slower pace of economic growth in the year ahead. Importantly,
+the persistent strength in personal finances will keep the level of consumer spending at relatively high levels and continue
+to support an uninterrupted economic expansion. Over the past 18 months, the Sentiment Index has shown only minor",parsed,2016-07-01,2016-08-15,2016-08-16,True,24
+2016-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=56208,https://data.sca.isr.umich.edu/reports.php?year=2016,56208,e9352237879c25e768632d64989c600a4864a325e7bd216b467dd3355fb2b097,2016-07-29,2016-08-26,90.0,93.5,-3.5,"[93.1, 91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0]",Index of Consumer Sentiment        93.1   91.9   87.2   90.0   91.3   92.6    92.0   91.7 91.0 89.0     94.7   93.5     90.0,"Monitoring trends for over 70 years
+
+Subject: July 2016 survey results                                                                  July 29, 2016
+ From: Richard Curtin, Director
+Although confidence strengthened in late July, for the month as a whole the Sentiment Index was still below last month’s level
+mainly due to increased concerns about economic prospects among upper income households. The Brexit vote was
+spontaneously mentioned by record numbers of households with incomes in the top third (23%), more than twice as frequently
+as among households with incomes in the bottom two-thirds (11%). Given the prompt rebound in stock prices as well as the",parsed,2016-08-01,2016-09-15,2016-09-16,True,20
+2016-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=56388,https://data.sca.isr.umich.edu/reports.php?year=2016,56388,3782f577fc30a7f7227b8b8018d6cfbe219df1d75f725a85a9a4bfdbcd58f574,2016-08-26,2016-09-23,89.8,90.0,-0.20000000000000284,"[91.9, 87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8]",Index of Consumer Sentiment       91.9   87.2   90.0   91.3   92.6   92.0    91.7 91.0 89.0      94.7   93.5   90.0    89.8,"Monitoring trends for over 70 years
+
+Subject: August 2016 survey results                                                             August 26, 2016
+ From: Richard Curtin, Director
+Confidence eased back in late August to register a trivial decline from the July reading. Less favorable personal financial
+prospects were largely offset by a slight improvement in the outlook for the overall economy. As mentioned at mid-month,
+most of the weakness in personal finances was among younger households who cited higher expenses than anticipated as well
+as slightly smaller expected income gains. Importantly, long term inflation expectations fell to the lowest level ever recorded,",parsed,2016-09-01,2016-10-17,2016-10-18,True,24
+2016-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=56594,https://data.sca.isr.umich.edu/reports.php?year=2016,56594,9e7573982044c49bc084624de63d05653b3823956dcba94b272e2e32a3a6a8d2,2016-09-30,2016-10-28,91.2,89.8,1.4000000000000057,"[87.2, 90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2]",Index of Consumer Sentiment       87.2   90.0   91.3   92.6   92.0   91.7 91.0 89.0     94.7   93.5    90.0   89.8     91.2,"Monitoring trends for over 70 years
+
+Subject: September 2016 survey results                                                    September 30, 2016
+ From: Richard Curtin, Director
+Confidence edged upward in late September due to gains among higher income households, while the Sentiment Index among
+households with incomes under $75,000 has remained at exactly the same level for the third consecutive month. Importantly,
+the data provide no evidence of an upward trend as the average level of the Sentiment Index since the start of 2016 is nearly
+identical with the September level (91.4 versus 91.2). All of the September gains were concentrated in the Expectations Index,",parsed,2016-10-01,2016-11-16,2016-11-17,True,19
+2016-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=56774,https://data.sca.isr.umich.edu/reports.php?year=2016,56774,b1fbe6d89ba246515b8ba04cd5c26118793d6efdd6d354b89c7187f4d9a054e7,2016-10-28,2016-11-25,87.2,91.2,-4.0,"[90.0, 91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2]",Index of Consumer Sentiment       90.0   91.3   92.6   92.0   91.7 91.0 89.0    94.7   93.5    90.0   89.8      91.2   87.2,"Monitoring trends for over 70 years
+
+Subject: October 2016 survey results                                                        October 28, 2016
+ From: Richard Curtin, Director
+The Sentiment Index slipped in October to the same low recorded last September and to the lowest level since October 2014.
+The October decline was due to less favorable prospects for the national economy, with half of all consumers anticipating
+an economic downturn sometime in the next five years for the first time since October 2014. Objectively, the probability of
+a downturn during the next five years is far from zero—this would be the longest expansion in 150 years if it lasted just over",parsed,2016-11-01,2016-12-14,2016-12-15,True,19
+2016-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=57065,https://data.sca.isr.umich.edu/reports.php?year=2016,57065,3e993a1a59d5720d2767f76a95bab052dec0b1d7654a87d076d8f2bbd53d0347,2016-11-23,2016-12-21,93.8,87.2,6.599999999999994,"[91.3, 92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8]",Index of Consumer Sentiment        91.3   92.6   92.0   91.7   91.0   89.0   94.7   93.5     90.0   89.8   91.2   87.2   93.8,"Monitoring trends for over 70 years
+
+Subject: November 2016 survey results                                                       November 23, 2016
+ From: Richard Curtin, Director
+The initial reaction of consumers to Trump’s victory was to express greater optimism about their personal finances as well
+as improved prospects for the national economy. The post-election gain in the Sentiment Index was +8.2 points above the
+November pre-election reading, pushing the Index +6.6 points higher for the entire month above the October reading. The
+post-election boost in optimism was widespread, with gains recorded among all income and age subgroups and across all",parsed,2016-12-01,2017-01-17,2017-01-18,True,27
+2016-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=57270,https://data.sca.isr.umich.edu/reports.php?year=2016,57270,0c621c26706b20f390c6dc0539376cfe1f3e19c943e989945d16ce73658da7e4,2016-12-23,2017-01-20,98.2,93.8,4.400000000000006,"[92.6, 92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2]",Index of Consumer Sentiment           92.6    92.0    91.7    91.0    89.0    94.7   93.5     90.0     89.8   91.2   87.2     93.8   98.2,"Monitoring trends for over 70 years
+
+Subject: December 2016 survey results.                                                                December 23, 2016
+ From: Richard Curtin, Director
+T’was the night before Christmas, and voters were still in a daze,
+                                                                While the surge in confidence following Trump’s surprise election ended
+Pop’ism toppled the establishment. It was a surprise blaze.     by mid December, it nonetheless led to the highest level of the Sentiment
+Clinton expected to win. She didn’t need the deplorable.        Index since January 2004. Compared with the rapid gains made in late",parsed,2017-01-01,2017-02-14,2017-02-15,True,25
+2017-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=57446,https://data.sca.isr.umich.edu/reports.php?year=2017,57446,5adf663ea24cb557cda015100e9c85f3ccc640d77552c507a168fb0454b4657e,2017-01-27,2017-02-24,98.5,98.2,0.29999999999999716,"[92.0, 91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5]",Index of Consumer Sentiment        92.0   91.7   91.0   89.0 94.7 93.5     90.0   89.8   91.2   87.2   93.8     98.2   98.5,"Monitoring trends for over 70 years
+
+Subject: January 2017 survey results                                                           January 27, 2017
+  From: Richard Curtin, Director
+Consumer confidence inched upward in late January, reaching its highest monthly level in more than a dozen years. The post-
+election surge in confidence was driven by a more optimistic economic outlook and employment growth during the year ahead
+as well as more favorable economic prospects over the next five years. Importantly, consumers reported much more positive
+assessments of their current financial situation due to gains in both incomes and household wealth, and anticipated the most",parsed,2017-02-01,2017-03-14,2017-03-15,True,18
+2017-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=57620,https://data.sca.isr.umich.edu/reports.php?year=2017,57620,bfe798c248983fca7aa1afe039a714ea83a39454758364f7bf74efc2779b1b4b,2017-02-24,2017-03-24,96.3,98.5,-2.200000000000003,"[91.7, 91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3]",Index of Consumer Sentiment        91.7   91.0   89.0 94.7 93.5    90.0   89.8   91.2   87.2    93.8   98.2     98.5    96.3,"Monitoring trends for over 70 years
+
+Subject: February 2017 survey results                                               February 24, 2017
+ From: Richard Curtin, Director
+While consumer confidence edged upward in late February, it remained slightly below the decade peak recorded in January.
+Overall, the Sentiment Index has been higher during the past three months than anytime since March 2004. The last time
+the Current Conditions Index had a higher three month average was in January 2001, and for the Expectations Index, the
+recent three month average was the highest since September 2004. Normally, the implication would be that consumers",parsed,2017-03-01,2017-04-13,2017-04-14,True,20
+2017-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=57825,https://data.sca.isr.umich.edu/reports.php?year=2017,57825,6efac1ed242ef0d991ca6483cb33c6298f14c45dcf27eca69f36495a8cdc6ee7,2017-03-31,2017-04-28,96.9,96.3,0.6000000000000085,"[91.0, 89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9]",Index of Consumer Sentiment        91.0   89.0 94.7 93.5      90.0   89.8   91.2   87.2    93.8   98.2    98.5    96.3    96.9,"Monitoring trends for over 70 years
+
+Subject: March 2017 survey results                                                              March 31, 2017
+  From: Richard Curtin, Director
+Consumer sentiment slipped in late March, although it still remained above the February reading. The continued strength was
+due to optimistic views on the three critical components of consumer confidence: higher incomes and wealth, more favorable
+job prospects, and low inflation expectations. There are two factors, one unique to the current situation, that influence how
+the surge in optimism should be evaluated. First, the data have been significantly affected by partisanship, with the data from",parsed,2017-04-01,2017-05-11,2017-05-12,True,13
+2017-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58003,https://data.sca.isr.umich.edu/reports.php?year=2017,58003,2cb4047e7c6c95b7fefeccfec23fc741e9b84a455d8a0c799fdcb8440bec65c2,2017-04-28,2017-05-26,97.0,96.9,0.09999999999999432,"[89.0, 94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0]",Index of Consumer Sentiment       89.0 94.7 93.5      90.0   89.8   91.2   87.2    93.8   98.2   98.5    96.3    96.9   97.0,"Monitoring trends for over 70 years
+
+Subject: April 2017 survey results                                                             April 28, 2017
+  From: Richard Curtin, Director
+Consumer sentiment continued to travel on the positive plateau established following Trump’s election, with only minor
+deviations from its five month average of 97.4. There remains widespread agreement among consumers on their very positive
+assessments of the current state of the economy as well as widespread disagreement on future economic prospects based on
+partisanship. Although the partisan divide has slightly narrowed in recent months, it still reflects a very pessimistic economic",parsed,2017-05-01,2017-06-13,2017-06-14,True,18
+2017-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58183,https://data.sca.isr.umich.edu/reports.php?year=2017,58183,42359bfb9da3ca4fa515dfed7d40d7f3b66a8062b64a98567b2a3bd7c469a1f9,2017-05-26,2017-06-23,97.1,97.0,0.09999999999999432,"[94.7, 93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1]",Index of Consumer Sentiment       94.7 93.5    90.0   89.8   91.2    87.2    93.8   98.2    98.5   96.3   96.9 97.0     97.1,"Monitoring trends for over 70 years
+
+Subject: May 2017 survey results                                                               May 26, 2017
+  From: Richard Curtin, Director
+Consumer sentiment has continued to move along the high plateau established following Trump’s election. The final May
+figure was virtually unchanged from either earlier in May or the April reading. Indeed, the May figure was nearly identical
+with the December to May average of 97.3. Moreover, the partisan divide between Democrats and Republicans has also
+remained largely unchanged, with the first expecting a recession and the other more robust economic growth. How long will",parsed,2017-06-01,2017-07-13,2017-07-14,True,20
+2017-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58451,https://data.sca.isr.umich.edu/reports.php?year=2017,58451,14db300ba00d47e413f02022512fa63798cda49a5e549842546c2d428c2d2091,2017-06-30,2017-07-28,95.1,97.1,-2.0,"[93.5, 90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1]",Index of Consumer Sentiment       93.5   90.0   89.8   91.2   87.2   93.8     98.2    98.5   96.3   96.9 97.0 97.1      95.1,"Monitoring trends for over 70 years
+
+Subject: June 2017 survey results                                                            June 30, 2017
+  From: Richard Curtin, Director
+Although confidence slipped to its lowest level since Trump was elected, the overall level still remains quite favorable. The
+average level of the Sentiment Index during the first half of 2017 was 96.8, the best half-year average since the second half
+of 2000, and the partisan gap between Democrats and Republicans stood at 39 Index-points in June, nearly identical to the
+38 point gap in February. The partisan divide still meant that June’s Sentiment Index of 95.1 was nearly equal to the average",parsed,2017-07-01,2017-08-10,2017-08-11,True,13
+2017-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58627,https://data.sca.isr.umich.edu/reports.php?year=2017,58627,af4b2d8d7e4979a2bb235d81fe140f705dd2ed0f92774aa106a3dc961b6f5e34,2017-07-28,2017-08-25,93.4,95.1,-1.6999999999999886,"[90.0, 89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4]",Index of Consumer Sentiment        90.0   89.8   91.2    87.2   93.8   98.2      98.5   96.3   96.9 97.0 97.1      95.1   93.4,"Monitoring trends for over 70 years
+
+Subject: July 2017 survey results                                                               July 28, 2017
+ From: Richard Curtin, Director
+Consumer confidence remained largely unchanged at the same favorable level recorded at mid-month. The overall Sentiment
+Index has declined by 5.1 Index-points since the January peak, which was the highest figure in a dozen years. The relatively
+small decline still left the Sentiment Index higher in the first seven months of 2017 than in any other year since 2004. The
+size of the decline was tempered by a record favorable views of Current Economic Conditions, which rose to its highest level",parsed,2017-08-01,2017-09-13,2017-09-14,True,19
+2017-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58799,https://data.sca.isr.umich.edu/reports.php?year=2017,58799,1bb763494ef5124b982cb7a137830fc1277dda723ae4b8059f8c08625217ff25,2017-09-01,2017-09-29,96.8,93.4,3.3999999999999915,"[89.8, 91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4, 96.8]",Index of Consumer Sentiment        89.8   91.2   87.2   93.8    98.2    98.5   96.3   96.9 97.0 97.1      95.1 93.4      96.8,"Monitoring trends for over 70 years
+
+Subject: August 2017 survey results                                                       September 1, 2017
+  From: Richard Curtin, Director
+Consumer confidence has remained at a very favorable level, although slipping somewhat from mid-month. The Sentiment
+Index has been higher during the first eight months of 2017 than in any year since 2000, which was the peak year of the
+longest expansion in U.S. history. The renewed strength in 2017 was mainly due to consumers’ record favorable assessments
+of their own financial situations. Lows in unemployment, inflation, and interest rates, as well as renewed gains in the value",parsed,2017-09-01,2017-10-12,2017-10-13,True,13
+2017-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=58999,https://data.sca.isr.umich.edu/reports.php?year=2017,58999,5e88edf5910af3ee56ee76651e3473c66329569958b0cc01abba0a5e4d8f7a68,2017-09-29,2017-10-27,95.1,96.8,-1.7000000000000028,"[91.2, 87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4, 96.8, 95.1]",Index of Consumer Sentiment        91.2   87.2   93.8   98.2   98.5   96.3   96.9 97.0 97.1      95.1 93.4     96.8   95.1,"Monitoring trends for over 70 years
+
+Subject: September 2017 survey results                                              September 29, 2017
+ From: Richard Curtin, Director
+Consumer sentiment remained largely unchanged from the slightly lower level recorded at mid-month. The resilience of
+consumers has again been demonstrated as concerns about the impact of the hurricanes on the national economy have quickly
+faded. Given that the survey was able to reach most households in Florida and Texas in late September, it should be no
+surprise that small declines were recorded in the current financial situation of households. In the past year, there has been",parsed,2017-10-01,2017-11-14,2017-11-15,True,18
+2017-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=59174,https://data.sca.isr.umich.edu/reports.php?year=2017,59174,5bfb80c61c6021c2b980efbf16f6a0798481638f2f42b5fdc278f677edc05131,2017-10-27,2017-11-24,100.7,95.1,5.6000000000000085,"[87.2, 93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4, 96.8, 95.1, 100.7]",Index of Consumer Sentiment        87.2   93.8   98.2   98.5   96.3   96.9 97.0 97.1     95.1 93.4    96.8     95.1   100.7,"Monitoring trends for over 70 years
+
+Subject: October 2017 survey results                                                 October 27, 2017
+  From: Richard Curtin, Director
+Consumer sentiment slipped ever so slightly in late October, despite remaining at its highest monthly level since the start of
+2004. This is only the second time the Sentiment Index has been above 100.0 since the end of the record 1990's expansion,
+and its average during the first ten months of 2017 (96.7) has been the highest since 2000 (108.5). The October gain was
+reflected in more favorable consumers’ assessments of current economic conditions (+4.8) as well as expected economic",parsed,2017-11-01,2017-12-12,2017-12-13,True,18
+2017-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=59347,https://data.sca.isr.umich.edu/reports.php?year=2017,59347,a76e6ed420511b9c73c365ea5309773a3e3747c2a6d5e0bdbace65f0bb56b9c3,2017-11-22,2017-12-20,98.5,100.7,-2.200000000000003,"[93.8, 98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4, 96.8, 95.1, 100.7, 98.5]",Index of Consumer Sentiment        93.8   98.2    98.5   96.3   96.9 97.0 97.1       95.1 93.4    96.8   95.1 100.7      98.5,"Monitoring trends for over 70 years
+
+Subject: November 2017 survey results                                                  November 22, 2017
+ From: Richard Curtin, Director
+Consumer sentiment narrowed its loss from mid-month, although it was still slightly below last month’s decade peak. Overall,
+the Sentiment Index has remained largely unchanged since the start of the year at the highest levels since 2004. What has
+changed recently is the degree of certainty with which consumers hold their economic expectations. In contrast to the media
+buzz about approaching cyclical peaks and an aging expansion, with the implication of greater uncertainty about future",parsed,2017-12-01,2018-01-11,2018-01-12,True,22
+2017-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=59549,https://data.sca.isr.umich.edu/reports.php?year=2017,59549,eb2e314f10dad80c5f60459eca10b9338b0b9c82c46789355c1d2e89701f60a2,2017-12-22,2018-01-19,95.9,98.5,-2.5999999999999943,"[98.2, 98.5, 96.3, 96.9, 97.0, 97.1, 95.1, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9]",Index of Consumer Sentiment          98.2    98.5    96.3    96.9    97.0   97.1     95.1   93.4     96.8   95.1   100.7    98.5    95.9,"Monitoring trends for over 70 years
+
+Subject: December 2017 survey results.                                                              December 22, 2017
+ From: Richard Curtin, Director
+T’was the night before Christmas, tweets were flying about,     Consumer confidence continued to slowly sink in December, with most
+Twixt Tweedle-dum and Tweedle-dee, t’was nearly a daily bout.   of the decline among lower income households. The extent of the
+In histrionic rants and hyperbole, both sides were explicit:    decline was minor, with the December figure just below the average for
+Extremism to defend party is no vice! Both were complicit.      2017 (95.9 versus 96.8). Indeed, the average in 2017 was the highest",parsed,2018-01-01,2018-02-13,2018-02-14,True,25
+2018-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=59727,https://data.sca.isr.umich.edu/reports.php?year=2018,59727,2719cc1b4c71af3a7e225277e67bccf6bd781462f803f0671f16fc281a7f58c6,2018-02-02,2018-03-02,95.7,95.9,-0.20000000000000284,"[98.5, 96.3, 96.9, 97.0, 97.1, 95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7]",Index of Consumer Sentiment        98.5   96.3   96.9   97.0   97.1   95.0    93.4   96.8   95.1   100.7   98.5   95.9   95.7,"Monitoring trends for over 70 years
+
+Subject: January 2018 survey results.                                                           February 2, 2018
+  From: Richard Curtin, Director
+Consumer sentiment has remained largely unchanged for more than a year at very favorable levels. The January Sentiment
+figure was just 0.2 Index-points below December’s, and just 1.1 points below the 2017 average of 96.8—which was the
+highest yearly average since 2000. Stock price increases and the passage of tax reforms were mentioned by all-time record
+numbers of consumers. To be sure, there were small offsetting declines among lower income households and residents of",parsed,2018-02-01,2018-03-12,2018-03-13,True,10
+2018-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=59902,https://data.sca.isr.umich.edu/reports.php?year=2018,59902,c1a85d5c2e3b5176c6c0e2c3fbcd1cd9236ab7a880df0ba8aef22f20ae7ad891,2018-03-02,2018-03-30,99.7,95.7,4.0,"[96.3, 96.9, 97.0, 97.1, 95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7]",Index of Consumer Sentiment       96.3   96.9   97.0   97.1   95.0   93.4   96.8   95.1   100.7   98.5   95.9   95.7   99.7,"Monitoring trends for over 70 years
+
+Subject: February 2018 survey results                                                          March 2, 2018
+  From: Richard Curtin, Director
+Consumer sentiment remained largely unchanged in late February at its second highest level since 2004. Consumers based
+their optimism on favorable assessments of jobs, wages, and higher after-tax pay. The highest proportion of households since
+1998 reported that their finances had improved compared with a year ago and anticipated continued gains during the year
+ahead. Economic news heard by consumers continued to be dominated by the tax reform legislation and net job gains, which",parsed,2018-03-01,2018-04-10,2018-04-11,True,11
+2018-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=60104,https://data.sca.isr.umich.edu/reports.php?year=2018,60104,f2c966c6102e297cfc06d233930f38794444c862c14f81a158ea3a5a1836829e,2018-03-29,2018-04-26,101.4,99.7,1.7000000000000028,"[96.9, 97.0, 97.1, 95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4]",Index of Consumer Sentiment        96.9   97.0    97.1   95.0    93.4   96.8   95.1   100.7   98.5    95.9   95.7   99.7 101.4,"Monitoring trends for over 70 years
+
+Subject: March 2018 survey results                                                                March 29, 2018
+   From: Richard Curtin, Director
+Consumer sentiment at month’s end was marginally below the mid-month reading due to uncertainty about the impact of the
+proposed trade tariffs. The Sentiment Index, however, still reached the highest level since 2004, and the Current Conditions
+Index set a new all-time peak. Importantly, all of the March gain in the Sentiment Index was among households with incomes
+in the bottom third (+14.1); those in the middle third were unchanged, while the Index fell among households in the top third",parsed,2018-04-01,2018-05-09,2018-05-10,True,13
+2018-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=60281,https://data.sca.isr.umich.edu/reports.php?year=2018,60281,14e0b8d071ae8d790ed639782e98dcd26e95ea7dd51a77a7974007a312a1abc2,2018-04-27,2018-05-25,98.8,101.4,-2.6000000000000085,"[97.0, 97.1, 95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8]",Index of Consumer Sentiment       97.0   97.1   95.0   93.4   96.8   95.1   100.7   98.5   95.9   95.7   99.7 101.4    98.8,"Monitoring trends for over 70 years
+
+Subject: April 2018 survey results                                                           April 27, 2018
+  From: Richard Curtin, Director
+Consumer sentiment improved slightly in the 2nd half of the month, shrinking the small overall decline in April. The final
+April figure was nearly identical to its 2018 average (98.9)—which was higher than any other yearly average since 107.6 was
+recorded in 2000 (which was the highest yearly average in more than a half century). Tax reform and trade policies continue
+to spark spontaneous comments, with a positive balance of opinion on the tax reform legislation (16% favorable versus 5%",parsed,2018-05-01,2018-06-11,2018-06-12,True,17
+2018-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=60517,https://data.sca.isr.umich.edu/reports.php?year=2018,60517,8bff7d4b0f784b598e01d4c17c46bf720e867d69dd83ae8da3391da70df96f10,2018-05-25,2018-06-22,98.0,98.8,-0.7999999999999972,"[97.1, 95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0]",Index of Consumer Sentiment            97.1     95.0    93.4    96.8    95.1    100.7    98.5    95.9    95.7     99.7 101.4      98.8    98.0,"Monitoring trends for over 70 years
+
+Subject: May 2018 survey results                                                                       May 25, 2018
+  From: Richard Curtin, Director
+Consumer sentiment slipped by less than an Index-point from mid month, remaining at the same favorable levels for the past
+eighteen months. Since Trump’s election, the Sentiment Index has meandered in a tight eight-point range from 93.4 to 101.4,
+with the small month-to-month variations indicating no emerging trend. Consumers have remained focused on expected gains
+in jobs and incomes as well as anticipated increases in interest rates and inflation during the year ahead. As past expansions",parsed,2018-06-01,2018-07-11,2018-07-12,True,19
+2018-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=60718,https://data.sca.isr.umich.edu/reports.php?year=2018,60718,eeafc59a8a5be4d68441793f0d41d107cf90c4379c6fc8d7220fa46f93eb7601,2018-06-29,2018-07-27,98.2,98.0,0.20000000000000284,"[95.0, 93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2]",Index of Consumer Sentiment        95.0   93.4   96.8   95.1   100.7   98.5     95.9   95.7   99.7 101.4    98.8   98.0   98.2,"Monitoring trends for over 70 years
+
+Subject: June 2018 survey results                                                               June 29, 2018
+  From: Richard Curtin, Director
+Consumer sentiment retreated in late June to just above the May reading largely due to concerns about the potential impact
+of tariffs on the domestic economy. The falloff in confidence was minor, as the Sentiment Index has been virtually unchanged
+for the past three months. Indeed, the Sentiment Index has remained largely unchanged in the first half of 2018 compared with
+all of 2017 (98.6 versus 96.8), with variations during the past 18 months confined to ± 4.0 index-points from its overall mean.",parsed,2018-07-01,2018-08-09,2018-08-10,True,13
+2018-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=60895,https://data.sca.isr.umich.edu/reports.php?year=2018,60895,df0cccd39891baad32df753d0312628456c7a33d0f4fc05b5fbd9465ed491227,2018-07-27,2018-08-24,97.9,98.2,-0.29999999999999716,"[93.4, 96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9]",Index of Consumer Sentiment        93.4   96.8   95.1   100.7   98.5   95.9     95.7   99.7 101.4    98.8     98.0   98.2   97.9,"Monitoring trends for over 70 years
+
+Subject: July 2018 survey results                                                              July 27, 2018
+ From: Richard Curtin, Director
+Consumer sentiment posted a trivial 0.3 point one-month decline, remaining a half of an Index-point or less from the average
+in the prior twelve months (97.7) or since the start of 2017 (97.4). Despite the expectation of higher inflation and higher
+interest rates during the year ahead, consumers have kept their confidence at high levels due to favorable job and income
+prospects. This mix of positive and negative expectations is similar to past expansions, and, as in the past, it will prevail as",parsed,2018-08-01,2018-09-12,2018-09-13,True,19
+2018-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=61069,https://data.sca.isr.umich.edu/reports.php?year=2018,61069,7402987562b2086f3b06db479b9700f9b0500fb4ba76a8e24d54cb6f23c3b5ec,2018-08-31,2018-09-28,96.2,97.9,-1.7000000000000028,"[96.8, 95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2]",Index of Consumer Sentiment        96.8   95.1   100.7   98.5    95.9   95.7    99.7 101.4    98.8    98.0   98.2    97.9   96.2,"Monitoring trends for over 70 years
+
+Subject: August 2018 survey results                                                             August 31, 2018
+ From: Richard Curtin, Director
+Although there was a small uptick in late August, consumer sentiment remained at its lowest level since January. Most of the
+August decline was in the Current Economic Conditions Index, which fell to its lowest level since November 2016. These
+results stand in sharp contrast to the recent very favorable report on growth in the national economy. The dominating
+weakness was related to less favorable assessments of buying conditions, mainly due to less favorable perceptions of market",parsed,2018-09-01,2018-10-10,2018-10-11,True,12
+2018-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=61278,https://data.sca.isr.umich.edu/reports.php?year=2018,61278,998620c09971fe7708fa15ab9417cb9815a7adbcdb3f4c097e7c668708c5e655,2018-09-28,2018-10-26,100.1,96.2,3.8999999999999915,"[95.1, 100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1]",Index of Consumer Sentiment             95.1    100.7    98.5     95.9    95.7     99.7 101.4       98.8    98.0     98.2    97.9     96.2 100.1,"Monitoring trends for over 70 years
+
+Subject: September 2018 survey results                                                             September 28, 2018
+ From: Richard Curtin, Director
+Consumer sentiment remained at very favorable levels in September, with the Index topping 100.0 for only the third time since
+January 2004. Most of the September gain was among households with incomes in the bottom third, whose index value of
+96.3 was the highest since November 2000. In contrast, the
+Sentiment Index among households with incomes in the top third 145              Expected Change in Household Finances",parsed,2018-10-01,2018-11-13,2018-11-14,True,18
+2018-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=61457,https://data.sca.isr.umich.edu/reports.php?year=2018,61457,e546404d514f9a3925ca9ab5cb170ce411324aa8683d8d1f57ac9011946c80be,2018-10-26,2018-11-23,98.6,100.1,-1.5,"[100.7, 98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6]",Index of Consumer Sentiment             100.7     98.5    95.9     95.7     99.7 101.4       98.8     98.0    98.2     97.9     96.2 100.1       98.6,"Monitoring trends for over 70 years
+
+Subject: October 2018 survey results                                                      October 26, 2018
+   From: Richard Curtin, Director
+Consumer sentiment remained largely unchanged from the mid-month reading. Importantly, the Sentiment Index has been
+higher thus far in 2018 (98.5) than in any prior year since 2000, which was the last year of the longest expansion since the
+mid-1800s. Moreover, stock price declines, rising inflation and
+                                                                                   Consumers Unaided References to Jobs and",parsed,2018-11-01,2018-12-11,2018-12-12,True,18
+2018-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=61635,https://data.sca.isr.umich.edu/reports.php?year=2018,61635,bfe4e6eec2baadf8d4c07a67a7183cc2e5d96bc7ec2fb9a7e20b3b9729b1479a,2018-11-21,2018-12-19,97.5,98.6,-1.0999999999999943,"[98.5, 95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5]",Index of Consumer Sentiment           98.5    95.9    95.7    99.7 101.4      98.8    98.0    98.2    97.9    96.2 100.1      98.6    97.5,"Monitoring trends for over 70 years
+
+Subject: November 2018 survey results                                                     November 21, 2018
+  From: Richard Curtin, Director
+Consumer sentiment has remained largely unchanged at very favorable levels during 2018, with the November reading nearly
+at the center of the eleven month range from 95.7 to 101.4. The Sentiment Index is likely to record the highest yearly total
+since 2000. Although the data recorded a decline of 2.8 Index
+points following the election, the drop was related more to income                   Expected Change In Interest Rates",parsed,2018-12-01,2019-01-10,2019-01-11,True,22
+2018-12-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=61836,https://data.sca.isr.umich.edu/reports.php?year=2018,61836,5ed616e79a9a9d807557b68e1a6f2f136a54f12645f0c25d5703d333ddb5e574,2018-12-21,2019-01-18,98.3,97.5,0.7999999999999972,"[95.9, 95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3]",Index of Consumer Sentiment            95.9    95.7    99.7 101.4     98.8    98.0    98.2    97.9     96.2   100.1    98.6   97.5    98.3,"Monitoring trends for over 70 years
+
+Subject: December 2018 survey results.                                                                December 21, 2018
+ From: Richard Curtin, Director
+T’was the night before Christmas, and all over the nation,         Consumer confidence remained in December at the same record
+The economy was the cause for some widespread elation.             favorable levels as it has throughout the year. The Sentiment Index
+Low inflation, interest, and unemployment--a trifecta,             averaged 98.4 in 2018, the best year since 107.6 in 2000. Over the past
+At last broad based wage gains made it almost perfecta!            half century, sentiment was higher in only two other time periods: 1964-",parsed,2019-01-01,2019-02-12,2019-02-13,True,25
+2019-01-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=62017,https://data.sca.isr.umich.edu/reports.php?year=2019,62017,c2e658126413d514c3f255ecc07fbd735fa57473deaed6ca12256441df85def0,2019-02-01,2019-03-01,91.2,98.3,-7.099999999999994,"[95.7, 99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2]",Index of Consumer Sentiment          95.7    99.7 101.4      98.8   98.0    98.2    97.9    96.2 100.1     98.6    97.5   98.3    91.2,"Monitoring trends for over 70 years
+
+Subject: January 2019 survey results                                                               February 1, 2019
+   From: Richard Curtin, Director
+Consumer sentiment remained at month-end at its lowest level since Trump was elected. The end of the shutdown caused only
+a modest boost in the Sentiment Index; while consumers became somewhat more optimistic about the outlook for the national
+economy, they viewed current economic conditions slightly more
+negatively due to the worse than anticipated impact of the shutdown                Personal Financial Expectations",parsed,2019-02-01,2019-03-11,2019-03-12,True,10
+2019-02-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=62238,https://data.sca.isr.umich.edu/reports.php?year=2019,62238,4c487f2d6aa145a919434d2dee520c3d5e3945a20ee613b9c5c7d1f41aa19705,2019-03-01,2019-03-29,93.8,91.2,2.5999999999999943,"[99.7, 101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8]",Index of Consumer Sentiment              99.7 101.4      98.8     98.0    98.2     97.9    96.2 100.1       98.6    97.5    98.3     91.2     93.8,"Monitoring trends for over 70 years
+
+Subject: February 2019 survey results                                                                   March 1, 2019
+  From: Richard Curtin, Director
+Although sentiment was still above last month’s low, the bounce-back from the end of the Federal shutdown faded in late
+February. While the overall level of confidence remains diminished, it is still quite positive. Nonetheless, aside from last
+month, it was only lower in one month since Trump’s election, but
+barely, at 93.4 in July 2017. Consumers continued to react to the                      Expected Change in Real Income",parsed,2019-03-01,2019-04-09,2019-04-10,True,11
+2019-03-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=62447,https://data.sca.isr.umich.edu/reports.php?year=2019,62447,38c891a8debf0f64ab5678e083b55d9fffeb665e55ea3a3ebf67994632a6539f,2019-03-29,2019-04-26,98.4,93.8,4.6000000000000085,"[101.4, 98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4]",Index of Consumer Sentiment             101.4     98.8     98.0    98.2     97.9     96.2 100.1       98.6    97.5    98.3     91.2    93.8     98.4,"Monitoring trends for over 70 years
+
+Subject: March 2019 survey results                                                                      March 29, 2019
+   From: Richard Curtin, Director
+Consumer confidence rebounded in March to 98.4 from last month’s 93.8, slightly above the average of 97.2 recorded in the
+past 26 months. The March gain in the Sentiment Index was entirely due to households with incomes in the bottom two-thirds
+of the income distribution, posting a gain of +7.1 Index-points, while
+                                                                                             Expected Change In Real Income",parsed,2019-04-01,2019-05-09,2019-05-10,True,13
+2019-04-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=62625,https://data.sca.isr.umich.edu/reports.php?year=2019,62625,822e8058f9536be7328857ecff696e34ae645bfac5807c89fd3221527f9cde90,2019-04-26,2019-05-24,97.2,98.4,-1.2000000000000028,"[98.8, 98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2]",Index of Consumer Sentiment               98.8     98.0    98.2     97.9     96.2 100.1       98.6     97.5    98.3     91.2    93.8     98.4     97.2,"Monitoring trends for over 70 years
+
+Subject: April 2019 survey results                                                                    April 26, 2019
+   From: Richard Curtin, Director
+The Index of Consumer Sentiment has moved sideways, recording only small monthly variations since Trump first entered
+office. The Sentiment Index has averaged 97.2 in the past 28 months, identical to the April 2019 reading. Moreover, the
+Sentiment Index has remained between 94.0 and 100.0 for 22 of the past               Expected Change In Financial Situation In A Year
+28 months. The last time consumer sentiment was as favorable for as                               (%Better - %Worse, Plus 100, 3MMA)",parsed,2019-05-01,2019-06-11,2019-06-12,True,18
+2019-05-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=62809,https://data.sca.isr.umich.edu/reports.php?year=2019,62809,f200a46660c5995602dfd8d0a8f1b7ece7597210200704f89d4d6051e763398b,2019-05-31,2019-06-28,100.0,97.2,2.799999999999997,"[98.0, 98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0]",Index of Consumer Sentiment           98.0    98.2    97.9    96.2 100.1       98.6   97.5    98.3   91.2    93.8   98.4    97.2    100.0,"Monitoring trends for over 70 years
+
+Subject: May 2019 survey results                                                                 May 31, 2019
+  From: Richard Curtin, Director
+Although consumer sentiment remained at very favorable levels, confidence significantly eroded in the last two weeks of May.
+The decline at month’s end was widespread across socioeconomic subgroups, and was concentrated in prospects for the overall
+economy. Importantly, year-ahead inflation expectations jumped to 2.9%
+in May up from last month’s 2.5%. Unfavorable references to tariffs rose            Confidence in Government Inflation and",parsed,2019-06-01,2019-07-10,2019-07-11,True,12
+2019-06-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=63009,https://data.sca.isr.umich.edu/reports.php?year=2019,63009,3a40f9e40f0836cb9e912f26aba3745ca91e0e3ae96832474a9cfdb2d83af31e,2019-06-28,2019-07-26,98.2,100.0,-1.7999999999999972,"[98.2, 97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2]",Index of Consumer Sentiment            98.2    97.9    96.2 100.1      98.6    97.5    98.3    91.2   93.8    98.4    97.2 100.0       98.2,"Monitoring trends for over 70 years
+
+Subject: June 2019 survey results                                                                June 28, 2019
+  From: Richard Curtin, Director
+June’s small overall decline was entirely due to households with incomes in the top third of the distribution, which fell by 8.6
+Index points from May, while households with incomes in the bottom two-thirds rose by 2.0 Index points. Top income
+households less frequently reported income gains in June and held
+slightly less favorable financial prospects for the year ahead. More         Current and Expected Components of the Sentiment Index",parsed,2019-07-01,2019-08-12,2019-08-13,True,17
+2019-07-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=63413,https://data.sca.isr.umich.edu/reports.php?year=2019,63413,3a5b947cc15f03797202ee53fe6b599630e4a6a3fd2c33b30429a39ea3b98bf9,2019-08-02,2019-08-30,98.4,98.2,0.20000000000000284,"[97.9, 96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2, 98.4]",Index of Consumer Sentiment              97.9    96.2 100.1       98.6    97.5    98.3      91.2   93.8    98.4    97.2 100.0       98.2     98.4,"Monitoring trends for over 70 years
+
+Subject: July 2019 survey results                                                                    August 2, 2019
+  From: Richard Curtin, Director
+Consumer sentiment remained unchanged in late July from the mid-month reading, with all component questions showing
+only small and offsetting changes. Economic confidence has been remarkably stable since the start of 2017, despite ongoing
+trade uncertainties. The resilience displayed has been primarily due
+                                                                                Expected Change In Financial Situation In A Year",parsed,2019-08-01,2019-09-11,2019-09-12,True,12
+2019-08-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=63703,https://data.sca.isr.umich.edu/reports.php?year=2019,63703,0c3edd28bc85e9f936e56d01fa41d1833834f665905921136ac36fb62cc2de53,2019-08-30,2019-09-27,89.8,98.4,-8.600000000000009,"[96.2, 100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2, 98.4, 89.8]",Index of Consumer Sentiment          96.2 100.1     98.6    97.5   98.3     91.2    93.8    98.4   97.2 100.0    98.2   98.4    89.8,"Monitoring trends for over 70 years
+
+Subject: August 2019 survey results                                                                August 30, 2019
+  From: Richard Curtin, Director
+Consumer sentiment continued to decline in late August, recording its largest monthly decline (8.6 points) since December
+2012 (-9.8). The 2012 plunge reflected widespread fears of being pushed off the “fiscal cliff” due to rising taxes and falling
+government spending. The recent decline is due to negative
+                                                                           Year-ahead Inflation  Rising Unemployment Income Expectations",parsed,2019-09-01,2019-10-09,2019-10-10,True,12
+2019-09-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=63907,https://data.sca.isr.umich.edu/reports.php?year=2019,63907,c69adbdd783ce96283c3f6dee1df3beac76dccc99692817ab5f485e8aae55288,2019-09-27,2019-10-25,93.2,89.8,3.4000000000000057,"[100.1, 98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2, 98.4, 89.8, 93.2]",Index of Consumer Sentiment          100.1    98.6    97.5   98.3     91.2    93.8     98.4   97.2 100.0     98.2    98.4    89.8     93.2,"Monitoring trends for over 70 years
+
+Subject: September 2019 survey results                                          September 27, 2019
+  From: Richard Curtin, Director
+Consumer sentiment continued to post small increases throughout September due to more favorable income trends, especially
+among middle income households. The overall trends in the Sentiment Index remain quite favorable, but show signs of a slow
+erosion. The Sentiment Index for the 3rd quarter of 2019 (93.8) was only
+                                                                                      Spontaneous Unfavorable References to Tariffs",parsed,2019-10-01,2019-11-12,2019-11-13,True,18
+2019-10-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=64088,https://data.sca.isr.umich.edu/reports.php?year=2019,64088,c286c769cdb77e359be548fe75d31be7ff9dc36b3546bb01da1ab0fadfa9edfd,2019-10-25,2019-11-22,95.5,93.2,2.299999999999997,"[98.6, 97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2, 98.4, 89.8, 93.2, 95.5]",Index of Consumer Sentiment             98.6    97.5    98.3     91.2   93.8    98.4     97.2 100.0      98.2     98.4    89.8     93.2     95.5,"Monitoring trends for over 70 years
+
+Subject: October 2019 survey results                                                     October 25, 2019
+  From: Richard Curtin, Director
+Sentiment was insignificantly below the mid month level, with the small loss spread over most components of the Index. The
+overall level of confidence remained quite favorable and largely unchanged during the past few years. The October level was
+nearly identical to the 2019 average (95.6) and only a few Index-points
+below the average since the start of 2017 (97.0). The focus of                            Home and Vehicle Buying Conditions",parsed,2019-11-01,2019-12-10,2019-12-11,True,18
+2019-11-01,https://data.sca.isr.umich.edu/fetchdoc.php?docid=64264,https://data.sca.isr.umich.edu/reports.php?year=2019,64264,b9f906118c4c1d75ce2b83a0a18ada422440f41b16ace7d59510491f17e93da9,2019-11-22,2019-12-20,96.8,95.5,1.2999999999999972,"[97.5, 98.3, 91.2, 93.8, 98.4, 97.2, 100.0, 98.2, 98.4, 89.8, 93.2, 95.5, 96.8]",Index of Consumer Sentiment               97.5     98.3     91.2   93.8    98.4     97.2 100.0        98.2    98.4     89.8     93.2     95.5     96.8,"Monitoring trends for over 70 years
+
+Subject: November 2019 survey results                                                    November 22, 2019
+  From: Richard Curtin, Director
+The November consumer sentiment figure was nearly identical to the average level recorded since the start of 2017 (97.0),
+and has shown only modest month-to-month variations. In 30 of the past 35 months the Sentiment Index was 95.0 or higher,
+a level of optimism second only to when the Index was above 100.0 for
+                                                                                  Current Financial Situation Compared with a Year Ago",parsed,2019-12-01,2020-01-13,2020-01-14,True,24
